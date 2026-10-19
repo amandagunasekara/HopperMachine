@@ -1,0 +1,1636 @@
+=== recording COM7 @ 115200 started 2026-10-16 16:10:21 ===
+16:10:22.636 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:23.596 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:24.595 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:25.600 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:26.611 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:27.629 [TEMP] obj=28.4C amb=29.1C OK fails=0 recov=0
+16:10:28.633 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:29.617 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:30.631 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:31.632 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:32.163 [TX -> Pi Local Order Start] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":0,"target":50,"percentage":0,"temp":28.3}
+16:10:32.227 [SM State 0: IDLE] START command received -> Exiting IDLE state.
+16:10:32.227 [OLED Direct Order] Local order #83 placed for 50 hoppers & START command sent!
+16:10:32.227 [SM State Transition] -> HOMING
+16:10:32.227 [Lid Homing] Starting dual-stage homing sequence...
+16:10:32.227 [SM State Transition] -> HOMING
+16:10:32.227 [Lid Homing] Driving UP slowly to locate home switch...
+16:10:32.600 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:10:33.596 [TEMP] obj=28.4C amb=29.1C OK fails=0 recov=0
+16:10:34.634 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:35.646 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:36.602 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:37.604 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:38.635 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:39.593 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:40.609 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:41.616 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:42.639 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:43.471 [Lid Homing] Successfully homed to Position 0.
+16:10:43.597 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:43.668 [Lid] Moving to absolute position: -8000 steps
+16:10:43.668 [Lid] Safety Stop: Upper limit switch triggered!
+16:10:43.668 [Lid] Position arrived: 0
+16:10:43.668 [PRE-HEAT] Bypass is ON; skipping the complete four-pan preheat sequence.
+16:10:43.668 [SM State Transition] -> PREHEAT EXIT
+16:10:43.668 [PRE-HEAT] Displaying exit message before production.
+16:10:44.617 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:44.679 [Params Refreshed] Accel=1850 | PWM=150 | CcwDrop=40 | CookTime=20000ms | OilFeed=100ms | BypassLevel=ON | TempCheck=OFF | BypassPiDisp=OFF
+16:10:44.679 [SM State Transition] -> STATION MVG
+16:10:44.679 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:10:45.607 [TEMP] obj=28.4C amb=29.1C OK fails=0 recov=0
+16:10:46.608 [TEMP] obj=28.5C amb=29.1C OK fails=0 recov=0
+16:10:47.627 [TEMP] obj=28.5C amb=29.1C OK fails=0 recov=0
+16:10:48.593 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:49.563 [Sensor] Station Notch #1 detected at pos -19181
+16:10:49.563 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19181
+16:10:49.563 [SM State Transition] -> STATION STP
+16:10:49.563 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:10:49.563 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+16:10:49.563 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":0,"target":50,"percentage":0,"temp":28.2}
+16:10:49.563 [Lid] Moving to absolute position: -10550 steps
+16:10:49.615 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:50.625 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:51.641 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:52.590 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:53.611 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:53.665 [Joystick Input] Switch Pressed -> Entering Configuration MENU.
+16:10:54.619 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:10:54.992 [Lid] Position arrived: -10550
+16:10:54.992 [SM State Transition] -> TEMP CHECK
+16:10:54.992 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.2 C) -> Proceeding directly to pour pass!
+16:10:54.996 [SM State Transition] -> RELAY SEQ
+16:10:55.055 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:10:55.055 [UI Menu] Navigated UP -> Selected Row 11
+16:10:55.626 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:56.649 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:57.598 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:58.626 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:10:59.651 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:00.624 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:01.164 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:11:01.164 [SM State Transition] -> SPREAD MVG
+16:11:01.164 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.3 C
+16:11:01.164 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:11:01.609 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:02.625 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:03.649 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:11:04.638 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:05.526 [Sensor] Spread Trigger #1 detected at pos 7469
+16:11:05.526 [Spread Cycle 1] CW Sensor Detected at step 7469 -> Sweep 1 complete!
+16:11:05.590 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:05.654 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:11:05.654 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:11:06.619 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:11:07.635 [TEMP] obj=28.4C amb=29.1C OK fails=0 recov=0
+16:11:08.661 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:09.608 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:11:09.934 [Sensor] Spread Trigger #1 detected at pos -7285
+16:11:09.998 [Spread Cycle 2] CCW Sensor Detected at step -7285 -> Sweep 2 complete!
+16:11:09.998 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:11:09.998 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":0,"target":50,"percentage":0,"temp":28.3}
+16:11:09.998 [SM State Transition] -> SPREAD STP
+16:11:09.998 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:11:10.592 [TEMP] obj=28.2C amb=29.1C OK fails=0 recov=0
+16:11:11.598 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:11:12.646 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:13.613 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:11:14.589 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:15.027 [Lid] Moving to absolute position: -8000 steps
+16:11:15.621 [TEMP] obj=28.3C amb=29.1C OK fails=0 recov=0
+16:11:16.621 [TEMP] obj=28.2C amb=29.2C OK fails=0 recov=0
+16:11:17.575 [Lid] Position arrived: -8000
+16:11:17.575 [SM State Transition] -> STATION MVG
+16:11:17.575 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:11:17.641 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:11:18.596 [TEMP] obj=28.4C amb=29.1C OK fails=0 recov=0
+16:11:19.635 [TEMP] obj=28.6C amb=29.1C OK fails=0 recov=0
+16:11:20.648 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:21.613 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:11:22.446 [Sensor] Station Notch #1 detected at pos -19137
+16:11:22.446 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19137
+16:11:22.446 [SM State Transition] -> STATION STP
+16:11:22.446 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:11:22.446 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:0 | Exiting S3 to S4:0
+16:11:22.446 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":0,"target":50,"percentage":0,"temp":28.9}
+16:11:22.446 [Lid] Moving to absolute position: -10550 steps
+16:11:22.636 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:23.597 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:11:24.617 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:25.002 [Lid] Position arrived: -10550
+16:11:25.002 [SM State Transition] -> TEMP CHECK
+16:11:25.002 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.8 C) -> Proceeding directly to pour pass!
+16:11:25.002 [SM State Transition] -> RELAY SEQ
+16:11:25.002 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:11:25.648 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:26.611 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:11:27.619 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:28.600 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:29.609 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:30.169 [UART RX RAW] �
+16:11:30.169 [UART RX Error] JSON Parse Error: InvalidInput
+16:11:30.605 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:31.110 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:11:31.112 [SM State Transition] -> SPREAD MVG
+16:11:31.112 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.8 C
+16:11:31.112 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:11:31.614 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:32.640 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:33.635 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:11:34.641 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:35.471 [Sensor] Spread Trigger #1 detected at pos 7341
+16:11:35.471 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:11:35.608 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:11:35.608 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:11:35.610 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:11:36.648 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:37.614 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:38.592 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:39.612 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:39.870 [Sensor] Spread Trigger #1 detected at pos -7285
+16:11:39.931 [Spread Cycle 2] CCW Sensor Detected at step -7285 -> Sweep 2 complete!
+16:11:39.931 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:11:39.931 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":0,"target":50,"percentage":0,"temp":28.9}
+16:11:39.931 [SM State Transition] -> SPREAD STP
+16:11:39.931 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:11:40.622 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:41.600 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:42.641 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:43.649 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:44.597 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:11:45.040 [Lid] Moving to absolute position: -8000 steps
+16:11:45.631 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:46.645 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:47.559 [Lid] Position arrived: -8000
+16:11:47.559 [SM State Transition] -> STATION MVG
+16:11:47.559 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:11:47.623 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:11:48.589 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:11:49.620 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:50.651 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:51.626 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:52.440 [Sensor] Station Notch #1 detected at pos -19102
+16:11:52.440 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19102
+16:11:52.440 [SM State Transition] -> STATION STP
+16:11:52.440 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:11:52.440 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:0
+16:11:52.440 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":0,"target":50,"percentage":0,"temp":28.8}
+16:11:52.440 [Lid] Moving to absolute position: -10550 steps
+16:11:52.645 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:11:53.628 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:11:54.646 [TEMP] obj=28.9C amb=29.1C OK fails=0 recov=0
+16:11:54.968 [Lid] Position arrived: -10550
+16:11:54.968 [SM State Transition] -> TEMP CHECK
+16:11:54.968 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.9 C) -> Proceeding directly to pour pass!
+16:11:54.968 [SM State Transition] -> RELAY SEQ
+16:11:54.968 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:11:55.634 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:56.599 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:11:57.644 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:11:58.653 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:11:59.612 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:00.596 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:01.103 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:12:01.103 [SM State Transition] -> SPREAD MVG
+16:12:01.103 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.9 C
+16:12:01.103 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:12:01.621 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:12:02.636 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:12:03.607 [TEMP] obj=28.8C amb=29.1C OK fails=0 recov=0
+16:12:04.622 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:05.447 [Sensor] Spread Trigger #1 detected at pos 7341
+16:12:05.447 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:12:05.578 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:12:05.578 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:12:05.640 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:06.593 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:07.628 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:12:08.594 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:12:09.652 [TEMP] obj=29.0C amb=29.2C OK fails=0 recov=0
+16:12:09.845 [Sensor] Spread Trigger #1 detected at pos -7285
+16:12:09.911 [Spread Cycle 2] CCW Sensor Detected at step -7285 -> Sweep 2 complete!
+16:12:09.911 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:12:09.911 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":0,"target":50,"percentage":0,"temp":28.9}
+16:12:09.911 [SM State Transition] -> SPREAD STP
+16:12:09.911 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:12:10.642 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:11.591 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:12.597 [TEMP] obj=29.0C amb=29.2C OK fails=0 recov=0
+16:12:13.634 [TEMP] obj=29.0C amb=29.2C OK fails=0 recov=0
+16:12:14.595 [TEMP] obj=29.0C amb=29.1C OK fails=0 recov=0
+16:12:15.032 [Lid] Moving to absolute position: -8000 steps
+16:12:15.596 [TEMP] obj=29.0C amb=29.2C OK fails=0 recov=0
+16:12:16.633 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:17.523 [Lid] Position arrived: -8000
+16:12:17.583 [SM State Transition] -> STATION MVG
+16:12:17.583 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:12:17.648 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:18.612 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:19.641 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:20.618 [TEMP] obj=28.9C amb=29.2C OK fails=0 recov=0
+16:12:21.594 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:22.368 [Sensor] Station Notch #1 detected at pos -19083
+16:12:22.368 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19083
+16:12:22.368 [SM State Transition] -> STATION STP
+16:12:22.431 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:12:22.431 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:12:22.431 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 1 / 50
+16:12:22.431 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":1,"target":50,"percentage":2,"temp":28.6}
+16:12:22.431 [Lid] Moving to absolute position: -10550 steps
+16:12:22.625 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:23.610 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:24.637 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:24.947 [Lid] Position arrived: -10550
+16:12:24.947 [SM State Transition] -> TEMP CHECK
+16:12:24.947 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.6 C) -> Proceeding directly to pour pass!
+16:12:24.947 [SM State Transition] -> RELAY SEQ
+16:12:25.008 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:12:25.637 [TEMP] obj=28.5C amb=29.2C OK fails=0 recov=0
+16:12:26.591 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:12:27.626 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:28.628 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:29.612 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:30.626 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:31.102 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:12:31.102 [SM State Transition] -> SPREAD MVG
+16:12:31.102 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.5 C
+16:12:31.102 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:12:31.610 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:32.628 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:33.655 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:34.621 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:35.386 [Sensor] Spread Trigger #1 detected at pos 7340
+16:12:35.455 [Spread Cycle 1] CW Sensor Detected at step 7340 -> Sweep 1 complete!
+16:12:35.519 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:12:35.522 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:12:35.647 [TEMP] obj=28.5C amb=29.2C OK fails=0 recov=0
+16:12:36.612 [TEMP] obj=28.5C amb=29.2C OK fails=0 recov=0
+16:12:37.593 [TEMP] obj=28.5C amb=29.2C OK fails=0 recov=0
+16:12:38.628 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:39.594 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:39.800 [Sensor] Spread Trigger #1 detected at pos -7284
+16:12:39.866 [Spread Cycle 2] CCW Sensor Detected at step -7284 -> Sweep 2 complete!
+16:12:39.866 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:12:39.869 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":1,"target":50,"percentage":2,"temp":28.4}
+16:12:39.869 [SM State Transition] -> SPREAD STP
+16:12:39.869 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:12:40.619 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:41.629 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:12:42.599 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:43.648 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:44.630 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:45.014 [Lid] Moving to absolute position: -8000 steps
+16:12:45.635 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:46.593 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:12:47.501 [Lid] Position arrived: -8000
+16:12:47.570 [SM State Transition] -> STATION MVG
+16:12:47.570 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:12:47.637 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:48.645 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:49.652 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:50.600 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:12:51.641 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:52.350 [Sensor] Station Notch #1 detected at pos -19159
+16:12:52.416 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19159
+16:12:52.416 [SM State Transition] -> STATION STP
+16:12:52.416 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:12:52.416 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:12:52.416 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 2 / 50
+16:12:52.416 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":2,"target":50,"percentage":4,"temp":28.3}
+16:12:52.416 [Lid] Moving to absolute position: -10550 steps
+16:12:52.607 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:12:53.612 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:12:54.618 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:12:54.935 [Lid] Position arrived: -10550
+16:12:54.938 [SM State Transition] -> TEMP CHECK
+16:12:54.938 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.3 C) -> Proceeding directly to pour pass!
+16:12:54.999 [SM State Transition] -> RELAY SEQ
+16:12:54.999 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:12:55.660 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:12:56.630 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:12:57.635 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:12:58.595 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:12:59.630 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:13:00.074 [UART RX RAW] �
+16:13:00.074 [UART RX Error] JSON Parse Error: InvalidInput
+16:13:00.589 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:01.091 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:13:01.091 [SM State Transition] -> SPREAD MVG
+16:13:01.091 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.4 C
+16:13:01.091 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:13:01.590 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:13:02.648 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:03.590 [TEMP] obj=28.5C amb=29.2C OK fails=0 recov=0
+16:13:04.649 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:05.426 [Sensor] Spread Trigger #1 detected at pos 7340
+16:13:05.426 [Spread Cycle 1] CW Sensor Detected at step 7340 -> Sweep 1 complete!
+16:13:05.496 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:13:05.496 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:13:05.613 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:13:06.613 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:13:07.636 [TEMP] obj=28.5C amb=29.2C OK fails=0 recov=0
+16:13:08.641 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:13:09.605 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:13:09.804 [Sensor] Spread Trigger #1 detected at pos -7284
+16:13:09.868 [Spread Cycle 2] CCW Sensor Detected at step -7284 -> Sweep 2 complete!
+16:13:09.868 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:13:09.868 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":2,"target":50,"percentage":4,"temp":28.4}
+16:13:09.868 [SM State Transition] -> SPREAD STP
+16:13:09.868 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:13:10.618 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:11.637 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:12.637 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:13.608 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:13:14.595 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:14.978 [Lid] Moving to absolute position: -8000 steps
+16:13:15.607 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:16.625 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:17.544 [Lid] Position arrived: -8000
+16:13:17.544 [SM State Transition] -> STATION MVG
+16:13:17.544 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:13:17.609 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:13:18.639 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:13:19.585 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:13:20.625 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:21.620 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:22.373 [Sensor] Station Notch #1 detected at pos -19172
+16:13:22.373 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19172
+16:13:22.373 [SM State Transition] -> STATION STP
+16:13:22.373 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:13:22.373 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:13:22.373 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 3 / 50
+16:13:22.435 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":3,"target":50,"percentage":6,"temp":28.7}
+16:13:22.435 [Lid] Moving to absolute position: -10550 steps
+16:13:22.627 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:13:23.603 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:24.625 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:13:24.944 [Lid] Position arrived: -10550
+16:13:24.946 [SM State Transition] -> TEMP CHECK
+16:13:24.946 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.7 C) -> Proceeding directly to pour pass!
+16:13:24.946 [SM State Transition] -> RELAY SEQ
+16:13:24.946 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:13:25.591 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:13:26.635 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:27.585 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:28.591 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:29.610 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:30.590 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:31.082 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:13:31.082 [SM State Transition] -> SPREAD MVG
+16:13:31.082 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.7 C
+16:13:31.082 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:13:31.593 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:32.596 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:33.592 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:13:34.658 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:35.421 [Sensor] Spread Trigger #1 detected at pos 7340
+16:13:35.421 [Spread Cycle 1] CW Sensor Detected at step 7340 -> Sweep 1 complete!
+16:13:35.539 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:13:35.539 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:13:35.603 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:36.634 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:37.590 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:38.600 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:39.615 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:13:39.807 [Sensor] Spread Trigger #1 detected at pos -7285
+16:13:39.868 [Spread Cycle 2] CCW Sensor Detected at step -7285 -> Sweep 2 complete!
+16:13:39.868 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:13:39.868 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":3,"target":50,"percentage":6,"temp":28.8}
+16:13:39.868 [SM State Transition] -> SPREAD STP
+16:13:39.868 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:13:40.628 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:41.659 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:42.617 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:43.590 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:44.611 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:13:44.979 [Lid] Moving to absolute position: -8000 steps
+16:13:45.608 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:13:46.616 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:47.506 [Lid] Position arrived: -8000
+16:13:47.506 [SM State Transition] -> STATION MVG
+16:13:47.506 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:13:47.629 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:48.600 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:49.614 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:13:50.648 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:13:51.586 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:52.360 [Sensor] Station Notch #1 detected at pos -19165
+16:13:52.360 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19165
+16:13:52.360 [SM State Transition] -> STATION STP
+16:13:52.360 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:13:52.364 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:13:52.426 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 4 / 50
+16:13:52.426 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":4,"target":50,"percentage":8,"temp":28.6}
+16:13:52.426 [Lid] Moving to absolute position: -10550 steps
+16:13:52.614 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:13:53.637 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:13:54.590 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:54.958 [Lid] Position arrived: -10550
+16:13:54.958 [SM State Transition] -> TEMP CHECK
+16:13:54.958 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.6 C) -> Proceeding directly to pour pass!
+16:13:54.958 [SM State Transition] -> RELAY SEQ
+16:13:54.958 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:13:55.601 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:56.630 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:57.588 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:13:58.615 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:13:59.633 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:00.069 [UART RX RAW] �
+16:14:00.069 [UART RX Error] JSON Parse Error: InvalidInput
+16:14:00.592 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:01.042 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:14:01.100 [SM State Transition] -> SPREAD MVG
+16:14:01.100 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.7 C
+16:14:01.100 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:14:01.634 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:02.630 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:03.636 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:04.657 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:05.414 [Sensor] Spread Trigger #1 detected at pos 7340
+16:14:05.414 [Spread Cycle 1] CW Sensor Detected at step 7340 -> Sweep 1 complete!
+16:14:05.539 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:14:05.539 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:14:05.610 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:06.600 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:07.632 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:08.596 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:09.620 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:09.811 [Sensor] Spread Trigger #1 detected at pos -7285
+16:14:09.866 [Spread Cycle 2] CCW Sensor Detected at step -7285 -> Sweep 2 complete!
+16:14:09.866 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:14:09.866 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":4,"target":50,"percentage":8,"temp":28.6}
+16:14:09.866 [SM State Transition] -> SPREAD STP
+16:14:09.866 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:14:10.586 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:11.623 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:12.600 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:13.607 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:14.596 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:14:14.993 [Lid] Moving to absolute position: -8000 steps
+16:14:15.620 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:16.586 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:17.548 [Lid] Position arrived: -8000
+16:14:17.548 [SM State Transition] -> STATION MVG
+16:14:17.548 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:14:17.605 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:18.645 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:19.610 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:14:20.597 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:21.604 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:22.367 [Sensor] Station Notch #1 detected at pos -19126
+16:14:22.367 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19126
+16:14:22.367 [SM State Transition] -> STATION STP
+16:14:22.367 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:14:22.367 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:14:22.367 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 5 / 50
+16:14:22.367 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":5,"target":50,"percentage":10,"temp":28.3}
+16:14:22.367 [Lid] Moving to absolute position: -10550 steps
+16:14:22.626 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:23.636 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:24.598 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:24.915 [Lid] Position arrived: -10550
+16:14:24.915 [SM State Transition] -> TEMP CHECK
+16:14:24.915 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.3 C) -> Proceeding directly to pour pass!
+16:14:24.974 [SM State Transition] -> RELAY SEQ
+16:14:24.974 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:14:25.642 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:26.608 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:27.613 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:28.641 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:14:29.604 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:30.623 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:31.071 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:14:31.071 [SM State Transition] -> SPREAD MVG
+16:14:31.071 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.3 C
+16:14:31.071 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:14:31.639 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:32.603 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:33.598 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:14:34.614 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:35.373 [Sensor] Spread Trigger #1 detected at pos 7340
+16:14:35.373 [Spread Cycle 1] CW Sensor Detected at step 7340 -> Sweep 1 complete!
+16:14:35.493 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:14:35.493 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:14:35.621 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:36.626 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:37.613 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:14:38.627 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:39.620 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:39.753 [Sensor] Spread Trigger #1 detected at pos -7284
+16:14:39.827 [Spread Cycle 2] CCW Sensor Detected at step -7284 -> Sweep 2 complete!
+16:14:39.827 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:14:39.829 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":5,"target":50,"percentage":10,"temp":28.3}
+16:14:39.893 [SM State Transition] -> SPREAD STP
+16:14:39.893 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:14:40.595 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:41.620 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:42.634 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:43.592 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:44.587 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:44.964 [Lid] Moving to absolute position: -8000 steps
+16:14:45.603 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:46.599 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:47.499 [Lid] Position arrived: -8000
+16:14:47.499 [SM State Transition] -> STATION MVG
+16:14:47.499 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:14:47.635 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:48.638 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:14:49.595 [TEMP] obj=28.5C amb=29.2C OK fails=0 recov=0
+16:14:50.625 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:14:51.636 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:52.339 [Sensor] Station Notch #1 detected at pos -19199
+16:14:52.339 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19199
+16:14:52.339 [SM State Transition] -> STATION STP
+16:14:52.409 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:14:52.409 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:14:52.411 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 6 / 50
+16:14:52.411 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":6,"target":50,"percentage":12,"temp":28.3}
+16:14:52.411 [Lid] Moving to absolute position: -10550 steps
+16:14:52.604 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:53.634 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:14:54.598 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:54.923 [Lid] Position arrived: -10550
+16:14:54.923 [SM State Transition] -> TEMP CHECK
+16:14:54.923 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.3 C) -> Proceeding directly to pour pass!
+16:14:54.923 [SM State Transition] -> RELAY SEQ
+16:14:54.984 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:14:55.599 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:56.639 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:57.585 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:57.965 [UART RX RAW] �
+16:14:57.967 [UART RX Error] JSON Parse Error: InvalidInput
+16:14:58.596 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:14:59.586 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:00.606 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:01.043 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:15:01.043 [SM State Transition] -> SPREAD MVG
+16:15:01.043 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.3 C
+16:15:01.043 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:15:01.624 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:02.625 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:03.590 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:04.599 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:05.415 [Sensor] Spread Trigger #1 detected at pos 7341
+16:15:05.415 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:15:05.482 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:15:05.482 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:15:05.612 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:06.631 [TEMP] obj=28.3C amb=29.3C OK fails=0 recov=0
+16:15:07.633 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:08.588 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:15:09.590 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:09.773 [Sensor] Spread Trigger #1 detected at pos -7286
+16:15:09.844 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:15:09.845 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:15:09.845 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":6,"target":50,"percentage":12,"temp":28.4}
+16:15:09.845 [SM State Transition] -> SPREAD STP
+16:15:09.845 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:15:10.620 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:11.637 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:12.643 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:13.622 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:14.633 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:14.953 [Lid] Moving to absolute position: -8000 steps
+16:15:15.603 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:16.623 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:17.522 [Lid] Position arrived: -8000
+16:15:17.522 [SM State Transition] -> STATION MVG
+16:15:17.522 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:15:17.646 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:15:18.616 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:15:19.586 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:20.615 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:21.650 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:22.351 [Sensor] Station Notch #1 detected at pos -19155
+16:15:22.351 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19155
+16:15:22.351 [SM State Transition] -> STATION STP
+16:15:22.351 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:15:22.351 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:15:22.351 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 7 / 50
+16:15:22.417 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":7,"target":50,"percentage":14,"temp":28.7}
+16:15:22.417 [Lid] Moving to absolute position: -10550 steps
+16:15:22.601 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:23.632 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:24.650 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:24.913 [Lid] Position arrived: -10550
+16:15:24.913 [SM State Transition] -> TEMP CHECK
+16:15:24.913 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.6 C) -> Proceeding directly to pour pass!
+16:15:24.977 [SM State Transition] -> RELAY SEQ
+16:15:24.977 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:15:25.629 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:26.606 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:27.609 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:28.608 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:29.600 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:30.603 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:31.050 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:15:31.050 [SM State Transition] -> SPREAD MVG
+16:15:31.050 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.6 C
+16:15:31.050 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:15:31.623 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:32.644 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:33.599 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:15:34.618 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:35.369 [Sensor] Spread Trigger #1 detected at pos 7341
+16:15:35.369 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:15:35.497 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:15:35.497 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:15:35.628 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:36.637 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:37.614 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:38.630 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:39.585 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:39.769 [Sensor] Spread Trigger #1 detected at pos -7286
+16:15:39.835 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:15:39.835 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:15:39.836 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":7,"target":50,"percentage":14,"temp":28.7}
+16:15:39.836 [SM State Transition] -> SPREAD STP
+16:15:39.836 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:15:40.589 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:41.632 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:15:42.600 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:43.601 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:44.641 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:44.964 [Lid] Moving to absolute position: -8000 steps
+16:15:45.605 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:46.642 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:47.473 [Lid] Position arrived: -8000
+16:15:47.546 [SM State Transition] -> STATION MVG
+16:15:47.546 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:15:47.610 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:48.640 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:49.602 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:15:50.623 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:15:51.625 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:15:52.371 [Sensor] Station Notch #1 detected at pos -19150
+16:15:52.371 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19150
+16:15:52.371 [SM State Transition] -> STATION STP
+16:15:52.371 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:15:52.371 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:15:52.371 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 8 / 50
+16:15:52.371 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":8,"target":50,"percentage":16,"temp":28.6}
+16:15:52.371 [Lid] Moving to absolute position: -10550 steps
+16:15:52.623 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:53.619 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:15:54.636 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:54.949 [Lid] Position arrived: -10550
+16:15:54.949 [SM State Transition] -> TEMP CHECK
+16:15:54.949 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.6 C) -> Proceeding directly to pour pass!
+16:15:54.949 [SM State Transition] -> RELAY SEQ
+16:15:54.949 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:15:55.592 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:56.619 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:57.640 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:15:57.965 [UART RX RAW] �
+16:15:57.965 [UART RX Error] JSON Parse Error: InvalidInput
+16:15:58.592 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:15:59.617 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:00.648 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:01.038 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:16:01.038 [SM State Transition] -> SPREAD MVG
+16:16:01.038 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.7 C
+16:16:01.038 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:16:01.616 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:02.623 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:03.625 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:04.582 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:05.356 [Sensor] Spread Trigger #1 detected at pos 7341
+16:16:05.356 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:16:05.475 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:16:05.475 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:16:05.607 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:06.630 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:16:07.598 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:16:08.620 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:16:09.630 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:09.755 [Sensor] Spread Trigger #1 detected at pos -7286
+16:16:09.821 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:16:09.821 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:16:09.821 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":8,"target":50,"percentage":16,"temp":28.6}
+16:16:09.879 [SM State Transition] -> SPREAD STP
+16:16:09.879 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:16:10.641 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:11.641 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:12.585 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:16:13.594 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:14.607 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:16:14.986 [Lid] Moving to absolute position: -8000 steps
+16:16:15.605 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:16:16.599 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:16:17.473 [Lid] Position arrived: -8000
+16:16:17.473 [SM State Transition] -> STATION MVG
+16:16:17.473 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:16:17.600 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:16:18.629 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:16:19.597 [TEMP] obj=28.8C amb=29.2C OK fails=0 recov=0
+16:16:20.632 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:16:21.588 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:22.337 [Sensor] Station Notch #1 detected at pos -19131
+16:16:22.337 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19131
+16:16:22.337 [SM State Transition] -> STATION STP
+16:16:22.339 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:16:22.339 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:16:22.339 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 9 / 50
+16:16:22.395 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":9,"target":50,"percentage":18,"temp":28.3}
+16:16:22.395 [Lid] Moving to absolute position: -10550 steps
+16:16:22.603 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:23.595 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:24.636 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:24.894 [Lid] Position arrived: -10550
+16:16:24.894 [SM State Transition] -> TEMP CHECK
+16:16:24.969 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.4 C) -> Proceeding directly to pour pass!
+16:16:24.969 [SM State Transition] -> RELAY SEQ
+16:16:24.969 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:16:25.599 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:26.641 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:27.591 [TEMP] obj=28.3C amb=29.3C OK fails=0 recov=0
+16:16:28.602 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:29.640 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:30.603 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:31.051 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:16:31.051 [SM State Transition] -> SPREAD MVG
+16:16:31.051 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.4 C
+16:16:31.051 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:16:31.621 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:32.594 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:33.607 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:34.638 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:35.352 [Sensor] Spread Trigger #1 detected at pos 7341
+16:16:35.354 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:16:35.493 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:16:35.493 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:16:35.616 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:36.630 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:16:37.620 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:38.630 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:39.633 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:39.769 [Sensor] Spread Trigger #1 detected at pos -7286
+16:16:39.832 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:16:39.832 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:16:39.832 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":9,"target":50,"percentage":18,"temp":28.4}
+16:16:39.832 [SM State Transition] -> SPREAD STP
+16:16:39.832 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:16:40.620 [TEMP] obj=28.3C amb=29.3C OK fails=0 recov=0
+16:16:41.642 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:42.587 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:43.688 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:44.583 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:16:44.985 [Lid] Moving to absolute position: -8000 steps
+16:16:45.612 [TEMP] obj=28.3C amb=29.3C OK fails=0 recov=0
+16:16:46.627 [TEMP] obj=28.3C amb=29.3C OK fails=0 recov=0
+16:16:47.465 [Lid] Position arrived: -8000
+16:16:47.465 [SM State Transition] -> STATION MVG
+16:16:47.465 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:16:47.593 [TEMP] obj=28.3C amb=29.3C OK fails=0 recov=0
+16:16:48.612 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:49.642 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:16:50.640 [TEMP] obj=28.5C amb=29.2C OK fails=0 recov=0
+16:16:51.633 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:52.362 [Sensor] Station Notch #1 detected at pos -19196
+16:16:52.362 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19196
+16:16:52.362 [SM State Transition] -> STATION STP
+16:16:52.362 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:16:52.362 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:16:52.362 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 10 / 50
+16:16:52.362 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":10,"target":50,"percentage":20,"temp":28.3}
+16:16:52.362 [Lid] Moving to absolute position: -10550 steps
+16:16:52.621 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:53.582 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:54.619 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:54.931 [Lid] Position arrived: -10550
+16:16:54.931 [SM State Transition] -> TEMP CHECK
+16:16:54.931 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.3 C) -> Proceeding directly to pour pass!
+16:16:54.931 [SM State Transition] -> RELAY SEQ
+16:16:54.931 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:16:55.639 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:56.608 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:57.616 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:16:58.592 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:16:59.583 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:00.586 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:01.031 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:17:01.031 [SM State Transition] -> SPREAD MVG
+16:17:01.031 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.3 C
+16:17:01.031 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:17:01.584 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:17:02.586 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:17:03.627 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:04.617 [TEMP] obj=28.3C amb=29.3C OK fails=0 recov=0
+16:17:05.343 [Sensor] Spread Trigger #1 detected at pos 7341
+16:17:05.400 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:17:05.458 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:17:05.458 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:17:05.583 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:17:06.616 [TEMP] obj=28.3C amb=29.2C OK fails=0 recov=0
+16:17:07.597 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:08.608 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:09.621 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:09.743 [Sensor] Spread Trigger #1 detected at pos -7286
+16:17:09.808 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:17:09.808 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:17:09.813 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":10,"target":50,"percentage":20,"temp":28.4}
+16:17:09.871 [SM State Transition] -> SPREAD STP
+16:17:09.871 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:17:10.643 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:11.628 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:12.602 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:17:13.599 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:14.601 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:14.922 [Lid] Moving to absolute position: -8000 steps
+16:17:15.626 [TEMP] obj=28.4C amb=29.2C OK fails=0 recov=0
+16:17:16.590 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:17.475 [Lid] Position arrived: -8000
+16:17:17.475 [SM State Transition] -> STATION MVG
+16:17:17.475 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:17:17.602 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:17:18.586 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:17:19.621 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:20.585 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:17:21.616 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:22.372 [Sensor] Station Notch #1 detected at pos -19185
+16:17:22.372 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19185
+16:17:22.372 [SM State Transition] -> STATION STP
+16:17:22.372 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:17:22.372 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:17:22.372 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 11 / 50
+16:17:22.372 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":11,"target":50,"percentage":22,"temp":28.6}
+16:17:22.372 [Lid] Moving to absolute position: -10550 steps
+16:17:22.617 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:23.615 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:24.630 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:24.942 [Lid] Position arrived: -10550
+16:17:24.942 [SM State Transition] -> TEMP CHECK
+16:17:24.942 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.7 C) -> Proceeding directly to pour pass!
+16:17:24.942 [SM State Transition] -> RELAY SEQ
+16:17:24.942 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:17:25.595 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:26.640 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:27.605 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:17:28.643 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:29.632 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:30.594 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:31.064 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:17:31.064 [SM State Transition] -> SPREAD MVG
+16:17:31.064 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.6 C
+16:17:31.064 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:17:31.630 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:17:32.630 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:33.590 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:34.600 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:35.389 [Sensor] Spread Trigger #1 detected at pos 7341
+16:17:35.389 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:17:35.470 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:17:35.470 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:17:35.602 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:36.625 [TEMP] obj=28.7C amb=29.2C OK fails=0 recov=0
+16:17:37.632 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:38.642 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:17:39.634 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:39.755 [Sensor] Spread Trigger #1 detected at pos -7286
+16:17:39.817 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:17:39.817 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:17:39.817 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":11,"target":50,"percentage":22,"temp":28.6}
+16:17:39.890 [SM State Transition] -> SPREAD STP
+16:17:39.890 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:17:40.631 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:41.582 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:42.588 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:43.636 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:44.588 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:44.965 [Lid] Moving to absolute position: -8000 steps
+16:17:45.603 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:17:46.613 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:17:47.493 [Lid] Position arrived: -8000
+16:17:47.493 [SM State Transition] -> STATION MVG
+16:17:47.493 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:17:47.630 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:17:48.608 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:49.625 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:17:50.589 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:17:51.592 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:52.346 [Sensor] Station Notch #1 detected at pos -19126
+16:17:52.346 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19126
+16:17:52.346 [SM State Transition] -> STATION STP
+16:17:52.346 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:17:52.346 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:17:52.346 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 12 / 50
+16:17:52.346 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":12,"target":50,"percentage":24,"temp":28.6}
+16:17:52.346 [Lid] Moving to absolute position: -10550 steps
+16:17:52.598 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:53.622 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:54.630 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:54.887 [Lid] Position arrived: -10550
+16:17:54.887 [SM State Transition] -> TEMP CHECK
+16:17:54.887 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.6 C) -> Proceeding directly to pour pass!
+16:17:54.952 [SM State Transition] -> RELAY SEQ
+16:17:54.952 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:17:55.588 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:56.587 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:17:57.629 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:17:58.588 [TEMP] obj=24.2C amb=29.3C OK fails=0 recov=0
+16:17:59.611 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:00.632 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:01.037 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:18:01.037 [SM State Transition] -> SPREAD MVG
+16:18:01.037 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.6 C
+16:18:01.037 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:18:01.624 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:02.591 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:03.630 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:04.594 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:18:05.362 [Sensor] Spread Trigger #1 detected at pos 7341
+16:18:05.364 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:18:05.495 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:18:05.495 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:18:05.621 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:06.586 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:07.606 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:18:08.629 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:09.581 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:09.781 [Sensor] Spread Trigger #1 detected at pos -7286
+16:18:09.845 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:18:09.845 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:18:09.845 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":12,"target":50,"percentage":24,"temp":28.6}
+16:18:09.845 [SM State Transition] -> SPREAD STP
+16:18:09.845 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:18:10.605 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:11.630 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:12.580 [TEMP] obj=28.6C amb=29.2C OK fails=0 recov=0
+16:18:13.636 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:14.590 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:18:14.961 [Lid] Moving to absolute position: -8000 steps
+16:18:15.607 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:16.604 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:17.485 [Lid] Position arrived: -8000
+16:18:17.485 [SM State Transition] -> STATION MVG
+16:18:17.487 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:18:17.612 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:18.630 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:18:19.601 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:18:20.614 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:21.623 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:22.331 [Sensor] Station Notch #1 detected at pos -19147
+16:18:22.331 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19147
+16:18:22.331 [SM State Transition] -> STATION STP
+16:18:22.331 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:18:22.331 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:18:22.331 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 13 / 50
+16:18:22.331 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":13,"target":50,"percentage":26,"temp":28.2}
+16:18:22.405 [Lid] Moving to absolute position: -10550 steps
+16:18:22.591 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:23.598 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:24.628 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:24.897 [Lid] Position arrived: -10550
+16:18:24.897 [SM State Transition] -> TEMP CHECK
+16:18:24.897 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.4 C) -> Proceeding directly to pour pass!
+16:18:24.897 [SM State Transition] -> RELAY SEQ
+16:18:24.897 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:18:25.582 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:26.592 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:27.627 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:28.632 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:29.589 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:30.604 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:31.049 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:18:31.049 [SM State Transition] -> SPREAD MVG
+16:18:31.049 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.4 C
+16:18:31.049 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:18:31.620 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:32.643 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:33.591 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:34.585 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:35.359 [Sensor] Spread Trigger #1 detected at pos 7341
+16:18:35.359 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:18:35.485 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:18:35.486 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:18:35.597 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:36.587 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:37.602 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:38.635 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:39.601 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:39.730 [Sensor] Spread Trigger #1 detected at pos -7286
+16:18:39.794 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:18:39.794 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:18:39.794 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":13,"target":50,"percentage":26,"temp":28.4}
+16:18:39.857 [SM State Transition] -> SPREAD STP
+16:18:39.857 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:18:40.583 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:41.584 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:42.613 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:43.587 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:44.586 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:44.968 [Lid] Moving to absolute position: -8000 steps
+16:18:45.591 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:46.582 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:47.472 [Lid] Position arrived: -8000
+16:18:47.472 [SM State Transition] -> STATION MVG
+16:18:47.472 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:18:47.601 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:48.583 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:49.583 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:18:50.597 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:18:51.621 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:52.317 [Sensor] Station Notch #1 detected at pos -19168
+16:18:52.317 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19168
+16:18:52.317 [SM State Transition] -> STATION STP
+16:18:52.317 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:18:52.317 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:18:52.317 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 14 / 50
+16:18:52.393 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":14,"target":50,"percentage":28,"temp":28.4}
+16:18:52.393 [Lid] Moving to absolute position: -10550 steps
+16:18:52.591 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:53.623 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:18:54.609 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:54.869 [Lid] Position arrived: -10550
+16:18:54.935 [SM State Transition] -> TEMP CHECK
+16:18:54.935 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.4 C) -> Proceeding directly to pour pass!
+16:18:54.935 [SM State Transition] -> RELAY SEQ
+16:18:54.935 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:18:55.613 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:56.637 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:57.638 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:57.950 [UART RX RAW] �
+16:18:57.950 [UART RX Error] JSON Parse Error: InvalidInput
+16:18:58.610 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:18:59.613 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:00.614 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:01.000 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:19:01.000 [SM State Transition] -> SPREAD MVG
+16:19:01.000 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.5 C
+16:19:01.062 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:19:01.623 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:02.621 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:03.628 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:04.579 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:05.361 [Sensor] Spread Trigger #1 detected at pos 7341
+16:19:05.361 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:19:05.502 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:19:05.502 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:19:05.622 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:06.595 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:19:07.600 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:19:08.586 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:09.606 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:09.734 [Sensor] Spread Trigger #1 detected at pos -7286
+16:19:09.798 [Spread Cycle 2] CCW Sensor Detected at step -7286 -> Sweep 2 complete!
+16:19:09.798 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:19:09.798 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":14,"target":50,"percentage":28,"temp":28.4}
+16:19:09.798 [SM State Transition] -> SPREAD STP
+16:19:09.798 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:19:10.584 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:11.610 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:19:12.630 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:13.642 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:14.645 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:14.904 [Lid] Moving to absolute position: -8000 steps
+16:19:15.621 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:16.602 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:17.455 [Lid] Position arrived: -8000
+16:19:17.455 [SM State Transition] -> STATION MVG
+16:19:17.455 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:19:17.579 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:19:18.608 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:19:19.635 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:20.603 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:19:21.615 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:22.311 [Sensor] Station Notch #1 detected at pos -19170
+16:19:22.311 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19170
+16:19:22.311 [SM State Transition] -> STATION STP
+16:19:22.311 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:19:22.311 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:19:22.365 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 15 / 50
+16:19:22.365 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":15,"target":50,"percentage":30,"temp":28.6}
+16:19:22.365 [Lid] Moving to absolute position: -10550 steps
+16:19:22.633 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:23.614 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:24.619 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:24.885 [Lid] Position arrived: -10550
+16:19:24.885 [SM State Transition] -> TEMP CHECK
+16:19:24.887 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.7 C) -> Proceeding directly to pour pass!
+16:19:24.887 [SM State Transition] -> RELAY SEQ
+16:19:24.887 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:19:25.579 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:26.615 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:27.594 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:28.582 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:19:29.591 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:30.622 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:30.989 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:19:31.055 [SM State Transition] -> SPREAD MVG
+16:19:31.055 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.7 C
+16:19:31.055 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:19:31.623 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:19:32.579 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:33.611 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:19:34.601 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:35.358 [Sensor] Spread Trigger #1 detected at pos 7341
+16:19:35.358 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:19:35.477 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:19:35.477 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:19:35.602 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:19:36.580 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:37.600 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:38.632 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:39.581 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:39.720 [Sensor] Spread Trigger #1 detected at pos -7287
+16:19:39.840 [Spread Cycle 2] CCW Sensor Detected at step -7287 -> Sweep 2 complete!
+16:19:39.840 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:19:39.840 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":15,"target":50,"percentage":30,"temp":28.6}
+16:19:39.840 [SM State Transition] -> SPREAD STP
+16:19:39.840 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:19:40.621 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:41.618 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:42.616 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:43.587 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:44.590 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:44.901 [Lid] Moving to absolute position: -8000 steps
+16:19:45.593 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:46.608 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:47.451 [Lid] Position arrived: -8000
+16:19:47.451 [SM State Transition] -> STATION MVG
+16:19:47.451 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:19:47.578 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:48.578 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:49.587 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:19:50.592 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:51.625 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:52.331 [Sensor] Station Notch #1 detected at pos -19150
+16:19:52.331 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19150
+16:19:52.331 [SM State Transition] -> STATION STP
+16:19:52.331 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:19:52.331 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:19:52.331 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 16 / 50
+16:19:52.331 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":16,"target":50,"percentage":32,"temp":28.6}
+16:19:52.331 [Lid] Moving to absolute position: -10550 steps
+16:19:52.599 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:53.627 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:54.589 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:54.906 [Lid] Position arrived: -10550
+16:19:54.906 [SM State Transition] -> TEMP CHECK
+16:19:54.906 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.6 C) -> Proceeding directly to pour pass!
+16:19:54.908 [SM State Transition] -> RELAY SEQ
+16:19:54.908 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:19:55.589 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:56.606 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:57.582 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:19:57.905 [UART RX RAW] �
+16:19:57.905 [UART RX Error] JSON Parse Error: InvalidInput
+16:19:58.621 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:19:59.647 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:00.021 [UART RX RAW] �
+16:20:00.023 [UART RX Error] JSON Parse Error: InvalidInput
+16:20:00.604 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:01.001 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:20:01.001 [SM State Transition] -> SPREAD MVG
+16:20:01.001 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.6 C
+16:20:01.001 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:20:01.582 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:20:02.630 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:03.580 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:04.599 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:05.369 [Sensor] Spread Trigger #1 detected at pos 7341
+16:20:05.369 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:20:05.429 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:20:05.429 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:20:05.623 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:06.585 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:07.609 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:08.620 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:09.636 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:09.759 [Sensor] Spread Trigger #1 detected at pos -7287
+16:20:09.825 [Spread Cycle 2] CCW Sensor Detected at step -7287 -> Sweep 2 complete!
+16:20:09.825 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:20:09.825 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":16,"target":50,"percentage":32,"temp":28.6}
+16:20:09.825 [SM State Transition] -> SPREAD STP
+16:20:09.825 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:20:10.583 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:11.599 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:12.587 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:13.613 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:14.593 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:20:14.907 [Lid] Moving to absolute position: -8000 steps
+16:20:15.620 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:16.626 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:17.438 [Lid] Position arrived: -8000
+16:20:17.438 [SM State Transition] -> STATION MVG
+16:20:17.438 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:20:17.614 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:18.618 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:19.600 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:20:20.624 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:21.635 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:22.286 [Sensor] Station Notch #1 detected at pos -19170
+16:20:22.286 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19170
+16:20:22.356 [SM State Transition] -> STATION STP
+16:20:22.356 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:20:22.356 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:20:22.356 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 17 / 50
+16:20:22.356 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":17,"target":50,"percentage":34,"temp":28.4}
+16:20:22.356 [Lid] Moving to absolute position: -10550 steps
+16:20:22.605 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:23.631 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:24.588 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:24.904 [Lid] Position arrived: -10550
+16:20:24.904 [SM State Transition] -> TEMP CHECK
+16:20:24.904 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.4 C) -> Proceeding directly to pour pass!
+16:20:24.908 [SM State Transition] -> RELAY SEQ
+16:20:24.908 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:20:25.596 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:26.609 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:27.576 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:28.604 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:29.613 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:30.059 [UART RX RAW] �
+16:20:30.059 [UART RX Error] JSON Parse Error: InvalidInput
+16:20:30.618 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:30.992 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:20:30.992 [SM State Transition] -> SPREAD MVG
+16:20:30.992 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.4 C
+16:20:31.064 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:20:31.591 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:32.619 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:33.588 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:34.595 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:35.360 [Sensor] Spread Trigger #1 detected at pos 7341
+16:20:35.361 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:20:35.439 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:20:35.441 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:20:35.633 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:36.588 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:37.610 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:20:38.587 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:39.594 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:39.722 [Sensor] Spread Trigger #1 detected at pos -7287
+16:20:39.788 [Spread Cycle 2] CCW Sensor Detected at step -7287 -> Sweep 2 complete!
+16:20:39.788 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:20:39.788 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":17,"target":50,"percentage":34,"temp":28.4}
+16:20:39.790 [SM State Transition] -> SPREAD STP
+16:20:39.790 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:20:40.613 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:41.579 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:42.615 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:43.619 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:44.608 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:44.927 [Lid] Moving to absolute position: -8000 steps
+16:20:45.577 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:46.602 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:47.448 [Lid] Position arrived: -8000
+16:20:47.448 [SM State Transition] -> STATION MVG
+16:20:47.448 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:20:47.576 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:48.599 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:49.602 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:20:50.618 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:20:51.588 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:52.305 [Sensor] Station Notch #1 detected at pos -19174
+16:20:52.305 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19174
+16:20:52.305 [SM State Transition] -> STATION STP
+16:20:52.305 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:20:52.305 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:20:52.308 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 18 / 50
+16:20:52.364 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":18,"target":50,"percentage":36,"temp":28.4}
+16:20:52.364 [Lid] Moving to absolute position: -10550 steps
+16:20:52.614 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:20:53.630 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:20:54.574 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:54.896 [Lid] Position arrived: -10550
+16:20:54.896 [SM State Transition] -> TEMP CHECK
+16:20:54.896 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.4 C) -> Proceeding directly to pour pass!
+16:20:54.896 [SM State Transition] -> RELAY SEQ
+16:20:54.896 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:20:55.588 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:56.593 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:57.583 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:20:58.592 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:20:59.616 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:00.584 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:01.020 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:21:01.020 [SM State Transition] -> SPREAD MVG
+16:21:01.020 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.4 C
+16:21:01.020 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:21:01.587 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:02.604 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:03.605 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:04.633 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:05.338 [Sensor] Spread Trigger #1 detected at pos 7341
+16:21:05.338 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:21:05.461 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:21:05.461 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:21:05.591 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:06.615 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:07.628 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:08.600 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:09.602 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:09.732 [Sensor] Spread Trigger #1 detected at pos -7287
+16:21:09.794 [Spread Cycle 2] CCW Sensor Detected at step -7287 -> Sweep 2 complete!
+16:21:09.794 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:21:09.796 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":18,"target":50,"percentage":36,"temp":28.5}
+16:21:09.796 [SM State Transition] -> SPREAD STP
+16:21:09.796 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:21:10.632 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:11.605 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:12.608 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:13.613 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:14.593 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:21:14.898 [Lid] Moving to absolute position: -8000 steps
+16:21:15.595 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:16.607 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:17.490 [Lid] Position arrived: -8000
+16:21:17.490 [SM State Transition] -> STATION MVG
+16:21:17.490 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:21:17.619 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:18.617 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:21:19.628 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:20.587 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:21.585 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:22.294 [Sensor] Station Notch #1 detected at pos -19169
+16:21:22.294 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19169
+16:21:22.294 [SM State Transition] -> STATION STP
+16:21:22.294 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:21:22.358 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:21:22.358 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 19 / 50
+16:21:22.358 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":19,"target":50,"percentage":38,"temp":28.6}
+16:21:22.358 [Lid] Moving to absolute position: -10550 steps
+16:21:22.621 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:23.632 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:24.604 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:24.855 [Lid] Position arrived: -10550
+16:21:24.920 [SM State Transition] -> TEMP CHECK
+16:21:24.920 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.8 C) -> Proceeding directly to pour pass!
+16:21:24.920 [SM State Transition] -> RELAY SEQ
+16:21:24.920 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:21:25.612 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:21:26.583 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:27.603 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:28.606 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:29.625 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:30.311 [UI Menu] Navigated DOWN -> Selected Row 0
+16:21:30.572 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:31.024 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:21:31.024 [SM State Transition] -> SPREAD MVG
+16:21:31.024 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.7 C
+16:21:31.024 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:21:31.583 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:32.598 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:33.633 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:34.589 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:35.302 [Sensor] Spread Trigger #1 detected at pos 7341
+16:21:35.373 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:21:35.439 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:21:35.439 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:21:35.628 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:21:36.594 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:37.591 [UI Menu] Navigated DOWN -> Selected Row 1
+16:21:37.591 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:37.972 [UI Menu] Navigated DOWN -> Selected Row 2
+16:21:38.607 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:38.733 [UI Menu] Navigated DOWN -> Selected Row 3
+16:21:39.159 [UI Menu] Navigated DOWN -> Selected Row 4
+16:21:39.646 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:39.710 [Sensor] Spread Trigger #1 detected at pos -7288
+16:21:39.772 [Spread Cycle 2] CCW Sensor Detected at step -7288 -> Sweep 2 complete!
+16:21:39.772 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:21:39.835 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":19,"target":50,"percentage":38,"temp":28.7}
+16:21:39.835 [SM State Transition] -> SPREAD STP
+16:21:39.835 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:21:40.270 [UI Menu] Navigated DOWN -> Selected Row 5
+16:21:40.586 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:40.652 [UI Menu] Navigated DOWN -> Selected Row 6
+16:21:41.590 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:42.257 [UI Menu] Navigated DOWN -> Selected Row 7
+16:21:42.585 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:21:43.123 [UI Menu] Navigated DOWN -> Selected Row 8
+16:21:43.573 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:44.582 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:21:44.928 [Lid] Moving to absolute position: -8000 steps
+16:21:45.585 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:46.588 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:47.490 [Lid] Position arrived: -8000
+16:21:47.491 [SM State Transition] -> STATION MVG
+16:21:47.491 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:21:47.619 [TEMP] obj=28.7C amb=29.4C OK fails=0 recov=0
+16:21:48.600 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:49.602 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:21:50.578 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:21:51.579 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:21:52.322 [Sensor] Station Notch #1 detected at pos -19147
+16:21:52.322 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19147
+16:21:52.322 [SM State Transition] -> STATION STP
+16:21:52.322 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:21:52.322 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:21:52.322 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 20 / 50
+16:21:52.322 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":20,"target":50,"percentage":40,"temp":28.6}
+16:21:52.323 [Lid] Moving to absolute position: -10550 steps
+16:21:52.589 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:21:53.595 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:21:54.577 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:21:54.906 [Lid] Position arrived: -10550
+16:21:54.906 [SM State Transition] -> TEMP CHECK
+16:21:54.906 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.6 C) -> Proceeding directly to pour pass!
+16:21:54.907 [SM State Transition] -> RELAY SEQ
+16:21:54.907 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:21:55.607 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:21:56.616 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:21:57.574 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:21:57.941 [UART RX RAW] �
+16:21:57.941 [UART RX Error] JSON Parse Error: InvalidInput
+16:21:58.598 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:21:59.624 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:00.617 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:01.017 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:22:01.018 [SM State Transition] -> SPREAD MVG
+16:22:01.018 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.5 C
+16:22:01.018 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:22:01.604 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:02.589 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:03.621 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:04.602 [TEMP] obj=28.7C amb=29.4C OK fails=0 recov=0
+16:22:05.324 [Sensor] Spread Trigger #1 detected at pos 7341
+16:22:05.325 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:22:05.448 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:22:05.448 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:22:05.591 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:06.575 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:22:07.615 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:08.634 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:09.588 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:22:09.755 [Sensor] Spread Trigger #1 detected at pos -7287
+16:22:09.816 [Spread Cycle 2] CCW Sensor Detected at step -7287 -> Sweep 2 complete!
+16:22:09.817 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:22:09.817 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":20,"target":50,"percentage":40,"temp":28.7}
+16:22:09.817 [SM State Transition] -> SPREAD STP
+16:22:09.817 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:22:10.588 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:11.627 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:12.625 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:22:13.582 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:14.610 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:22:14.916 [Lid] Moving to absolute position: -8000 steps
+16:22:15.611 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:16.616 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:17.474 [Lid] Position arrived: -8000
+16:22:17.474 [SM State Transition] -> STATION MVG
+16:22:17.474 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:22:17.626 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:22:18.591 [TEMP] obj=28.7C amb=29.3C OK fails=0 recov=0
+16:22:19.604 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:22:20.627 [TEMP] obj=28.6C amb=29.3C OK fails=0 recov=0
+16:22:21.599 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:22.315 [Sensor] Station Notch #1 detected at pos -19134
+16:22:22.315 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19134
+16:22:22.315 [SM State Transition] -> STATION STP
+16:22:22.315 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:22:22.315 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:22:22.315 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 21 / 50
+16:22:22.315 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":21,"target":50,"percentage":42,"temp":28.4}
+16:22:22.315 [Lid] Moving to absolute position: -10550 steps
+16:22:22.593 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:23.579 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:22:24.587 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:24.851 [Lid] Position arrived: -10550
+16:22:24.851 [SM State Transition] -> TEMP CHECK
+16:22:24.851 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.4 C) -> Proceeding directly to pour pass!
+16:22:24.922 [SM State Transition] -> RELAY SEQ
+16:22:24.922 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:22:25.613 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:22:26.619 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:27.577 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:27.885 [UART RX RAW] �
+16:22:27.885 [UART RX Error] JSON Parse Error: InvalidInput
+16:22:28.599 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:29.586 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:22:30.577 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:30.972 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:22:30.972 [SM State Transition] -> SPREAD MVG
+16:22:30.972 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.4 C
+16:22:31.043 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:22:31.640 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:32.593 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:22:33.600 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:34.604 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:22:35.326 [Sensor] Spread Trigger #1 detected at pos 7341
+16:22:35.326 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:22:35.455 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:22:35.455 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:22:35.588 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:22:36.604 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:37.631 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:22:38.619 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:39.609 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:22:39.727 [Sensor] Spread Trigger #1 detected at pos -7288
+16:22:39.789 [Spread Cycle 2] CCW Sensor Detected at step -7288 -> Sweep 2 complete!
+16:22:39.789 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:22:39.789 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":21,"target":50,"percentage":42,"temp":28.5}
+16:22:39.789 [SM State Transition] -> SPREAD STP
+16:22:39.789 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:22:40.577 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:41.611 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:42.603 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:43.590 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:44.623 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:44.873 [Lid] Moving to absolute position: -8000 steps
+16:22:45.580 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:22:46.616 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:47.465 [Lid] Position arrived: -8000
+16:22:47.465 [SM State Transition] -> STATION MVG
+16:22:47.465 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:22:47.586 [TEMP] obj=28.4C amb=29.4C OK fails=0 recov=0
+16:22:48.627 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:49.629 [TEMP] obj=28.7C amb=29.4C OK fails=0 recov=0
+16:22:50.605 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:22:51.635 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:52.324 [Sensor] Station Notch #1 detected at pos -19186
+16:22:52.324 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19186
+16:22:52.324 [SM State Transition] -> STATION STP
+16:22:52.324 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:22:52.324 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:22:52.324 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 22 / 50
+16:22:52.324 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":22,"target":50,"percentage":44,"temp":28.4}
+16:22:52.324 [Lid] Moving to absolute position: -10550 steps
+16:22:52.583 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:53.608 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:22:54.609 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:54.877 [Lid] Position arrived: -10550
+16:22:54.877 [SM State Transition] -> TEMP CHECK
+16:22:54.877 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.5 C) -> Proceeding directly to pour pass!
+16:22:54.877 [SM State Transition] -> RELAY SEQ
+16:22:54.877 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:22:55.596 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:56.637 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:57.576 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:57.948 [UART RX RAW] �
+16:22:57.948 [UART RX Error] JSON Parse Error: InvalidInput
+16:22:58.583 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:22:59.586 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:00.622 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:01.016 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:23:01.016 [SM State Transition] -> SPREAD MVG
+16:23:01.016 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.5 C
+16:23:01.016 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:23:01.590 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:23:02.630 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:23:03.585 [TEMP] obj=28.5C amb=29.3C OK fails=0 recov=0
+16:23:04.611 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:23:05.329 [Sensor] Spread Trigger #1 detected at pos 7341
+16:23:05.329 [Spread Cycle 1] CW Sensor Detected at step 7341 -> Sweep 1 complete!
+16:23:05.448 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:23:05.448 [Spread Cycle 2] CCW plunger PWM = 110 (CW 150 - drop 40)
+16:23:05.631 [TEMP] obj=28.4C amb=29.3C OK fails=0 recov=0
+16:23:06.591 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:07.604 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:08.612 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:09.634 [TEMP] obj=28.6C amb=29.4C OK fails=0 recov=0
+16:23:09.707 [Sensor] Spread Trigger #1 detected at pos -7288
+16:23:09.769 [Spread Cycle 2] CCW Sensor Detected at step -7288 -> Sweep 2 complete!
+16:23:09.769 [POUR RESULT] 🟢 Temperature Check DISABLED -> pour accepted | Queue [1, 0, 0]
+16:23:09.769 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":22,"target":50,"percentage":44,"temp":28.6}
+16:23:09.835 [SM State Transition] -> SPREAD STP
+16:23:09.835 [Dwell Step 6] Locking all stations for 20000 ms cook window...
+16:23:10.609 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:11.621 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:12.593 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:13.623 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:14.638 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:14.885 [Lid] Moving to absolute position: -8000 steps
+16:23:15.603 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:16.614 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:17.459 [Lid] Position arrived: -8000
+16:23:17.459 [SM State Transition] -> STATION MVG
+16:23:17.459 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:23:17.599 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:18.594 [TEMP] obj=28.5C amb=29.4C OK fails=0 recov=0
+16:23:19.604 [TEMP] obj=28.7C amb=29.4C OK fails=0 recov=0
+16:23:20.627 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:21.624 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:22.317 [Sensor] Station Notch #1 detected at pos -19183
+16:23:22.317 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19183
+16:23:22.319 [SM State Transition] -> STATION STP
+16:23:22.319 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:23:22.319 [CAROUSEL QUEUE SHIFT] S1:0 | S2:1 | S3:1 | Exiting S3 to S4:1
+16:23:22.319 [STATION 4 REMOVAL] 🟢 Cooked Hopper Arrived at Removal Station! Delivered: 23 / 50
+16:23:22.319 [TX -> Pi Live Progress] {"type":"telemetry","order_id":83,"status":"PROCESSING","completed":23,"target":50,"percentage":46,"temp":28.7}
+16:23:22.319 [Lid] Moving to absolute position: -10550 steps
+16:23:22.584 [TEMP] obj=28.8C amb=29.3C OK fails=0 recov=0
+16:23:23.623 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:24.577 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:24.889 [Lid] Position arrived: -10550
+16:23:24.889 [SM State Transition] -> TEMP CHECK
+16:23:24.889 [SM Step 4: TEMP_CHECK] Temperature Check DISABLED (Live Temp: 28.8 C) -> Proceeding directly to pour pass!
+16:23:24.889 [SM State Transition] -> RELAY SEQ
+16:23:24.889 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:23:25.585 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:26.570 [TEMP] obj=28.7C amb=29.4C OK fails=0 recov=0
+16:23:27.586 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:28.602 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:29.584 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:30.584 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:30.981 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:23:30.983 [SM State Transition] -> SPREAD MVG
+16:23:30.983 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 28.7 C
+16:23:30.983 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:23:31.633 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:32.614 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:33.580 [TEMP] obj=28.8C amb=29.4C OK fails=0 recov=0
+16:23:34.596 [TEMP] obj=28.7C amb=29.4C OK fails=0 recov=0
+=== recording stopped 2026-10-16 16:23:35 (stop requested) ===
