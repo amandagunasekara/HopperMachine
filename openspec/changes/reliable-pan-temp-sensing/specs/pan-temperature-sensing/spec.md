@@ -95,7 +95,7 @@ The OLED STATUS screen SHALL show only the pan object temperature, to one decima
 - **THEN** the STATUS screen temperature row shows `TEMP: ERR`
 
 ### Requirement: Pan temperature window
-When the temperature check is enabled, the firmware SHALL allow a pour only when a valid pan temperature lies between 135 °C and 145 °C inclusive. A valid reading above 145 °C SHALL start forced-air cooldown. A valid reading below 135 °C SHALL be treated as too cold.
+When the temperature check is enabled, the firmware SHALL allow a pour only when a valid pan temperature lies between 130 °C and 145 °C inclusive. A valid reading above 145 °C SHALL start forced-air cooldown. A valid reading below 130 °C SHALL be treated as too cold.
 
 #### Scenario: Pan within window
 - **WHEN** the temperature check is enabled and a valid reading is 140 °C
@@ -106,17 +106,17 @@ When the temperature check is enabled, the firmware SHALL allow a pour only when
 - **THEN** the forced-air relay switches ON and cooldown begins
 
 #### Scenario: Window boundaries
-- **WHEN** the temperature check is enabled and a valid reading is exactly 135.0 °C or exactly 145.0 °C
+- **WHEN** the temperature check is enabled and a valid reading is exactly 130.0 °C or exactly 145.0 °C
 - **THEN** the pour proceeds without cooldown
 
 ### Requirement: Temperature check retries
 During the cycle's temperature-check step, with the temperature check enabled, the firmware SHALL make up to 4 attempts (the first plus 3 retries) to obtain a usable reading:
 - The first attempt SHALL wait up to 1 second for a valid reading taken after the step began.
-- An attempt is not usable when no valid reading is available, or the valid reading is below 135 °C.
+- An attempt is not usable when no valid reading is available, or the valid reading is below 130 °C.
 - Each retry SHALL begin 1 second after the previous attempt and SHALL use a reading taken after that attempt.
 - Stop requests SHALL be honoured while waiting.
 
-As soon as an attempt yields a valid reading of at least 135 °C, the firmware SHALL proceed: to the pour, or to cooldown when above 145 °C. If all 4 attempts fail, the firmware SHALL:
+As soon as an attempt yields a valid reading of at least 130 °C, the firmware SHALL proceed: to the pour, or to cooldown when above 145 °C. If all 4 attempts fail, the firmware SHALL:
 - skip the pour for that pass;
 - log the reason from the last attempt, distinguishing "temperature sensor unavailable" from "pan below minimum temperature";
 - continue the cycle without entering FAULT.
@@ -136,7 +136,7 @@ When the temperature check is disabled, the firmware SHALL NOT wait or retry, an
 - **THEN** the pour is skipped, the log states that the temperature sensor is unavailable, and the carousel continues to the next pass
 
 #### Scenario: Pan stays cold on every attempt
-- **WHEN** the temperature check is enabled and every valid reading across all 4 attempts is below 135 °C
+- **WHEN** the temperature check is enabled and every valid reading across all 4 attempts is below 130 °C
 - **THEN** the pour is skipped and the log states the pan is below the minimum temperature
 
 #### Scenario: Temp check OFF

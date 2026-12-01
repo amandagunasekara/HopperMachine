@@ -53,6 +53,19 @@ static void test_queue_clear_uncounts_in_flight_hoppers() {
     TEST_ASSERT_EQUAL_INT(0, countAfterQueueClear(2, three));
 }
 
+static void test_progress_holds_at_99_until_last_hopper_removed() {
+    using namespace order_progress;
+    const int stillCooking[QUEUE_SLOTS] = {0, 1, 1};
+    const int lastAtStation3[QUEUE_SLOTS] = {0, 0, 1};
+    const int empty[QUEUE_SLOTS] = {0, 0, 0};
+    TEST_ASSERT_EQUAL_INT(99, progressPercent(15, 15, stillCooking));
+    TEST_ASSERT_EQUAL_INT(99, progressPercent(15, 15, lastAtStation3));
+    TEST_ASSERT_EQUAL_INT(100, progressPercent(15, 15, empty));
+    TEST_ASSERT_EQUAL_INT(93, progressPercent(14, 15, stillCooking));
+    TEST_ASSERT_EQUAL_INT(0, progressPercent(0, 15, empty));
+    TEST_ASSERT_EQUAL_INT(0, progressPercent(3, 0, empty));
+}
+
 int main(int, char**) {
     UNITY_BEGIN();
     RUN_TEST(test_accepted_pours_count_up_to_target);
@@ -60,5 +73,6 @@ int main(int, char**) {
     RUN_TEST(test_order_completes_only_when_queue_is_empty);
     RUN_TEST(test_in_flight_count);
     RUN_TEST(test_queue_clear_uncounts_in_flight_hoppers);
+    RUN_TEST(test_progress_holds_at_99_until_last_hopper_removed);
     return UNITY_END();
 }

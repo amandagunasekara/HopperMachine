@@ -1,23 +1,34 @@
 #include <unity.h>
 #include "preheat_control.h"
 
+static void test_preheat_target_is_five_below_production_minimum() {
+    TEST_ASSERT_EQUAL_FLOAT(MIN_PAN_TEMP_C - 5.0f, preheat_control::TARGET_TEMP_C);
+    TEST_ASSERT_EQUAL_FLOAT(130.0f, preheat_control::REMINDER_TEMP_C);
+}
+
 static void test_preheat_requires_all_pans_to_reach_target() {
-    const float panTemps[4] = {130.0f, 131.0f, 145.1f, 130.0f};
+    const float t = preheat_control::TARGET_TEMP_C;
+    const float panTemps[4] = {t, t + 1.0f, 145.1f, t};
     const bool allKnown[4] = {true, true, true, true};
     const bool missingPan[4] = {true, true, true, false};
-    const float coldPan[4] = {130.0f, 131.0f, 145.1f, 129.9f};
+    const float coldPan[4] = {t, t + 1.0f, 145.1f, t - 0.1f};
+    const float spec128[4] = {MIN_PAN_TEMP_C, 140.0f, MIN_PAN_TEMP_C - 7.0f, 150.0f};
+    const float spec132[4] = {MIN_PAN_TEMP_C, 140.0f, MIN_PAN_TEMP_C - 3.0f, 150.0f};
 
     TEST_ASSERT_TRUE(preheat_control::allPansAtTarget(panTemps, allKnown));
     TEST_ASSERT_FALSE(preheat_control::allPansAtTarget(panTemps, missingPan));
     TEST_ASSERT_FALSE(preheat_control::allPansAtTarget(coldPan, allKnown));
+    TEST_ASSERT_FALSE(preheat_control::allPansAtTarget(spec128, allKnown));
+    TEST_ASSERT_TRUE(preheat_control::allPansAtTarget(spec132, allKnown));
 }
 
 static void test_any_known_cold_pan_is_routed() {
-    const float twoHotTwoCold[4] = {146.0f, 150.0f, 129.0f, 120.0f};
-    const float oneCold[4] = {146.0f, 130.0f, 129.0f, 150.0f};
-    const float twoCold[4] = {130.0f, 130.0f, 129.0f, 120.0f};
-    const float allAtTarget[4] = {130.0f, 135.0f, 145.1f, 150.0f};
-    const float missingPan[4] = {146.0f, 150.0f, 130.0f, 0.0f};
+    const float t = preheat_control::TARGET_TEMP_C;
+    const float twoHotTwoCold[4] = {146.0f, 150.0f, t - 1.0f, 120.0f};
+    const float oneCold[4] = {146.0f, t, t - 1.0f, 150.0f};
+    const float twoCold[4] = {t, t, t - 1.0f, 120.0f};
+    const float allAtTarget[4] = {t, t + 5.0f, 145.1f, 150.0f};
+    const float missingPan[4] = {146.0f, 150.0f, t, 0.0f};
     const bool oneColdKnown[4] = {true, true, true, false};
     const bool oneMissing[4] = {true, true, true, false};
     const bool allKnown[4] = {true, true, true, true};
@@ -60,136 +71,176 @@ static void assertStage(preheat_control::DwellStage expected,
     TEST_ASSERT_EQUAL_INT(static_cast<int>(expected), static_cast<int>(actual));
 }
 
-static void test_first_cycle_dwell_is_eight_seconds_regardless_of_temperature() {
+static void test_unmeasured_pans_get_cold_hold() {
     using namespace preheat_control;
-    const float hot[4] = {140.0f, 140.0f, 140.0f, 140.0f};
-    const bool allKnown[4] = {true, true, true, true};
-    const float cold[4] = {};
+    const float noReadings[4] = {};
     const bool noneKnown[4] = {};
-    for (uint32_t index = 0; index < PAN_COUNT; ++index) {
-        TEST_ASSERT_EQUAL_UINT32(FIRST_CYCLE_DWELL_MS, stationDwellMs(index, hot, allKnown, 0));
-        TEST_ASSERT_EQUAL_UINT32(FIRST_CYCLE_DWELL_MS, stationDwellMs(index, cold, noneKnown, 0));
-    }
-    TEST_ASSERT_EQUAL_UINT32(8000, FIRST_CYCLE_DWELL_MS);
+    const float hotButOneUnknown[4] = {140.0f, 140.0f, 140.0f, 0.0f};
+    const bool oneUnknown[4] = {true, true, true, false};
+    assertStage(DwellStage::COLD, selectDwellStage(noReadings, noneKnown));
+    assertStage(DwellStage::COLD, selectDwellStage(hotButOneUnknown, oneUnknown));
+    TEST_ASSERT_EQUAL_UINT32(8000, stationDwellMs(noReadings, noneKnown));
 }
 
-static void test_first_cycle_overrides_cold_pan_at_burner() {
+static void test_any_pan_below_80_gets_eight_seconds() {
     using namespace preheat_control;
-    const float cold[4] = {50.0f, 50.0f, 50.0f, 50.0f};
+    const float panTemps[4] = {140.0f, 79.9f, 135.0f, 120.0f};
     const bool allKnown[4] = {true, true, true, true};
-    assertStage(DwellStage::FIRST_CYCLE, selectDwellStage(2, cold, allKnown, 2));
+    assertStage(DwellStage::COLD, selectDwellStage(panTemps, allKnown));
+    TEST_ASSERT_EQUAL_UINT32(COLD_DWELL_MS, stationDwellMs(panTemps, allKnown));
+    TEST_ASSERT_EQUAL_UINT32(8000, COLD_DWELL_MS);
 }
 
-static void test_later_dwell_is_five_seconds_with_unknown_pan() {
+static void test_all_pans_80_to_115_get_five_seconds() {
     using namespace preheat_control;
-    // P2 at Station 1 is unknown; burner pans P1 and P0 are at target.
-    const float panTemps[4] = {135.0f, 135.0f, 0.0f, 120.0f};
-    const bool oneUnknown[4] = {true, true, false, true};
-    assertStage(DwellStage::STANDARD, selectDwellStage(4, panTemps, oneUnknown, 2));
-    TEST_ASSERT_EQUAL_UINT32(STANDARD_DWELL_MS, stationDwellMs(4, panTemps, oneUnknown, 2));
-    TEST_ASSERT_EQUAL_UINT32(5000, STANDARD_DWELL_MS);
-}
-
-static void test_later_dwell_is_five_seconds_with_pan_at_exactly_100() {
-    using namespace preheat_control;
-    // P1 at Station 1 reads exactly 100C; burner pans P0 and P3 are at target.
-    const float panTemps[4] = {135.0f, 100.0f, 120.0f, 135.0f};
+    const float atLowerEdge[4] = {80.0f, 120.0f, 130.0f, 140.0f};
+    const float justBelow115[4] = {114.9f, 120.0f, 130.0f, 140.0f};
     const bool allKnown[4] = {true, true, true, true};
-    assertStage(DwellStage::STANDARD, selectDwellStage(4, panTemps, allKnown, 1));
+    assertStage(DwellStage::WARM, selectDwellStage(atLowerEdge, allKnown));
+    assertStage(DwellStage::WARM, selectDwellStage(justBelow115, allKnown));
+    TEST_ASSERT_EQUAL_UINT32(5000, stationDwellMs(justBelow115, allKnown));
+    TEST_ASSERT_EQUAL_UINT32(5000, WARM_DWELL_MS);
 }
 
-static void test_later_dwell_is_three_seconds_when_all_pans_above_100() {
+static void test_all_pans_115_or_above_get_three_seconds() {
     using namespace preheat_control;
-    // P0 at Station 1 is below target; burner pans P3 and P2 are at target.
-    const float panTemps[4] = {100.1f, 110.0f, 146.0f, 135.0f};
+    const float atEdge[4] = {115.0f, 129.9f, 150.0f, 160.0f};
     const bool allKnown[4] = {true, true, true, true};
-    assertStage(DwellStage::HOT, selectDwellStage(4, panTemps, allKnown, 0));
-    TEST_ASSERT_EQUAL_UINT32(HOT_DWELL_MS, stationDwellMs(25, panTemps, allKnown, 0));
+    assertStage(DwellStage::HOT, selectDwellStage(atEdge, allKnown));
+    TEST_ASSERT_EQUAL_UINT32(3000, stationDwellMs(atEdge, allKnown));
     TEST_ASSERT_EQUAL_UINT32(3000, HOT_DWELL_MS);
 }
 
-static void test_hot_dwell_falls_back_to_five_seconds_when_pan_cools() {
+static void test_hold_lengthens_when_coldest_pan_cools() {
     using namespace preheat_control;
-    // P0 at Station 1 below target, P1 passing Station 4, burner pans at target.
-    float panTemps[4] = {110.0f, 110.0f, 135.0f, 135.0f};
+    float panTemps[4] = {120.0f, 125.0f, 130.0f, 135.0f};
     const bool allKnown[4] = {true, true, true, true};
-    assertStage(DwellStage::HOT, selectDwellStage(8, panTemps, allKnown, 0));
-    panTemps[1] = 99.5f;
-    assertStage(DwellStage::STANDARD, selectDwellStage(9, panTemps, allKnown, 0));
-    panTemps[1] = 101.0f;
-    assertStage(DwellStage::HOT, selectDwellStage(10, panTemps, allKnown, 0));
+    assertStage(DwellStage::HOT, selectDwellStage(panTemps, allKnown));
+    panTemps[2] = 100.0f;
+    assertStage(DwellStage::WARM, selectDwellStage(panTemps, allKnown));
+    panTemps[2] = 57.3f;
+    assertStage(DwellStage::COLD, selectDwellStage(panTemps, allKnown));
 }
 
-static void test_pan_at_station_wraps_around() {
+static void test_coldest_reading_reports_minimum_and_completeness() {
     using namespace preheat_control;
-    TEST_ASSERT_EQUAL_UINT8(0, panAtStation(0, STATION_1));
-    TEST_ASSERT_EQUAL_UINT8(3, panAtStation(0, STATION_2));
-    TEST_ASSERT_EQUAL_UINT8(2, panAtStation(0, STATION_3));
-    TEST_ASSERT_EQUAL_UINT8(1, panAtStation(0, STATION_4));
-    TEST_ASSERT_EQUAL_UINT8(0, panAtStation(1, STATION_2));
-    TEST_ASSERT_EQUAL_UINT8(3, panAtStation(1, STATION_3));
-    TEST_ASSERT_EQUAL_UINT8(2, panAtStation(3, STATION_2));
-}
-
-static void test_cold_pan_at_either_burner_gets_burner_priority() {
-    using namespace preheat_control;
+    const float panTemps[4] = {143.0f, 144.0f, 57.3f, 87.2f};
     const bool allKnown[4] = {true, true, true, true};
-    // P0 at Station 1: Station 2 holds P3, Station 3 holds P2. All pans > 100C.
-    const float coldAtStation2[4] = {135.0f, 140.0f, 140.0f, 110.0f};
-    const float coldAtStation3[4] = {135.0f, 140.0f, 110.0f, 140.0f};
-    assertStage(DwellStage::BURNER_PRIORITY, selectDwellStage(6, coldAtStation2, allKnown, 0));
-    assertStage(DwellStage::BURNER_PRIORITY, selectDwellStage(6, coldAtStation3, allKnown, 0));
-    TEST_ASSERT_EQUAL_UINT32(5000, stationDwellMs(6, coldAtStation2, allKnown, 0));
+    const bool oneUnknown[4] = {true, false, true, true};
+    float coldestC = 0.0f;
+    TEST_ASSERT_TRUE(coldestReading(panTemps, allKnown, coldestC));
+    TEST_ASSERT_EQUAL_FLOAT(57.3f, coldestC);
+    TEST_ASSERT_FALSE(coldestReading(panTemps, oneUnknown, coldestC));
 }
 
-static void test_burner_priority_beats_pass_through() {
-    using namespace preheat_control;
-    const float panTemps[4] = {140.0f, 140.0f, 140.0f, 120.0f};
-    const bool allKnown[4] = {true, true, true, true};
-    assertStage(DwellStage::BURNER_PRIORITY, selectDwellStage(5, panTemps, allKnown, 0));
-}
-
-static void test_pass_through_when_station_one_pan_is_at_target() {
-    using namespace preheat_control;
-    const float panTemps[4] = {130.0f, 95.0f, 140.0f, 140.0f};
-    const bool allKnown[4] = {true, true, true, true};
-    assertStage(DwellStage::PASS_THROUGH, selectDwellStage(5, panTemps, allKnown, 0));
-    TEST_ASSERT_EQUAL_UINT32(1500, stationDwellMs(5, panTemps, allKnown, 0));
-}
-
-static void test_station_one_just_below_target_uses_temperature_rule() {
-    using namespace preheat_control;
-    float panTemps[4] = {129.9f, 140.0f, 140.0f, 140.0f};
-    const bool allKnown[4] = {true, true, true, true};
-    assertStage(DwellStage::HOT, selectDwellStage(5, panTemps, allKnown, 0));
-    panTemps[1] = 95.0f;  // P1 is passing Station 4
-    assertStage(DwellStage::STANDARD, selectDwellStage(5, panTemps, allKnown, 0));
-}
-
-static void test_unknown_pan_at_burner_does_not_trigger_burner_priority() {
-    using namespace preheat_control;
-    const float panTemps[4] = {140.0f, 140.0f, 140.0f, 0.0f};
-    const bool p3Unknown[4] = {true, true, true, false};
-    assertStage(DwellStage::PASS_THROUGH, selectDwellStage(5, panTemps, p3Unknown, 0));
-}
-
-static void test_order_78_replay_prioritizes_last_cold_pan() {
-    using namespace preheat_control;
-    const bool allKnown[4] = {true, true, true, true};
-    // Latest readings at the start of order #78 index 16; P3 is the last cold pan.
-    float panTemps[4] = {127.0f, 132.7f, 135.7f, 128.9f};
-    assertStage(DwellStage::BURNER_PRIORITY, selectDwellStage(16, panTemps, allKnown, 0));
-    panTemps[0] = 138.6f;
-    assertStage(DwellStage::BURNER_PRIORITY, selectDwellStage(17, panTemps, allKnown, 1));
-    panTemps[1] = 135.2f;
-    assertStage(DwellStage::PASS_THROUGH, selectDwellStage(18, panTemps, allKnown, 2));
+static void test_preheat_cooling_limit_is_140() {
+    TEST_ASSERT_EQUAL_FLOAT(140.0f, preheat_control::PREHEAT_COOL_TEMP_C);
 }
 
 static void test_dwell_stage_names_are_distinct() {
     using namespace preheat_control;
-    TEST_ASSERT_EQUAL_STRING("burner-priority", dwellStageName(DwellStage::BURNER_PRIORITY));
-    TEST_ASSERT_EQUAL_STRING("pass-through", dwellStageName(DwellStage::PASS_THROUGH));
-    TEST_ASSERT_EQUAL_STRING("standard", dwellStageName(DwellStage::STANDARD));
+    TEST_ASSERT_EQUAL_STRING("cold", dwellStageName(DwellStage::COLD));
+    TEST_ASSERT_EQUAL_STRING("warm", dwellStageName(DwellStage::WARM));
+    TEST_ASSERT_EQUAL_STRING("hot", dwellStageName(DwellStage::HOT));
+}
+
+static void test_default_hold_mode_is_adaptive() {
+    TEST_ASSERT_EQUAL_INT(static_cast<int>(preheat_control::HoldMode::ADAPTIVE),
+                          static_cast<int>(preheat_control::HOLD_MODE));
+}
+
+static void test_stops_until_station_one_for_every_station() {
+    using namespace preheat_control;
+    // P1 at Station 1: P0 at Station 2, P3 at Station 3, P2 at Station 4.
+    TEST_ASSERT_EQUAL_UINT8(0, stopsUntilStationOne(1, 1));
+    TEST_ASSERT_EQUAL_UINT8(3, stopsUntilStationOne(0, 1));
+    TEST_ASSERT_EQUAL_UINT8(2, stopsUntilStationOne(3, 1));
+    TEST_ASSERT_EQUAL_UINT8(1, stopsUntilStationOne(2, 1));
+}
+
+static void test_learned_rate_from_two_readings() {
+    using namespace preheat_control;
+    TEST_ASSERT_FLOAT_WITHIN(0.001f, 0.6f, learnedRate(100.0f, 0, 118.0f, 30000));
+    TEST_ASSERT_EQUAL_FLOAT(DEFAULT_RATE_CPS, learnedRate(120.0f, 0, 118.0f, 30000));
+    TEST_ASSERT_EQUAL_FLOAT(DEFAULT_RATE_CPS, learnedRate(120.0f, 0, 120.0f, 30000));
+    TEST_ASSERT_EQUAL_FLOAT(DEFAULT_RATE_CPS, learnedRate(100.0f, 1000, 110.0f, 1999));
+    TEST_ASSERT_EQUAL_FLOAT(DEFAULT_RATE_CPS, learnedRate(100.0f, 5000, 110.0f, 4000));
+    TEST_ASSERT_EQUAL_FLOAT(MAX_RATE_CPS, learnedRate(100.0f, 0, 200.0f, 10000));
+}
+
+// Pan P1 at Station 1; P0 at S2 (3 stops), P3 at S3 (2 stops), P2 at S4 (1 stop).
+// Temperatures are given relative to TARGET_TEMP_C.
+static uint32_t holdFor(float p0, float p1, float p2, float p3, bool allKnown = true) {
+    using namespace preheat_control;
+    const float t = TARGET_TEMP_C;
+    const float temps[4] = {t + p0, t + p1, t + p2, t + p3};
+    const bool known[4] = {true, true, true, allKnown};
+    const uint32_t readAt[4] = {10000, 10000, 10000, 10000};
+    const float rates[4] = {0.6f, 0.6f, 0.6f, 0.6f};
+    return adaptiveHoldMs(temps, known, readAt, rates, 1, 10000, DEFAULT_MOVE_MS);
+}
+
+static void test_adaptive_survey_lap_uses_measure_hold() {
+    TEST_ASSERT_EQUAL_UINT32(preheat_control::MEASURE_DWELL_MS,
+                             holdFor(10.0f, 10.0f, 10.0f, -130.0f, false));
+}
+
+static void test_adaptive_all_hot_uses_measure_hold() {
+    TEST_ASSERT_EQUAL_UINT32(preheat_control::MEASURE_DWELL_MS,
+                             holdFor(10.0f, 1.0f, 20.0f, 0.0f));
+}
+
+static void test_adaptive_no_extra_for_cold_pan_at_station_one() {
+    TEST_ASSERT_EQUAL_UINT32(preheat_control::MEASURE_DWELL_MS,
+                             holdFor(10.0f, -1.0f, 20.0f, 10.0f));
+}
+
+static void test_adaptive_no_extra_when_pan_needs_another_lap() {
+    TEST_ASSERT_EQUAL_UINT32(preheat_control::MEASURE_DWELL_MS,
+                             holdFor(10.0f, 10.0f, 20.0f, -50.0f));
+}
+
+static void test_adaptive_no_extra_when_pan_will_be_hot_anyway() {
+    // P3 at S3: +7.64 C by its next reading at minimum holds -> target + 6.6 C.
+    TEST_ASSERT_EQUAL_UINT32(preheat_control::MEASURE_DWELL_MS,
+                             holdFor(10.0f, 10.0f, 20.0f, -1.0f));
+}
+
+static void test_adaptive_extends_hold_to_finish_this_lap() {
+    // P3 at S3 reaches target + 0.8 C at its next reading; 1.2 C more needs 2 s at 0.6 C/s.
+    TEST_ASSERT_UINT32_WITHIN(2, 3000, holdFor(10.0f, 10.0f, 20.0f, -6.844f));
+}
+
+static void test_adaptive_reports_deciding_pan() {
+    using namespace preheat_control;
+    const float t = TARGET_TEMP_C;
+    const float temps[4] = {t + 10.0f, t + 10.0f, t + 20.0f, t - 6.844f};
+    const bool known[4] = {true, true, true, true};
+    const uint32_t readAt[4] = {10000, 10000, 10000, 10000};
+    const float rates[4] = {0.6f, 0.6f, 0.6f, 0.6f};
+    int deciding = 99;
+    adaptiveHoldMs(temps, known, readAt, rates, 1, 10000, DEFAULT_MOVE_MS, &deciding);
+    TEST_ASSERT_EQUAL_INT(3, deciding);
+    const float allHot[4] = {t + 10.0f, t + 10.0f, t + 20.0f, t + 10.0f};
+    adaptiveHoldMs(allHot, known, readAt, rates, 1, 10000, DEFAULT_MOVE_MS, &deciding);
+    TEST_ASSERT_EQUAL_INT(-1, deciding);
+}
+
+static void test_adaptive_extension_is_capped_at_eight_seconds() {
+    // P0 at S2 needs 10 s extra (fits in its 3 stops) -> this stop holds the 8 s maximum.
+    TEST_ASSERT_EQUAL_UINT32(preheat_control::MAX_ADAPTIVE_HOLD_MS,
+                             holdFor(-15.166f, 10.0f, 20.0f, 10.0f));
+}
+
+static void test_hold_complete_waits_for_settled_reading() {
+    using preheat_control::holdComplete;
+    TEST_ASSERT_FALSE(holdComplete(999, 1000, true));
+    TEST_ASSERT_TRUE(holdComplete(1000, 1000, true));
+    TEST_ASSERT_FALSE(holdComplete(1000, 1000, false));
+    TEST_ASSERT_FALSE(holdComplete(2999, 1000, false));
+    TEST_ASSERT_TRUE(holdComplete(3000, 1000, false));
+    TEST_ASSERT_FALSE(holdComplete(7999, 8000, true));
+    TEST_ASSERT_TRUE(holdComplete(8000, 8000, false));
 }
 
 static void test_pan_after_notches_wraps_around_four_pans() {
@@ -270,25 +321,32 @@ static void test_unstable_notch_is_rejected_before_validation() {
 
 int main(int, char**) {
     UNITY_BEGIN();
+    RUN_TEST(test_preheat_target_is_five_below_production_minimum);
     RUN_TEST(test_preheat_requires_all_pans_to_reach_target);
     RUN_TEST(test_any_known_cold_pan_is_routed);
     RUN_TEST(test_cold_pan_route_visits_both_burners_before_station_one);
     RUN_TEST(test_third_burner_reminder_requires_three_pans_above_130);
     RUN_TEST(test_third_burner_reminder_requires_strictly_above_130);
-    RUN_TEST(test_first_cycle_dwell_is_eight_seconds_regardless_of_temperature);
-    RUN_TEST(test_later_dwell_is_five_seconds_with_unknown_pan);
-    RUN_TEST(test_later_dwell_is_five_seconds_with_pan_at_exactly_100);
-    RUN_TEST(test_later_dwell_is_three_seconds_when_all_pans_above_100);
-    RUN_TEST(test_hot_dwell_falls_back_to_five_seconds_when_pan_cools);
-    RUN_TEST(test_first_cycle_overrides_cold_pan_at_burner);
-    RUN_TEST(test_pan_at_station_wraps_around);
-    RUN_TEST(test_cold_pan_at_either_burner_gets_burner_priority);
-    RUN_TEST(test_burner_priority_beats_pass_through);
-    RUN_TEST(test_pass_through_when_station_one_pan_is_at_target);
-    RUN_TEST(test_station_one_just_below_target_uses_temperature_rule);
-    RUN_TEST(test_unknown_pan_at_burner_does_not_trigger_burner_priority);
-    RUN_TEST(test_order_78_replay_prioritizes_last_cold_pan);
+    RUN_TEST(test_unmeasured_pans_get_cold_hold);
+    RUN_TEST(test_any_pan_below_80_gets_eight_seconds);
+    RUN_TEST(test_all_pans_80_to_115_get_five_seconds);
+    RUN_TEST(test_all_pans_115_or_above_get_three_seconds);
+    RUN_TEST(test_hold_lengthens_when_coldest_pan_cools);
+    RUN_TEST(test_coldest_reading_reports_minimum_and_completeness);
+    RUN_TEST(test_preheat_cooling_limit_is_140);
     RUN_TEST(test_dwell_stage_names_are_distinct);
+    RUN_TEST(test_default_hold_mode_is_adaptive);
+    RUN_TEST(test_stops_until_station_one_for_every_station);
+    RUN_TEST(test_learned_rate_from_two_readings);
+    RUN_TEST(test_adaptive_survey_lap_uses_measure_hold);
+    RUN_TEST(test_adaptive_all_hot_uses_measure_hold);
+    RUN_TEST(test_adaptive_no_extra_for_cold_pan_at_station_one);
+    RUN_TEST(test_adaptive_no_extra_when_pan_needs_another_lap);
+    RUN_TEST(test_adaptive_no_extra_when_pan_will_be_hot_anyway);
+    RUN_TEST(test_adaptive_extends_hold_to_finish_this_lap);
+    RUN_TEST(test_adaptive_reports_deciding_pan);
+    RUN_TEST(test_adaptive_extension_is_capped_at_eight_seconds);
+    RUN_TEST(test_hold_complete_waits_for_settled_reading);
     RUN_TEST(test_pan_after_notches_wraps_around_four_pans);
     RUN_TEST(test_advance_route_matches_repeated_next_route_station);
     RUN_TEST(test_fresh_notch_requires_clear_then_stationary_debounce_when_starting_active);

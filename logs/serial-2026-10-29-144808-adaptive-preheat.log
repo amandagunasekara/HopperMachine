@@ -1,0 +1,2015 @@
+=== serial monitor COM7 @ 115200 started 2026-10-29T14:48:08.6274312+05:30 ===
+14:48:09.117 [TEMP] obj=27.5C amb=28.3C OK fails=0 recov=0
+14:48:10.115 [TEMP] obj=27.5C amb=28.3C OK fails=0 recov=0
+14:48:11.116 [TEMP] obj=27.5C amb=28.3C OK fails=0 recov=0
+14:48:12.113 [TEMP] obj=27.5C amb=28.3C OK fails=0 recov=0
+14:48:13.115 [TEMP] obj=27.8C amb=28.3C OK fails=0 recov=0
+14:48:14.105 [TEMP] obj=28.5C amb=28.3C OK fails=0 recov=0
+14:48:15.116 [TEMP] obj=28.8C amb=28.3C OK fails=0 recov=0
+14:48:16.111 [TEMP] obj=28.9C amb=28.3C OK fails=0 recov=0
+14:48:17.118 [TEMP] obj=29.0C amb=28.3C OK fails=0 recov=0
+14:48:18.109 [TEMP] obj=29.4C amb=28.3C OK fails=0 recov=0
+14:48:19.117 [TEMP] obj=29.8C amb=28.3C OK fails=0 recov=0
+14:48:20.114 [TEMP] obj=30.1C amb=28.3C OK fails=0 recov=0
+14:48:21.109 [TEMP] obj=30.4C amb=28.3C OK fails=0 recov=0
+14:48:22.116 [TEMP] obj=30.6C amb=28.3C OK fails=0 recov=0
+14:48:23.103 [TEMP] obj=31.0C amb=28.3C OK fails=0 recov=0
+14:48:24.111 [TEMP] obj=31.3C amb=28.3C OK fails=0 recov=0
+14:48:25.117 [TEMP] obj=32.3C amb=28.3C OK fails=0 recov=0
+14:48:26.110 [TEMP] obj=32.9C amb=28.3C OK fails=0 recov=0
+14:48:27.111 [TEMP] obj=33.3C amb=28.4C OK fails=0 recov=0
+14:48:28.113 [TEMP] obj=33.6C amb=28.4C OK fails=0 recov=0
+14:48:29.116 [TEMP] obj=33.8C amb=28.4C OK fails=0 recov=0
+14:48:29.991 [TX -> Pi Local Order Start] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":33.8}
+14:48:29.991 [SM State 0: IDLE] START command received -> Exiting IDLE state.
+14:48:30.000 [OLED Direct Order] Local order #102 placed for 15 hoppers & START command sent!
+14:48:30.000 [SM State Transition] -> HOMING
+14:48:30.000 [Lid Homing] Starting dual-stage homing sequence...
+14:48:30.012 [SM State Transition] -> HOMING
+14:48:30.012 [Lid Homing] Driving UP slowly to locate home switch...
+14:48:30.115 [TEMP] obj=33.9C amb=28.4C OK fails=0 recov=0
+14:48:31.115 [TEMP] obj=34.0C amb=28.4C OK fails=0 recov=0
+14:48:32.116 [TEMP] obj=34.2C amb=28.4C OK fails=0 recov=0
+14:48:33.110 [TEMP] obj=34.5C amb=28.4C OK fails=0 recov=0
+14:48:34.108 [TEMP] obj=34.8C amb=28.4C OK fails=0 recov=0
+14:48:35.112 [TEMP] obj=35.0C amb=28.4C OK fails=0 recov=0
+14:48:36.111 [TEMP] obj=35.4C amb=28.4C OK fails=0 recov=0
+14:48:37.106 [TEMP] obj=35.6C amb=28.4C OK fails=0 recov=0
+14:48:38.108 [TEMP] obj=36.0C amb=28.4C OK fails=0 recov=0
+14:48:38.770 [Lid Homing] Successfully homed to Position 0.
+14:48:38.961 [Lid] Moving to absolute position: -8000 steps
+14:48:38.993 [Lid] Safety Stop: Upper limit switch triggered!
+14:48:38.993 [Lid] Position arrived: 0
+14:48:38.993 [SM State Transition] -> PREHEATING
+14:48:39.009 [PRE-HEAT] Finding a station notch before assigning P0. Position physical P0 at Station 1 before starting.
+14:48:39.009 [PRE-HEAT] All starts require a fresh, stationary-validated notch before assigning P0.
+14:48:39.021 [PRE-HEAT] Seeking a fresh station notch from carousel position 0.
+14:48:39.091 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P-1 | Temps: P0=0C, P1=0C, P2=0C, P3=0C
+14:48:39.112 [TEMP] obj=36.3C amb=28.5C OK fails=0 recov=0
+14:48:40.111 [TEMP] obj=37.2C amb=28.5C OK fails=0 recov=0
+14:48:41.095 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P-1 | Temps: P0=0C, P1=0C, P2=0C, P3=0C
+14:48:41.111 [TEMP] obj=40.6C amb=28.5C OK fails=0 recov=0
+14:48:42.102 [TEMP] obj=54.4C amb=28.5C OK fails=0 recov=0
+14:48:43.038 [PRE-HEAT] Existing notch signal cleared; waiting for a new notch activation.
+14:48:43.118 [TEMP] obj=86.2C amb=28.5C OK fails=0 recov=0
+14:48:43.123 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P-1 | Temps: P0=0C, P1=0C, P2=0C, P3=0C
+14:48:43.151 [PRE-HEAT] Fresh notch edge detected at position -15000; stopped for stationary sensor validation.
+14:48:43.199 [PRE-HEAT] Fresh notch remained active while stationary at edge position -15000; P0 reference established.
+14:48:43.199 [SM State Transition] -> PREHEATING
+14:48:43.215 [PRE-HEAT] Station 1 notch detected. Pan reference established: P0 is at Station 1.
+14:48:43.243 [PRE-HEAT] Adaptive holds: 1s survey holds until every pan is measured, then 1s measure holds, extended (max 8s) only when that lets every cold pan reach 135C+2C at its next reading this lap. Preheat ends when all four pans read 135C. Forced-air cooling runs above 140C within the hold only.
+14:48:43.243 [SM State Transition] -> PREHEATING
+14:48:43.247 [PRE-HEAT] Index 0: 1.0s survey dwell at Station 1 for pan P0 (not all pans measured yet).
+14:48:43.950 [PRE-HEAT Target] Cold-pan burner routing enabled; any pan below 135C is tracked through both burner stations.
+14:48:44.111 [TEMP] obj=88.3C amb=28.5C OK fails=0 recov=0
+14:48:44.245 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:48:44.259 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 88.3C (below target).
+14:48:44.272 [PRE-HEAT Target] P0 completed its 1.0s survey Station 1 dwell at 88.3C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:48:44.272 [SM State Transition] -> STATION MVG
+14:48:44.272 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:48:45.110 [TEMP] obj=90.7C amb=28.5C OK fails=0 recov=0
+14:48:46.107 [TEMP] obj=94.5C amb=28.5C OK fails=0 recov=0
+14:48:47.115 [TEMP] obj=77.2C amb=28.5C OK fails=0 recov=0
+14:48:48.117 [TEMP] obj=67.7C amb=28.6C OK fails=0 recov=0
+14:48:49.101 [TEMP] obj=88.7C amb=28.6C OK fails=0 recov=0
+14:48:49.135 [Sensor] Station Notch #1 detected at pos -19194
+14:48:49.140 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19194
+14:48:49.146 [SM State Transition] -> PREHEATING
+14:48:49.150 [PRE-HEAT] Index 1: 1.0s survey dwell at Station 1 for pan P1 (not all pans measured yet).
+14:48:49.158 [PRE-HEAT Target] P0 routed to Station 2/Burner 1; 1.0s survey burner dwell is active.
+14:48:49.177 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=88C, P1=0C, P2=0C, P3=0C
+14:48:50.103 [TEMP] obj=91.0C amb=28.6C OK fails=0 recov=0
+14:48:50.153 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:48:50.153 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 91.0C (below target).
+14:48:50.167 [PRE-HEAT Target] P1 completed its 1.0s survey Station 1 dwell at 91.0C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:48:50.183 [SM State Transition] -> STATION MVG
+14:48:50.184 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:48:51.110 [TEMP] obj=94.1C amb=28.7C OK fails=0 recov=0
+14:48:52.105 [TEMP] obj=103.0C amb=28.7C OK fails=0 recov=0
+14:48:53.114 [TEMP] obj=91.1C amb=28.7C OK fails=0 recov=0
+14:48:54.109 [TEMP] obj=68.4C amb=28.8C OK fails=0 recov=0
+14:48:55.101 [Sensor] Station Notch #1 detected at pos -19511
+14:48:55.101 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19511
+14:48:55.101 [SM State Transition] -> PREHEATING
+14:48:55.119 [PRE-HEAT] Index 2: 1.0s survey dwell at Station 1 for pan P2 (not all pans measured yet).
+14:48:55.119 [PRE-HEAT Target] P0 routed to Station 3/Burner 2; 1.0s survey burner dwell is active.
+14:48:55.119 [TEMP] obj=69.4C amb=28.8C OK fails=0 recov=0
+14:48:55.134 [PRE-HEAT Target] P1 routed to Station 2/Burner 1; 1.0s survey burner dwell is active.
+14:48:55.134 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=88C, P1=91C, P2=0C, P3=0C
+14:48:56.115 [TEMP] obj=70.0C amb=28.8C OK fails=0 recov=0
+14:48:56.130 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:48:56.141 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 70.0C (below target).
+14:48:56.141 [PRE-HEAT Target] P2 completed its 1.0s survey Station 1 dwell at 70.0C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:48:56.158 [SM State Transition] -> STATION MVG
+14:48:56.158 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:48:57.109 [TEMP] obj=71.3C amb=28.8C OK fails=0 recov=0
+14:48:58.102 [TEMP] obj=72.7C amb=28.9C OK fails=0 recov=0
+14:48:59.117 [TEMP] obj=65.2C amb=28.9C OK fails=0 recov=0
+14:49:00.110 [TEMP] obj=56.8C amb=28.9C OK fails=0 recov=0
+14:49:01.002 [Sensor] Station Notch #1 detected at pos -19163
+14:49:01.016 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19163
+14:49:01.016 [SM State Transition] -> PREHEATING
+14:49:01.016 [PRE-HEAT] Index 3: 1.0s survey dwell at Station 1 for pan P3 (not all pans measured yet).
+14:49:01.038 [PRE-HEAT Target] P0 has completed both burner dwells and is passing Station 4; 1.0s survey station dwell is active.
+14:49:01.042 [PRE-HEAT Target] P1 routed to Station 3/Burner 2; 1.0s survey burner dwell is active.
+14:49:01.049 [PRE-HEAT Target] P2 routed to Station 2/Burner 1; 1.0s survey burner dwell is active.
+14:49:01.081 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P2 | Temps: P0=88C, P1=91C, P2=70C, P3=0C
+14:49:01.113 [TEMP] obj=57.2C amb=28.9C OK fails=0 recov=0
+14:49:02.051 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:02.059 [PRE-HEAT Measure] Pan P3 after Station 1 dwell = 57.4C (below target).
+14:49:02.074 [PRE-HEAT Target] P3 completed its 1.0s survey Station 1 dwell at 57.4C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:02.082 [SM State Transition] -> STATION MVG
+14:49:02.082 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:02.113 [TEMP] obj=57.4C amb=28.9C OK fails=0 recov=0
+14:49:03.107 [TEMP] obj=57.8C amb=28.9C OK fails=0 recov=0
+14:49:04.107 [TEMP] obj=58.2C amb=28.9C OK fails=0 recov=0
+14:49:05.111 [TEMP] obj=65.0C amb=29.0C OK fails=0 recov=0
+14:49:06.115 [TEMP] obj=79.1C amb=29.0C OK fails=0 recov=0
+14:49:06.924 [Sensor] Station Notch #1 detected at pos -19177
+14:49:06.924 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19177
+14:49:06.943 [SM State Transition] -> PREHEATING
+14:49:06.950 [PRE-HEAT] Index 4: 1.0s measure dwell at Station 1 for pan P0 (coldest pan 57.4C).
+14:49:06.959 [PRE-HEAT Target] P1 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:06.959 [PRE-HEAT Target] P2 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:06.972 [PRE-HEAT Target] P3 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:07.020 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P3 | Temps: P0=88C, P1=91C, P2=70C, P3=57C
+14:49:07.116 [TEMP] obj=101.4C amb=29.0C OK fails=0 recov=0
+14:49:07.966 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:07.984 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 100.9C (below target).
+14:49:07.984 [PRE-HEAT Target] P0 completed its 1.0s measure Station 1 dwell at 100.9C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:07.998 [SM State Transition] -> STATION MVG
+14:49:07.998 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:08.115 [TEMP] obj=100.8C amb=29.1C OK fails=0 recov=0
+14:49:09.104 [TEMP] obj=105.3C amb=29.1C OK fails=0 recov=0
+14:49:10.105 [TEMP] obj=108.5C amb=29.1C OK fails=0 recov=0
+14:49:11.113 [TEMP] obj=95.0C amb=29.2C OK fails=0 recov=0
+14:49:12.112 [TEMP] obj=94.7C amb=29.2C OK fails=0 recov=0
+14:49:12.840 [Sensor] Station Notch #1 detected at pos -19127
+14:49:12.850 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19127
+14:49:12.856 [SM State Transition] -> PREHEATING
+14:49:12.862 [PRE-HEAT] Index 5: 1.0s measure dwell at Station 1 for pan P1 (coldest pan 57.4C).
+14:49:12.868 [PRE-HEAT Target] P0 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:12.879 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=101C, P1=91C, P2=70C, P3=57C
+14:49:12.890 [PRE-HEAT Target] P2 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:12.895 [PRE-HEAT Target] P3 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:13.104 [TEMP] obj=110.1C amb=29.2C OK fails=0 recov=0
+14:49:13.898 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:13.906 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 110.1C (below target).
+14:49:13.920 [PRE-HEAT Target] P1 completed its 1.0s measure Station 1 dwell at 110.1C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:13.920 [SM State Transition] -> STATION MVG
+14:49:13.920 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:14.111 [TEMP] obj=109.9C amb=29.3C OK fails=0 recov=0
+14:49:15.115 [TEMP] obj=112.5C amb=29.3C OK fails=0 recov=0
+14:49:16.109 [TEMP] obj=119.4C amb=29.3C OK fails=0 recov=0
+14:49:17.106 [TEMP] obj=103.9C amb=29.4C OK fails=0 recov=0
+14:49:18.108 [TEMP] obj=92.3C amb=29.4C OK fails=0 recov=0
+14:49:18.918 [Sensor] Station Notch #1 detected at pos -19889
+14:49:18.918 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19889
+14:49:18.918 [SM State Transition] -> PREHEATING
+14:49:18.934 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=101C, P1=110C, P2=70C, P3=57C
+14:49:18.945 [PRE-HEAT] Index 6: 1.0s measure dwell at Station 1 for pan P2 (coldest pan 57.4C).
+14:49:18.950 [PRE-HEAT Target] P0 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:18.950 [PRE-HEAT Target] P1 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:18.967 [PRE-HEAT Target] P3 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:19.112 [TEMP] obj=94.5C amb=29.5C OK fails=0 recov=0
+14:49:19.956 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:19.975 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 94.7C (below target).
+14:49:19.988 [PRE-HEAT Target] P2 completed its 1.0s measure Station 1 dwell at 94.7C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:19.988 [SM State Transition] -> STATION MVG
+14:49:19.988 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:20.104 [TEMP] obj=94.6C amb=29.5C OK fails=0 recov=0
+14:49:21.102 [TEMP] obj=94.9C amb=29.6C OK fails=0 recov=0
+14:49:22.103 [TEMP] obj=93.7C amb=29.6C OK fails=0 recov=0
+14:49:23.113 [TEMP] obj=85.6C amb=29.7C OK fails=0 recov=0
+14:49:24.113 [TEMP] obj=83.0C amb=29.7C OK fails=0 recov=0
+14:49:24.855 [Sensor] Station Notch #1 detected at pos -19200
+14:49:24.861 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19200
+14:49:24.863 [SM State Transition] -> PREHEATING
+14:49:24.872 [PRE-HEAT] Index 7: 1.0s measure dwell at Station 1 for pan P3 (coldest pan 57.4C).
+14:49:24.883 [PRE-HEAT Target] P0 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:24.887 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P2 | Temps: P0=101C, P1=110C, P2=95C, P3=57C
+14:49:24.887 [PRE-HEAT Target] P1 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:24.903 [PRE-HEAT Target] P2 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:25.111 [TEMP] obj=84.7C amb=29.8C OK fails=0 recov=0
+14:49:25.900 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:25.914 [PRE-HEAT Measure] Pan P3 after Station 1 dwell = 84.9C (below target).
+14:49:25.929 [PRE-HEAT Target] P3 completed its 1.0s measure Station 1 dwell at 84.9C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:25.931 [SM State Transition] -> STATION MVG
+14:49:25.931 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:26.107 [TEMP] obj=85.2C amb=29.8C OK fails=0 recov=0
+14:49:27.115 [TEMP] obj=84.5C amb=29.8C OK fails=0 recov=0
+14:49:28.101 [TEMP] obj=83.8C amb=29.9C OK fails=0 recov=0
+14:49:29.114 [TEMP] obj=92.9C amb=29.9C OK fails=0 recov=0
+14:49:30.107 [TEMP] obj=108.0C amb=30.0C OK fails=0 recov=0
+14:49:30.783 [Sensor] Station Notch #1 detected at pos -19152
+14:49:30.789 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19152
+14:49:30.795 [SM State Transition] -> PREHEATING
+14:49:30.800 [PRE-HEAT] Index 8: 1.0s measure dwell at Station 1 for pan P0 (coldest pan 84.9C).
+14:49:30.811 [PRE-HEAT Target] P1 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:30.811 [PRE-HEAT Target] P2 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:30.821 [PRE-HEAT Target] P3 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:30.821 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P3 | Temps: P0=101C, P1=110C, P2=95C, P3=85C
+14:49:31.114 [TEMP] obj=121.4C amb=30.0C OK fails=0 recov=0
+14:49:31.815 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:31.831 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 121.1C (below target).
+14:49:31.847 [PRE-HEAT Target] P0 completed its 1.0s measure Station 1 dwell at 121.1C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:31.853 [SM State Transition] -> STATION MVG
+14:49:31.853 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:32.108 [TEMP] obj=121.1C amb=30.1C OK fails=0 recov=0
+14:49:33.108 [TEMP] obj=124.7C amb=30.2C OK fails=0 recov=0
+14:49:34.113 [TEMP] obj=124.2C amb=30.2C OK fails=0 recov=0
+14:49:35.107 [TEMP] obj=114.6C amb=30.3C OK fails=0 recov=0
+14:49:36.115 [TEMP] obj=118.9C amb=30.4C OK fails=0 recov=0
+14:49:36.699 [Sensor] Station Notch #1 detected at pos -19145
+14:49:36.699 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19145
+14:49:36.707 [SM State Transition] -> PREHEATING
+14:49:36.707 [PRE-HEAT] Index 9: 1.0s measure dwell at Station 1 for pan P1 (coldest pan 84.9C).
+14:49:36.718 [PRE-HEAT Target] P0 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:36.723 [PRE-HEAT Target] P2 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:36.740 [PRE-HEAT Target] P3 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:36.773 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=121C, P1=110C, P2=95C, P3=85C
+14:49:37.103 [TEMP] obj=129.6C amb=30.4C OK fails=0 recov=0
+14:49:37.733 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:37.746 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 129.2C (below target).
+14:49:37.763 [PRE-HEAT Target] P1 completed its 1.0s measure Station 1 dwell at 129.2C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:37.763 [SM State Transition] -> STATION MVG
+14:49:37.763 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:38.103 [TEMP] obj=129.1C amb=30.6C OK fails=0 recov=0
+14:49:39.104 [TEMP] obj=132.6C amb=30.6C OK fails=0 recov=0
+14:49:40.108 [TEMP] obj=133.8C amb=30.7C OK fails=0 recov=0
+14:49:41.115 [TEMP] obj=120.9C amb=30.8C OK fails=0 recov=0
+14:49:42.104 [TEMP] obj=116.2C amb=30.8C OK fails=0 recov=0
+14:49:42.708 [Sensor] Station Notch #1 detected at pos -19613
+14:49:42.710 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19613
+14:49:42.716 [SM State Transition] -> PREHEATING
+14:49:42.725 [PRE-HEAT] Index 10: 1.0s measure dwell at Station 1 for pan P2 (coldest pan 84.9C).
+14:49:42.735 [PRE-HEAT Target] P0 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:42.740 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=121C, P1=129C, P2=95C, P3=85C
+14:49:42.746 [PRE-HEAT Target] P1 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:42.752 [PRE-HEAT Target] P3 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:43.111 [TEMP] obj=116.7C amb=30.9C OK fails=0 recov=0
+14:49:43.759 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:43.764 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 116.4C (below target).
+14:49:43.780 [PRE-HEAT Target] P2 completed its 1.0s measure Station 1 dwell at 116.4C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:43.780 [SM State Transition] -> STATION MVG
+14:49:43.780 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:44.100 [TEMP] obj=116.4C amb=31.0C OK fails=0 recov=0
+14:49:45.102 [TEMP] obj=115.6C amb=31.1C OK fails=0 recov=0
+14:49:46.109 [TEMP] obj=111.7C amb=31.1C OK fails=0 recov=0
+14:49:47.106 [TEMP] obj=106.3C amb=31.2C OK fails=0 recov=0
+14:49:48.114 [TEMP] obj=108.3C amb=31.2C OK fails=0 recov=0
+14:49:48.640 [Sensor] Station Notch #1 detected at pos -19176
+14:49:48.640 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19176
+14:49:48.640 [SM State Transition] -> PREHEATING
+14:49:48.657 [PRE-HEAT] Index 11: 1.0s measure dwell at Station 1 for pan P3 (coldest pan 84.9C).
+14:49:48.657 [PRE-HEAT Target] P0 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:48.670 [PRE-HEAT Target] P1 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:48.670 [PRE-HEAT Target] P2 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:48.686 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P2 | Temps: P0=121C, P1=129C, P2=116C, P3=85C
+14:49:49.108 [TEMP] obj=109.4C amb=31.3C OK fails=0 recov=0
+14:49:49.681 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:49.692 [PRE-HEAT Measure] Pan P3 after Station 1 dwell = 109.3C (below target).
+14:49:49.696 [PRE-HEAT Target] P3 completed its 1.0s measure Station 1 dwell at 109.3C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:49:49.709 [SM State Transition] -> STATION MVG
+14:49:49.709 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:50.109 [TEMP] obj=109.5C amb=31.4C OK fails=0 recov=0
+14:49:51.115 [TEMP] obj=108.3C amb=31.5C OK fails=0 recov=0
+14:49:52.109 [TEMP] obj=106.3C amb=31.5C OK fails=0 recov=0
+14:49:53.114 [TEMP] obj=119.0C amb=31.6C OK fails=0 recov=0
+14:49:54.104 [TEMP] obj=131.7C amb=31.7C OK fails=0 recov=0
+14:49:54.553 [Sensor] Station Notch #1 detected at pos -19175
+14:49:54.565 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19175
+14:49:54.565 [SM State Transition] -> PREHEATING
+14:49:54.565 [PRE-HEAT] Index 12: 1.0s measure dwell at Station 1 for pan P0 (coldest pan 109.3C).
+14:49:54.585 [PRE-HEAT Target] P1 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:49:54.585 [PRE-HEAT Target] P2 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:49:54.598 [PRE-HEAT Target] P3 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:49:54.630 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P3 | Temps: P0=121C, P1=129C, P2=116C, P3=109C
+14:49:55.112 [TEMP] obj=139.3C amb=31.8C OK fails=0 recov=0
+14:49:55.208 [PRE-HEAT Target] P0 returned from both burner stations at 139.3C; its targeted burner route is complete.
+14:49:55.604 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:49:55.606 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 139.2C (target reached).
+14:49:55.606 [SM State Transition] -> STATION MVG
+14:49:55.606 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:49:56.113 [TEMP] obj=139.0C amb=31.9C OK fails=0 recov=0
+14:49:57.099 [TEMP] obj=140.9C amb=31.9C OK fails=0 recov=0
+14:49:58.101 [TEMP] obj=136.4C amb=32.0C OK fails=0 recov=0
+14:49:59.111 [TEMP] obj=133.3C amb=32.1C OK fails=0 recov=0
+14:50:00.107 [TEMP] obj=140.3C amb=32.2C OK fails=0 recov=0
+14:50:00.443 [Sensor] Station Notch #1 detected at pos -19134
+14:50:00.459 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19134
+14:50:00.467 [SM State Transition] -> PREHEATING
+14:50:00.469 [PRE-HEAT] Index 13: 1.0s measure dwell at Station 1 for pan P1 (coldest pan 109.3C).
+14:50:00.474 [PRE-HEAT Target] P2 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:50:00.493 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=139C, P1=129C, P2=116C, P3=109C
+14:50:00.493 [PRE-HEAT Target] P3 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:50:01.105 [TEMP] obj=145.8C amb=32.2C OK fails=0 recov=0
+14:50:01.204 [PRE-HEAT Target] P1 returned from both burner stations at 145.8C; its targeted burner route is complete.
+14:50:01.204 [PRE-HEAT Cooling] Pan P1 temp 145.8C exceeds 140.0C -> Forced Air Cooling ON
+14:50:01.504 [PRE-HEAT Cooling] Dwell ended with pan P1 still above 140.0C -> Forced Air Cooling OFF
+14:50:01.504 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:50:01.504 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 145.6C (target reached).
+14:50:01.520 [SM State Transition] -> STATION MVG
+14:50:01.520 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:50:02.108 [TEMP] obj=145.8C amb=32.3C OK fails=0 recov=0
+14:50:03.113 [TEMP] obj=148.3C amb=32.4C OK fails=0 recov=0
+14:50:04.107 [TEMP] obj=144.8C amb=32.5C OK fails=0 recov=0
+14:50:05.104 [TEMP] obj=136.3C amb=32.6C OK fails=0 recov=0
+14:50:06.110 [TEMP] obj=136.8C amb=32.7C OK fails=0 recov=0
+14:50:06.434 [Sensor] Station Notch #1 detected at pos -19544
+14:50:06.446 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19544
+14:50:06.451 [SM State Transition] -> PREHEATING
+14:50:06.451 [PRE-HEAT] Index 14: 1.0s measure dwell at Station 1 for pan P2 (coldest pan 109.3C).
+14:50:06.461 [PRE-HEAT Target] P3 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:50:06.531 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=139C, P1=146C, P2=116C, P3=109C
+14:50:07.113 [TEMP] obj=136.0C amb=32.8C OK fails=0 recov=0
+14:50:07.157 [PRE-HEAT Warning] At least three pans exceed 130C. TURN OFF THIRD BURNER.
+14:50:07.157 [PRE-HEAT Target] P2 returned from both burner stations at 136.0C; its targeted burner route is complete.
+14:50:07.451 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:50:07.467 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 135.9C (target reached).
+14:50:07.467 [SM State Transition] -> STATION MVG
+14:50:07.467 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:50:08.108 [TEMP] obj=135.3C amb=32.9C OK fails=0 recov=0
+14:50:09.104 [TEMP] obj=132.3C amb=33.0C OK fails=0 recov=0
+14:50:10.103 [TEMP] obj=125.7C amb=33.1C OK fails=0 recov=0
+14:50:11.100 [TEMP] obj=126.7C amb=33.2C OK fails=0 recov=0
+14:50:12.107 [TEMP] obj=131.5C amb=33.2C OK fails=0 recov=0
+14:50:12.318 [Sensor] Station Notch #1 detected at pos -19183
+14:50:12.318 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19183
+14:50:12.334 [SM State Transition] -> PREHEATING
+14:50:12.336 [PRE-HEAT] Index 15: 1.0s measure dwell at Station 1 for pan P3 (coldest pan 109.3C).
+14:50:12.373 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P2 | Temps: P0=139C, P1=146C, P2=136C, P3=109C
+14:50:13.107 [TEMP] obj=131.2C amb=33.3C OK fails=0 recov=0
+14:50:13.321 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:50:13.340 [PRE-HEAT Measure] Pan P3 after Station 1 dwell = 131.2C (below target).
+14:50:13.352 [PRE-HEAT Target] P3 completed its 1.0s measure Station 1 dwell at 131.2C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:50:13.352 [SM State Transition] -> STATION MVG
+14:50:13.352 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:50:14.104 [TEMP] obj=131.0C amb=33.4C OK fails=0 recov=0
+14:50:15.102 [TEMP] obj=127.9C amb=33.5C OK fails=0 recov=0
+14:50:16.103 [TEMP] obj=129.3C amb=33.6C OK fails=0 recov=0
+14:50:17.103 [TEMP] obj=144.4C amb=33.8C OK fails=0 recov=0
+14:50:18.101 [TEMP] obj=156.2C amb=33.9C OK fails=0 recov=0
+14:50:18.210 [Sensor] Station Notch #1 detected at pos -19153
+14:50:18.210 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19153
+14:50:18.222 [SM State Transition] -> PREHEATING
+14:50:18.227 [PRE-HEAT] Index 16: 1.0s measure dwell at Station 1 for pan P0 (coldest pan 131.2C).
+14:50:18.227 [PRE-HEAT Target] P3 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:50:18.317 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P3 | Temps: P0=139C, P1=146C, P2=136C, P3=131C
+14:50:18.932 [PRE-HEAT Cooling] Pan P0 temp 156.2C exceeds 140.0C -> Forced Air Cooling ON
+14:50:19.107 [TEMP] obj=156.0C amb=34.0C OK fails=0 recov=0
+14:50:19.237 [PRE-HEAT Cooling] Dwell ended with pan P0 still above 140.0C -> Forced Air Cooling OFF
+14:50:19.237 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:50:19.237 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 156.0C (target reached).
+14:50:19.250 [SM State Transition] -> STATION MVG
+14:50:19.250 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:50:20.113 [TEMP] obj=156.2C amb=34.1C OK fails=0 recov=0
+14:50:21.106 [TEMP] obj=154.5C amb=34.2C OK fails=0 recov=0
+14:50:22.109 [TEMP] obj=149.1C amb=34.3C OK fails=0 recov=0
+14:50:23.112 [TEMP] obj=152.7C amb=34.4C OK fails=0 recov=0
+14:50:24.089 [Sensor] Station Notch #1 detected at pos -19121
+14:50:24.097 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19121
+14:50:24.097 [SM State Transition] -> PREHEATING
+14:50:24.097 [PRE-HEAT] Index 17: 1.0s measure dwell at Station 1 for pan P1 (coldest pan 131.2C).
+14:50:24.119 [PRE-HEAT Target] P3 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:50:24.119 [TEMP] obj=160.7C amb=34.5C OK fails=0 recov=0
+14:50:24.145 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=156C, P1=146C, P2=136C, P3=131C
+14:50:24.702 [PRE-HEAT Cooling] Pan P1 temp 161.3C exceeds 140.0C -> Forced Air Cooling ON
+14:50:25.108 [PRE-HEAT Cooling] Dwell ended with pan P1 still above 140.0C -> Forced Air Cooling OFF
+14:50:25.124 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:50:25.128 [TEMP] obj=160.8C amb=34.6C OK fails=0 recov=0
+14:50:25.128 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 161.2C (target reached).
+14:50:25.128 [SM State Transition] -> STATION MVG
+14:50:25.140 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:50:25.363 [216177][E][Wire.cpp:499] requestFrom(): i2cWriteReadNonStop returned Error -1
+14:50:26.106 [TEMP] obj=161.4C amb=34.7C OK fails=0 recov=0
+14:50:27.110 [TEMP] obj=160.8C amb=34.8C OK fails=0 recov=0
+14:50:28.113 [TEMP] obj=154.9C amb=34.9C OK fails=0 recov=0
+14:50:29.111 [TEMP] obj=154.5C amb=35.1C OK fails=0 recov=0
+14:50:30.027 [Sensor] Station Notch #1 detected at pos -19425
+14:50:30.027 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19425
+14:50:30.043 [SM State Transition] -> PREHEATING
+14:50:30.049 [PRE-HEAT] Index 18: 1.0s measure dwell at Station 1 for pan P2 (coldest pan 131.2C).
+14:50:30.055 [PRE-HEAT Target] P3 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:50:30.091 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=156C, P1=161C, P2=136C, P3=131C
+14:50:30.113 [TEMP] obj=153.9C amb=35.1C OK fails=0 recov=0
+14:50:30.655 [PRE-HEAT Cooling] Pan P2 temp 153.3C exceeds 140.0C -> Forced Air Cooling ON
+14:50:31.055 [PRE-HEAT Cooling] Dwell ended with pan P2 still above 140.0C -> Forced Air Cooling OFF
+14:50:31.055 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:50:31.055 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 153.1C (target reached).
+14:50:31.073 [SM State Transition] -> STATION MVG
+14:50:31.073 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:50:31.073 [UART RX RAW] �
+14:50:31.073 [UART RX Error] JSON Parse Error: InvalidInput
+14:50:31.103 [TEMP] obj=152.5C amb=35.3C OK fails=0 recov=0
+14:50:32.111 [TEMP] obj=151.4C amb=35.4C OK fails=0 recov=0
+14:50:33.112 [TEMP] obj=144.2C amb=35.5C OK fails=0 recov=0
+14:50:34.113 [TEMP] obj=141.4C amb=35.6C OK fails=0 recov=0
+14:50:35.103 [TEMP] obj=148.9C amb=35.8C OK fails=0 recov=0
+14:50:35.917 [Sensor] Station Notch #1 detected at pos -19194
+14:50:35.933 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19194
+14:50:35.939 [SM State Transition] -> PREHEATING
+14:50:35.944 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P2 | Temps: P0=156C, P1=161C, P2=153C, P3=131C
+14:50:35.944 [PRE-HEAT] Index 19: 1.0s measure dwell at Station 1 for pan P3 (coldest pan 131.2C).
+14:50:36.112 [TEMP] obj=150.7C amb=35.8C OK fails=0 recov=0
+14:50:36.655 [PRE-HEAT Target] P3 returned from both burner stations at 150.6C; its targeted burner route is complete.
+14:50:36.659 [PRE-HEAT Cooling] Pan P3 temp 150.6C exceeds 140.0C -> Forced Air Cooling ON
+14:50:36.954 [PRE-HEAT Cooling] Dwell ended with pan P3 still above 140.0C -> Forced Air Cooling OFF
+14:50:36.954 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:50:36.964 [PRE-HEAT Measure] Pan P3 after Station 1 dwell = 150.6C (target reached).
+14:50:36.970 [PRE-HEAT Summary] mode=adaptive active=118.0s holds=20 P0=156.0C@0.71 P1=161.2C@0.66 P2=153.1C@0.73 P3=150.6C@0.82 (C/s)
+14:50:36.978 [BUZZER] Preheat complete. Sounding three-beep ready alert before production.
+14:50:37.112 [TEMP] obj=150.4C amb=36.0C OK fails=1 recov=0
+14:50:37.675 [PRE-HEAT Complete] All four pans have valid Station 1 readings >= 135C; continuing to production.
+14:50:37.675 [SM State Transition] -> PREHEAT EXIT
+14:50:37.675 [PRE-HEAT] Displaying exit message before production.
+14:50:38.110 [TEMP] obj=150.2C amb=36.1C OK fails=0 recov=0
+14:50:38.690 [Params Refreshed] Accel=1850 | PWM=124 | CcwDrop=124 | CookTime=25000ms | OilFeed=200ms | BypassLevel=ON | TempCheck=ON | BypassPiDisp=OFF
+14:50:38.690 [SM State Transition] -> STATION MVG
+14:50:38.690 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:50:39.114 [TEMP] obj=149.4C amb=36.2C OK fails=0 recov=0
+14:50:40.109 [TEMP] obj=146.1C amb=36.3C OK fails=0 recov=0
+14:50:41.104 [TEMP] obj=142.8C amb=36.4C OK fails=0 recov=0
+14:50:42.105 [TEMP] obj=159.3C amb=36.5C OK fails=0 recov=0
+14:50:43.108 [TEMP] obj=172.6C amb=36.7C OK fails=0 recov=0
+14:50:43.534 [Sensor] Station Notch #1 detected at pos -19162
+14:50:43.534 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19162
+14:50:43.534 [SM State Transition] -> STATION STP
+14:50:43.553 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:50:43.553 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:50:43.566 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":173.5}
+14:50:43.566 [Lid] Moving to absolute position: -10550 steps
+14:50:44.103 [TEMP] obj=173.4C amb=36.8C OK fails=0 recov=0
+14:50:45.103 [TEMP] obj=172.9C amb=36.9C OK fails=0 recov=0
+14:50:46.107 [TEMP] obj=172.6C amb=37.0C OK fails=0 recov=0
+14:50:47.112 [TEMP] obj=171.8C amb=37.1C OK fails=0 recov=0
+14:50:48.104 [TEMP] obj=171.2C amb=37.3C OK fails=0 recov=0
+14:50:49.002 [Lid] Position arrived: -10550
+14:50:49.011 [SM State Transition] -> TEMP CHECK
+14:50:49.011 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:50:49.114 [TEMP] obj=170.7C amb=37.4C OK fails=0 recov=0
+14:50:49.119 [SM Step 4: TEMP_CHECK] Attempt 1/4: Live Temp = 170.7 C
+14:50:49.123 [SM Step 4: TEMP_CHECK] Pan temp (170.7 C) > 145 C -> Starting forced air cooling (budget 4421 ms)...
+14:50:49.627 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 169.8 C (Target <= 145 C)
+14:50:50.112 [TEMP] obj=169.4C amb=37.6C OK fails=0 recov=0
+14:50:50.128 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 169.4 C (Target <= 145 C)
+14:50:50.629 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 169.1 C (Target <= 145 C)
+14:50:51.098 [TEMP] obj=168.7C amb=37.7C OK fails=0 recov=0
+14:50:51.130 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 168.7 C (Target <= 145 C)
+14:50:51.626 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 168.3 C (Target <= 145 C)
+14:50:52.112 [TEMP] obj=167.9C amb=37.8C OK fails=0 recov=0
+14:50:52.128 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 167.9 C (Target <= 145 C)
+14:50:52.629 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 167.4 C (Target <= 145 C)
+14:50:53.105 [TEMP] obj=167.0C amb=38.0C OK fails=0 recov=0
+14:50:53.114 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 167.0 C (Target <= 145 C)
+14:50:53.630 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 166.6 C (Target <= 145 C)
+14:50:53.640 [SM Step 4: TEMP_CHECK] Cooldown BUDGET: 4500 ms used, pan still 166.6 C > 145 C -> Air Relay OFF, pouring to hold cycle time.
+14:50:53.640 [SM State Transition] -> RELAY SEQ
+14:50:53.640 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+14:50:54.112 [TEMP] obj=166.1C amb=38.0C OK fails=0 recov=0
+14:50:55.112 [TEMP] obj=165.4C amb=38.2C OK fails=0 recov=0
+14:50:56.106 [TEMP] obj=164.7C amb=38.3C OK fails=0 recov=0
+14:50:57.103 [TEMP] obj=164.0C amb=38.4C OK fails=0 recov=0
+14:50:58.113 [TEMP] obj=163.0C amb=38.6C OK fails=0 recov=0
+14:50:59.101 [TEMP] obj=162.4C amb=38.7C OK fails=0 recov=0
+14:50:59.846 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+14:50:59.850 [SM State Transition] -> SPREAD MVG
+14:50:59.858 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 162.2 C
+14:50:59.861 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+14:51:00.112 [TEMP] obj=161.7C amb=38.8C OK fails=0 recov=0
+14:51:01.107 [TEMP] obj=153.8C amb=38.9C OK fails=0 recov=0
+14:51:02.106 [TEMP] obj=157.8C amb=39.0C OK fails=0 recov=0
+14:51:03.108 [TEMP] obj=156.4C amb=39.1C OK fails=0 recov=0
+14:51:04.110 [TEMP] obj=157.3C amb=39.2C OK fails=0 recov=0
+14:51:04.208 [Sensor] Spread Trigger #1 detected at pos 7407
+14:51:04.216 [Spread Cycle 1] CW Sensor Detected at step 7407 -> Sweep 1 complete!
+14:51:04.322 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+14:51:04.322 [Spread Cycle 2] CCW plunger PWM = 0 (CW 124 - drop 124)
+14:51:05.112 [TEMP] obj=157.6C amb=39.3C OK fails=0 recov=0
+14:51:06.112 [TEMP] obj=150.5C amb=39.5C OK fails=0 recov=0
+14:51:07.107 [TEMP] obj=154.6C amb=39.6C OK fails=0 recov=0
+14:51:08.111 [TEMP] obj=143.8C amb=39.7C OK fails=0 recov=0
+14:51:08.626 [Sensor] Spread Trigger #1 detected at pos -7336
+14:51:08.691 [Spread Cycle 2] CCW Sensor Detected at step -7336 -> Sweep 2 complete!
+14:51:08.898 [POUR RESULT] ⚠️ Temperature drop not met (8.1 C < 15.0 C) | Queue [0, 0, 0]
+14:51:08.904 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":154.1}
+14:51:08.910 [SM State Transition] -> SPREAD STP
+14:51:08.914 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:51:08.917 [Lid] Moving to absolute position: -8000 steps
+14:51:09.111 [TEMP] obj=153.9C amb=39.8C OK fails=0 recov=0
+14:51:10.112 [TEMP] obj=152.8C amb=40.0C OK fails=0 recov=0
+14:51:11.103 [TEMP] obj=152.5C amb=40.1C OK fails=0 recov=0
+14:51:11.499 [Lid] Position arrived: -8000
+14:51:11.504 [SM State Transition] -> STATION MVG
+14:51:11.504 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:51:12.105 [TEMP] obj=152.0C amb=40.2C OK fails=0 recov=0
+14:51:13.103 [TEMP] obj=152.1C amb=40.3C OK fails=0 recov=0
+14:51:14.102 [TEMP] obj=156.9C amb=40.4C OK fails=0 recov=0
+14:51:15.106 [TEMP] obj=174.2C amb=40.5C OK fails=0 recov=0
+14:51:16.110 [TEMP] obj=179.2C amb=40.6C OK fails=0 recov=0
+14:51:16.331 [Sensor] Station Notch #1 detected at pos -19127
+14:51:16.331 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19127
+14:51:16.350 [SM State Transition] -> STATION STP
+14:51:16.353 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:51:16.353 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:51:16.364 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":179.2}
+14:51:16.364 [Lid] Moving to absolute position: -10550 steps
+14:51:17.111 [TEMP] obj=175.3C amb=40.8C OK fails=0 recov=0
+14:51:18.104 [TEMP] obj=174.3C amb=40.9C OK fails=0 recov=0
+14:51:18.906 [Lid] Position arrived: -10550
+14:51:18.912 [SM State Transition] -> TEMP CHECK
+14:51:18.912 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:51:19.107 [TEMP] obj=173.7C amb=41.0C OK fails=0 recov=0
+14:51:19.107 [SM Step 4: TEMP_CHECK] Attempt 1/4: Live Temp = 173.7 C
+14:51:19.121 [SM Step 4: TEMP_CHECK] Pan temp (173.7 C) > 145 C -> Starting forced air cooling (budget 7221 ms)...
+14:51:19.629 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 173.1 C (Target <= 145 C)
+14:51:20.112 [TEMP] obj=172.7C amb=41.2C OK fails=0 recov=0
+14:51:20.129 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 172.7 C (Target <= 145 C)
+14:51:20.630 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 172.3 C (Target <= 145 C)
+14:51:21.111 [TEMP] obj=171.7C amb=41.3C OK fails=0 recov=0
+14:51:21.130 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 171.7 C (Target <= 145 C)
+14:51:21.620 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 171.2 C (Target <= 145 C)
+14:51:22.111 [TEMP] obj=170.8C amb=41.4C OK fails=0 recov=0
+14:51:22.123 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 170.8 C (Target <= 145 C)
+14:51:22.630 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 170.4 C (Target <= 145 C)
+14:51:23.111 [TEMP] obj=169.9C amb=41.5C OK fails=0 recov=0
+14:51:23.130 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 169.9 C (Target <= 145 C)
+14:51:23.630 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 169.6 C (Target <= 145 C)
+14:51:24.110 [TEMP] obj=169.2C amb=41.7C OK fails=0 recov=0
+14:51:24.126 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 169.2 C (Target <= 145 C)
+14:51:24.617 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 168.6 C (Target <= 145 C)
+14:51:25.104 [TEMP] obj=168.0C amb=41.8C OK fails=0 recov=0
+14:51:25.121 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 168.0 C (Target <= 145 C)
+14:51:25.630 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 167.8 C (Target <= 145 C)
+14:51:26.111 [TEMP] obj=167.5C amb=41.9C OK fails=0 recov=0
+14:51:26.129 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 167.5 C (Target <= 145 C)
+14:51:26.379 [SM Step 4: TEMP_CHECK] Cooldown BUDGET: 7250 ms used, pan still 167.2 C > 145 C -> Air Relay OFF, pouring to hold cycle time.
+14:51:26.388 [SM State Transition] -> RELAY SEQ
+14:51:26.388 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+14:51:26.400 [UART RX RAW] �
+14:51:26.400 [UART RX Error] JSON Parse Error: InvalidInput
+14:51:27.111 [TEMP] obj=166.4C amb=42.0C OK fails=0 recov=0
+14:51:28.112 [TEMP] obj=165.6C amb=42.1C OK fails=0 recov=0
+14:51:29.112 [TEMP] obj=164.8C amb=42.2C OK fails=0 recov=0
+14:51:29.409 [UART RX RAW] �
+14:51:29.409 [UART RX Error] JSON Parse Error: InvalidInput
+14:51:30.108 [TEMP] obj=164.2C amb=42.3C OK fails=0 recov=0
+14:51:31.105 [TEMP] obj=163.5C amb=42.5C OK fails=0 recov=0
+14:51:32.104 [TEMP] obj=163.0C amb=42.6C OK fails=0 recov=0
+14:51:32.585 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+14:51:32.585 [SM State Transition] -> SPREAD MVG
+14:51:32.595 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 162.8 C
+14:51:32.601 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+14:51:33.101 [TEMP] obj=159.8C amb=42.7C OK fails=0 recov=0
+14:51:34.102 [TEMP] obj=160.0C amb=42.8C OK fails=0 recov=0
+14:51:35.104 [TEMP] obj=153.4C amb=42.9C OK fails=0 recov=0
+14:51:36.112 [TEMP] obj=158.4C amb=43.0C OK fails=0 recov=0
+14:51:36.942 [Sensor] Spread Trigger #1 detected at pos 7408
+14:51:36.962 [Spread Cycle 1] CW Sensor Detected at step 7408 -> Sweep 1 complete!
+14:51:37.065 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+14:51:37.066 [Spread Cycle 2] CCW plunger PWM = 0 (CW 124 - drop 124)
+14:51:37.103 [TEMP] obj=157.3C amb=43.1C OK fails=0 recov=0
+14:51:38.106 [TEMP] obj=156.9C amb=43.2C OK fails=0 recov=0
+14:51:39.099 [TEMP] obj=142.5C amb=43.3C OK fails=0 recov=0
+14:51:40.108 [TEMP] obj=154.5C amb=43.5C OK fails=0 recov=0
+14:51:41.111 [TEMP] obj=142.2C amb=43.6C OK fails=0 recov=0
+14:51:41.376 [Sensor] Spread Trigger #1 detected at pos -7340
+14:51:41.425 [Spread Cycle 2] CCW Sensor Detected at step -7340 -> Sweep 2 complete!
+14:51:41.633 [POUR RESULT] ⚠️ Temperature drop not met (9.5 C < 15.0 C) | Queue [0, 0, 0]
+14:51:41.649 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":153.4}
+14:51:41.649 [SM State Transition] -> SPREAD STP
+14:51:41.652 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:51:41.652 [Lid] Moving to absolute position: -8000 steps
+14:51:42.102 [TEMP] obj=152.9C amb=43.7C OK fails=0 recov=0
+14:51:43.110 [TEMP] obj=152.4C amb=43.7C OK fails=0 recov=0
+14:51:44.107 [TEMP] obj=151.4C amb=43.8C OK fails=0 recov=0
+14:51:44.189 [Lid] Position arrived: -8000
+14:51:44.192 [SM State Transition] -> STATION MVG
+14:51:44.192 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:51:45.106 [TEMP] obj=149.3C amb=43.9C OK fails=0 recov=0
+14:51:46.102 [TEMP] obj=144.0C amb=44.0C OK fails=0 recov=0
+14:51:47.112 [TEMP] obj=146.1C amb=44.1C OK fails=0 recov=0
+14:51:48.111 [TEMP] obj=156.7C amb=44.3C OK fails=0 recov=0
+14:51:49.030 [Sensor] Station Notch #1 detected at pos -19120
+14:51:49.030 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19120
+14:51:49.030 [SM State Transition] -> STATION STP
+14:51:49.047 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:51:49.051 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:51:49.062 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":154.8}
+14:51:49.062 [Lid] Moving to absolute position: -10550 steps
+14:51:49.109 [TEMP] obj=151.8C amb=44.4C OK fails=0 recov=0
+14:51:50.100 [TEMP] obj=150.3C amb=44.5C OK fails=0 recov=0
+14:51:51.098 [TEMP] obj=149.8C amb=44.6C OK fails=0 recov=0
+14:51:51.595 [Lid] Position arrived: -10550
+14:51:51.595 [SM State Transition] -> TEMP CHECK
+14:51:51.595 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:51:51.651 [SM Step 4: TEMP_CHECK] Attempt 1/4: Live Temp = 149.5 C
+14:51:51.661 [SM Step 4: TEMP_CHECK] Pan temp (149.5 C) > 145 C -> Starting forced air cooling (budget 7372 ms)...
+14:51:52.111 [TEMP] obj=149.0C amb=44.7C OK fails=0 recov=0
+14:51:52.159 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 149.0 C (Target <= 145 C)
+14:51:52.659 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 148.6 C (Target <= 145 C)
+14:51:53.107 [TEMP] obj=148.6C amb=44.8C OK fails=0 recov=0
+14:51:53.171 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 148.6 C (Target <= 145 C)
+14:51:53.667 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 148.3 C (Target <= 145 C)
+14:51:54.100 [TEMP] obj=147.8C amb=44.9C OK fails=0 recov=0
+14:51:54.164 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 147.8 C (Target <= 145 C)
+14:51:54.663 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 147.4 C (Target <= 145 C)
+14:51:55.110 [TEMP] obj=147.2C amb=45.0C OK fails=0 recov=0
+14:51:55.161 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 147.2 C (Target <= 145 C)
+14:51:55.656 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 146.8 C (Target <= 145 C)
+14:51:56.106 [TEMP] obj=146.6C amb=45.0C OK fails=0 recov=0
+14:51:56.171 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 146.6 C (Target <= 145 C)
+14:51:56.671 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 146.2 C (Target <= 145 C)
+14:51:57.103 [TEMP] obj=145.9C amb=45.2C OK fails=0 recov=0
+14:51:57.166 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 145.9 C (Target <= 145 C)
+14:51:57.669 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 145.4 C (Target <= 145 C)
+14:51:58.098 [TEMP] obj=145.0C amb=45.2C OK fails=0 recov=0
+14:51:58.162 [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 145.0 C (Target <= 145 C)
+14:51:58.182 [SM Step 4: TEMP_CHECK] 🟢 Cooldown TARGET: temp reached 145.0 C <= 145 C after 6500 ms -> Air Relay turned OFF.
+14:51:58.186 [SM State Transition] -> RELAY SEQ
+14:51:58.186 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+14:51:58.194 [UART RX RAW] �
+14:51:58.194 [UART RX Error] JSON Parse Error: InvalidInput
+14:51:59.110 [TEMP] obj=144.1C amb=45.3C OK fails=0 recov=0
+14:52:00.107 [TEMP] obj=143.5C amb=45.4C OK fails=0 recov=0
+14:52:01.100 [TEMP] obj=143.0C amb=45.5C OK fails=0 recov=0
+14:52:02.111 [TEMP] obj=142.3C amb=45.6C OK fails=0 recov=0
+14:52:03.109 [TEMP] obj=141.8C amb=45.7C OK fails=0 recov=0
+14:52:04.104 [TEMP] obj=141.5C amb=45.7C OK fails=0 recov=0
+14:52:04.389 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+14:52:04.394 [SM State Transition] -> SPREAD MVG
+14:52:04.394 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 141.5 C
+14:52:04.394 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+14:52:05.103 [TEMP] obj=136.3C amb=45.8C OK fails=0 recov=0
+14:52:06.096 [TEMP] obj=139.5C amb=45.9C OK fails=0 recov=0
+14:52:07.102 [TEMP] obj=127.4C amb=46.0C OK fails=0 recov=0
+14:52:08.099 [TEMP] obj=138.2C amb=46.1C OK fails=0 recov=0
+14:52:08.743 [Sensor] Spread Trigger #1 detected at pos 7408
+14:52:08.758 [Spread Cycle 1] CW Sensor Detected at step 7408 -> Sweep 1 complete!
+14:52:08.855 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+14:52:08.855 [Spread Cycle 2] CCW plunger PWM = 0 (CW 124 - drop 124)
+14:52:09.098 [TEMP] obj=137.3C amb=46.2C OK fails=0 recov=0
+14:52:10.110 [TEMP] obj=136.6C amb=46.3C OK fails=0 recov=0
+14:52:11.102 [TEMP] obj=126.8C amb=46.4C OK fails=0 recov=0
+14:52:12.105 [TEMP] obj=134.2C amb=46.5C OK fails=0 recov=0
+14:52:13.109 [TEMP] obj=131.3C amb=46.5C OK fails=0 recov=0
+14:52:13.178 [Sensor] Spread Trigger #1 detected at pos -7341
+14:52:13.238 [Spread Cycle 2] CCW Sensor Detected at step -7341 -> Sweep 2 complete!
+14:52:13.382 [POUR RESULT] ⚠️ Temperature drop not met (7.0 C < 15.0 C) | Queue [0, 0, 0]
+14:52:13.398 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":134.5}
+14:52:13.398 [SM State Transition] -> SPREAD STP
+14:52:13.398 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:52:14.104 [Lid] Moving to absolute position: -8000 steps
+14:52:14.104 [TEMP] obj=134.0C amb=46.6C OK fails=0 recov=0
+14:52:15.104 [TEMP] obj=133.7C amb=46.7C OK fails=0 recov=0
+14:52:16.107 [TEMP] obj=133.2C amb=46.8C OK fails=0 recov=0
+14:52:16.644 [Lid] Position arrived: -8000
+14:52:16.646 [SM State Transition] -> STATION MVG
+14:52:16.646 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:52:17.104 [TEMP] obj=131.9C amb=46.8C OK fails=0 recov=0
+14:52:18.107 [TEMP] obj=126.9C amb=46.9C OK fails=0 recov=0
+14:52:19.110 [TEMP] obj=121.7C amb=47.0C OK fails=0 recov=0
+14:52:20.107 [TEMP] obj=133.3C amb=47.0C OK fails=0 recov=0
+14:52:21.099 [TEMP] obj=137.6C amb=47.1C OK fails=0 recov=0
+14:52:21.486 [Sensor] Station Notch #1 detected at pos -19158
+14:52:21.486 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19158
+14:52:21.501 [SM State Transition] -> STATION STP
+14:52:21.501 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:52:21.501 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:52:21.522 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":135.6}
+14:52:21.522 [Lid] Moving to absolute position: -10550 steps
+14:52:22.110 [TEMP] obj=131.5C amb=47.2C OK fails=0 recov=0
+14:52:23.108 [TEMP] obj=131.3C amb=47.2C OK fails=0 recov=0
+14:52:24.052 [Lid] Position arrived: -10550
+14:52:24.052 [SM State Transition] -> TEMP CHECK
+14:52:24.065 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:52:24.100 [TEMP] obj=130.6C amb=47.3C OK fails=0 recov=0
+14:52:24.117 [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 130.6 C < 135 C) -> retrying in 1 s
+14:52:25.103 [TEMP] obj=129.9C amb=47.3C OK fails=0 recov=0
+14:52:25.114 [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 129.9 C < 135 C) -> retrying in 1 s
+14:52:26.104 [TEMP] obj=129.4C amb=47.4C OK fails=0 recov=0
+14:52:26.120 [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 129.4 C < 135 C) -> retrying in 1 s
+14:52:27.108 [TEMP] obj=128.9C amb=47.4C OK fails=0 recov=0
+14:52:27.122 [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 128.9 C < 135 C)
+14:52:27.129 [SM Step 4: TEMP_CHECK] Pan below minimum (128.9 C < 135 C) -> skipping pour
+14:52:27.129 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:52:28.109 [TEMP] obj=128.5C amb=47.5C OK fails=0 recov=0
+14:52:29.104 [TEMP] obj=128.1C amb=47.5C OK fails=0 recov=0
+14:52:30.104 [TEMP] obj=127.7C amb=47.6C OK fails=0 recov=0
+14:52:31.100 [TEMP] obj=127.2C amb=47.7C OK fails=0 recov=0
+14:52:32.095 [TEMP] obj=127.0C amb=47.7C OK fails=0 recov=0
+14:52:33.110 [TEMP] obj=126.6C amb=47.7C OK fails=0 recov=0
+14:52:34.109 [TEMP] obj=126.2C amb=47.8C OK fails=0 recov=0
+14:52:35.109 [TEMP] obj=125.8C amb=47.9C OK fails=0 recov=0
+14:52:36.101 [TEMP] obj=125.8C amb=47.9C OK fails=0 recov=0
+14:52:37.100 [TEMP] obj=125.3C amb=48.0C OK fails=0 recov=0
+14:52:38.096 [TEMP] obj=124.9C amb=48.0C OK fails=0 recov=0
+14:52:39.105 [TEMP] obj=124.5C amb=48.1C OK fails=0 recov=0
+14:52:40.096 [TEMP] obj=123.8C amb=48.1C OK fails=0 recov=0
+14:52:41.098 [TEMP] obj=123.4C amb=48.1C OK fails=0 recov=0
+14:52:42.095 [TEMP] obj=123.1C amb=48.2C OK fails=0 recov=0
+14:52:43.110 [TEMP] obj=122.8C amb=48.2C OK fails=0 recov=0
+14:52:44.109 [TEMP] obj=122.5C amb=48.2C OK fails=0 recov=0
+14:52:45.107 [TEMP] obj=122.1C amb=48.3C OK fails=0 recov=0
+14:52:46.110 [TEMP] obj=121.6C amb=48.4C OK fails=0 recov=0
+14:52:46.521 [Lid] Moving to absolute position: -8000 steps
+14:52:47.109 [TEMP] obj=121.2C amb=48.4C OK fails=0 recov=0
+14:52:48.106 [TEMP] obj=120.9C amb=48.4C OK fails=0 recov=0
+14:52:49.060 [Lid] Position arrived: -8000
+14:52:49.060 [SM State Transition] -> STATION MVG
+14:52:49.060 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:52:49.105 [TEMP] obj=120.5C amb=48.5C OK fails=0 recov=0
+14:52:50.101 [TEMP] obj=117.1C amb=48.5C OK fails=0 recov=0
+14:52:51.098 [TEMP] obj=107.4C amb=48.6C OK fails=0 recov=0
+14:52:52.109 [TEMP] obj=106.6C amb=48.6C OK fails=0 recov=0
+14:52:53.109 [TEMP] obj=113.6C amb=48.6C OK fails=0 recov=0
+14:52:53.893 [Sensor] Station Notch #1 detected at pos -19128
+14:52:53.909 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19128
+14:52:53.909 [SM State Transition] -> STATION STP
+14:52:53.909 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:52:53.925 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:52:53.925 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":113.9}
+14:52:53.925 [Lid] Moving to absolute position: -10550 steps
+14:52:54.102 [TEMP] obj=113.5C amb=48.6C OK fails=0 recov=0
+14:52:55.102 [TEMP] obj=113.3C amb=48.7C OK fails=0 recov=0
+14:52:56.098 [TEMP] obj=112.8C amb=48.7C OK fails=0 recov=0
+14:52:56.472 [Lid] Position arrived: -10550
+14:52:56.472 [SM State Transition] -> TEMP CHECK
+14:52:56.472 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:52:56.636 [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 112.7 C < 135 C) -> retrying in 1 s
+14:52:57.109 [TEMP] obj=112.7C amb=48.8C OK fails=0 recov=0
+14:52:57.634 [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 112.4 C < 135 C) -> retrying in 1 s
+14:52:58.107 [TEMP] obj=112.3C amb=48.8C OK fails=0 recov=0
+14:52:58.623 [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 112.2 C < 135 C) -> retrying in 1 s
+14:52:59.104 [TEMP] obj=112.1C amb=48.8C OK fails=0 recov=0
+14:52:59.637 [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 111.9 C < 135 C)
+14:52:59.643 [SM Step 4: TEMP_CHECK] Pan below minimum (111.9 C < 135 C) -> skipping pour
+14:52:59.645 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:53:00.109 [TEMP] obj=111.7C amb=48.8C OK fails=0 recov=0
+14:53:01.109 [TEMP] obj=111.5C amb=48.9C OK fails=0 recov=0
+14:53:02.106 [TEMP] obj=111.1C amb=48.9C OK fails=0 recov=0
+14:53:03.105 [TEMP] obj=110.7C amb=48.9C OK fails=0 recov=0
+14:53:04.095 [TEMP] obj=110.5C amb=49.0C OK fails=0 recov=0
+14:53:05.108 [TEMP] obj=110.5C amb=49.0C OK fails=0 recov=0
+14:53:06.095 [TEMP] obj=110.2C amb=49.0C OK fails=0 recov=0
+14:53:07.108 [TEMP] obj=109.8C amb=49.1C OK fails=0 recov=0
+14:53:08.108 [TEMP] obj=109.4C amb=49.1C OK fails=0 recov=0
+14:53:09.104 [TEMP] obj=109.2C amb=49.1C OK fails=0 recov=0
+14:53:10.108 [TEMP] obj=108.9C amb=49.1C OK fails=0 recov=0
+14:53:11.108 [TEMP] obj=108.6C amb=49.1C OK fails=0 recov=0
+14:53:12.109 [TEMP] obj=108.4C amb=49.2C OK fails=0 recov=0
+14:53:13.106 [TEMP] obj=108.5C amb=49.2C OK fails=0 recov=0
+14:53:14.097 [TEMP] obj=108.1C amb=49.2C OK fails=0 recov=0
+14:53:15.102 [TEMP] obj=107.5C amb=49.2C OK fails=0 recov=0
+14:53:16.108 [TEMP] obj=107.0C amb=49.2C OK fails=0 recov=0
+14:53:17.108 [TEMP] obj=106.9C amb=49.3C OK fails=0 recov=0
+14:53:18.106 [TEMP] obj=106.8C amb=49.3C OK fails=0 recov=0
+14:53:18.931 [Lid] Moving to absolute position: -8000 steps
+14:53:19.109 [TEMP] obj=106.6C amb=49.3C OK fails=0 recov=0
+14:53:20.112 [TEMP] obj=106.3C amb=49.4C OK fails=0 recov=0
+14:53:21.100 [TEMP] obj=106.1C amb=49.4C OK fails=0 recov=0
+14:53:21.476 [Lid] Position arrived: -8000
+14:53:21.476 [SM State Transition] -> STATION MVG
+14:53:21.476 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:53:22.109 [TEMP] obj=105.4C amb=49.4C OK fails=0 recov=0
+14:53:23.104 [TEMP] obj=103.8C amb=49.4C OK fails=0 recov=0
+14:53:24.104 [TEMP] obj=106.5C amb=49.4C OK fails=0 recov=0
+14:53:25.106 [TEMP] obj=115.3C amb=49.5C OK fails=0 recov=0
+14:53:26.104 [TEMP] obj=116.2C amb=49.5C OK fails=0 recov=0
+14:53:26.303 [Sensor] Station Notch #1 detected at pos -19087
+14:53:26.317 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19087
+14:53:26.322 [SM State Transition] -> STATION STP
+14:53:26.328 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:53:26.333 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:53:26.333 [TX -> Pi Live Progress] {"type":"telemetry","order_id":102,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":116.2}
+14:53:26.333 [Lid] Moving to absolute position: -10550 steps
+14:53:27.095 [TEMP] obj=113.8C amb=49.5C OK fails=0 recov=0
+14:53:28.103 [TEMP] obj=113.5C amb=49.5C OK fails=0 recov=0
+14:53:28.877 [Lid] Position arrived: -10550
+14:53:28.885 [SM State Transition] -> TEMP CHECK
+14:53:28.885 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:53:29.107 [TEMP] obj=113.4C amb=49.5C OK fails=0 recov=0
+14:53:29.142 [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 113.4 C < 135 C) -> retrying in 1 s
+14:53:30.096 [TEMP] obj=113.2C amb=49.5C OK fails=0 recov=0
+14:53:30.138 [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 113.2 C < 135 C) -> retrying in 1 s
+14:53:31.098 [TEMP] obj=112.8C amb=49.6C OK fails=0 recov=0
+14:53:31.130 [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 112.8 C < 135 C) -> retrying in 1 s
+14:53:32.102 [TEMP] obj=112.6C amb=49.6C OK fails=0 recov=0
+14:53:32.130 [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 112.6 C < 135 C)
+14:53:32.146 [SM Step 4: TEMP_CHECK] Pan below minimum (112.6 C < 135 C) -> skipping pour
+14:53:32.153 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:53:33.107 [TEMP] obj=112.3C amb=49.6C OK fails=0 recov=0
+14:53:34.109 [TEMP] obj=112.1C amb=49.6C OK fails=0 recov=0
+14:53:35.098 [TEMP] obj=111.6C amb=49.6C OK fails=0 recov=0
+14:53:36.097 [TEMP] obj=111.3C amb=49.7C OK fails=0 recov=0
+14:53:37.341 ESP-ROM:esp32s3-20210327
+14:53:37.350 Build:Mar 27 2021
+14:53:37.352 rst:0x1 (POWERON),boot:0xb (SPI_FAST_FLASH_BOOT)
+14:53:37.352 SPIWP:0xee
+14:53:37.357 mode:DIO, clock div:1
+14:53:37.359 load:0x3fce3808,len:0x4bc
+14:53:37.359 load:0x403c9700,len:0xbd8
+14:53:37.359 load:0x403cc700,len:0x2a0c
+14:53:37.359 entry 0x403c98d0
+14:53:37.454 E (118) esp_core_dump_flash: Core dump data check failed:
+14:53:37.872 ESP-ROM:esp32s3-20210327
+14:53:37.880 Build:Mar 27 2021
+14:53:37.882 rst:0x1 (POWERON),boot:0xb (SPI_FAST_FLASH_BOOT)
+14:53:37.882 SPIWP:0xee
+14:53:37.888 mode:DIO, clock div:1
+14:53:37.891 load:0x3fce3808,len:0x4bc
+14:53:37.891 load:0x403c9700,len:0xbd8
+14:53:37.891 load:0x403cc700,len:0x2a0c
+14:53:37.891 entry 0x403c98d0
+14:53:37.983 E (118) esp_core_dump_flash: Core dump data check failed:
+14:53:38.163 ESP-ROM:esp32s3-20210327
+14:53:38.163 Build:Mar 27 2021
+14:53:38.176 rst:0x1 (POWERON),boot:0xb (SPI_FAST_FLASH_BOOT)
+14:53:38.176 SPIWP:0xee
+14:53:38.176 mode:DIO, clock div:1
+14:53:38.180 load:0x3fce3808,len:0x4bc
+14:53:38.180 load:0x403c9700,len:0xbd8
+14:53:38.180 load:0x403cc700,len:0x2a0c
+14:53:38.180 entry 0x403c98d0
+14:53:38.282 E (118) esp_core_dump_flash: Core dump data check failed:
+14:53:39.280 
+14:53:39.280 
+14:53:39.292 ==================================================
+14:53:39.296 === ESP32-S3 Hopper Cooking Machine Firmware ===
+14:53:39.296 ==================================================
+14:53:39.296 [FW] Build marker: initial-preheat-fresh-notch-v6
+14:53:39.312 [UART Init] Initializing ESP-IDF UART Driver on Port 1...
+14:53:39.313 [UART Init] UART Driver initialized successfully on GPIO 17/18.
+14:53:39.313 [EEPROM] Valid configuration signature verified.
+14:53:39.320 [Main] Spawning FreeRTOS tasks across cores...
+14:53:39.328 [uartReceiveTask] Listener started on Core 0 at Priority 2.
+14:53:39.334 [MachineTask] FreeRTOS Task started on Core 1 at Priority 5.
+14:53:39.341 [TempSensor] Task started on Core 0 at Priority 4 (250 ms sampling, 1 Hz log).
+14:53:39.353 [Params Refreshed] Accel=1850 | PWM=124 | CcwDrop=124 | CookTime=25000ms | OilFeed=200ms | BypassLevel=ON | TempCheck=ON | BypassPiDisp=OFF
+14:53:39.353 [TempSensor] Sensor OK (obj=110.7C)
+14:53:39.362 [HW Init] Configuring GPIO pins, steppers, and sensors...
+14:53:39.362 [DisplayTask] Task started on Core 0 at Priority 3.
+14:53:39.362 [SM State Transition] -> IDLE
+14:53:39.362 [SM State 0: IDLE] Waiting for start or maintenance command...
+14:53:39.377 [Main] All tasks launched successfully.
+14:53:39.516 [Joystick Task] Calibrating resting center position...
+14:53:40.023 [Joystick Task] Resting center calibrated -> X=1873 | Y=1982
+14:53:40.027 [DisplayTask] UI Render Loop active (~20 Hz refresh rate).
+14:53:40.090 [TEMP] obj=110.4C amb=49.8C OK fails=0 recov=0
+14:53:41.091 [TEMP] obj=110.1C amb=49.8C OK fails=0 recov=0
+14:53:42.088 [TEMP] obj=110.1C amb=49.8C OK fails=0 recov=0
+14:53:43.089 [TEMP] obj=109.8C amb=49.8C OK fails=0 recov=0
+14:53:44.094 [TEMP] obj=109.4C amb=49.8C OK fails=0 recov=0
+14:53:45.094 [TEMP] obj=109.0C amb=49.9C OK fails=0 recov=0
+14:53:46.080 [TEMP] obj=108.7C amb=49.9C OK fails=0 recov=0
+14:53:47.094 [TEMP] obj=108.3C amb=49.9C OK fails=0 recov=0
+14:53:48.093 [TEMP] obj=108.1C amb=49.9C OK fails=0 recov=0
+14:53:49.092 [TEMP] obj=108.0C amb=49.9C OK fails=0 recov=0
+14:53:49.334 [TempSensor] Stack high-water mark: 1860 bytes free
+14:53:50.092 [TEMP] obj=107.8C amb=50.0C OK fails=0 recov=0
+14:53:51.093 [TEMP] obj=107.5C amb=49.9C OK fails=0 recov=0
+14:53:52.085 [TEMP] obj=107.0C amb=50.0C OK fails=0 recov=0
+14:53:53.082 [TEMP] obj=106.7C amb=50.0C OK fails=0 recov=0
+14:53:54.089 [TEMP] obj=106.6C amb=50.0C OK fails=0 recov=0
+14:53:55.080 [TEMP] obj=106.3C amb=50.0C OK fails=0 recov=0
+14:53:56.088 [TEMP] obj=106.0C amb=50.0C OK fails=0 recov=0
+14:53:57.085 [TEMP] obj=105.6C amb=50.0C OK fails=0 recov=0
+14:53:58.085 [TEMP] obj=105.2C amb=50.0C OK fails=0 recov=0
+14:53:59.093 [TEMP] obj=105.3C amb=50.1C OK fails=0 recov=0
+14:54:00.088 [TEMP] obj=105.1C amb=50.1C OK fails=0 recov=0
+14:54:01.092 [TEMP] obj=104.7C amb=50.1C OK fails=0 recov=0
+14:54:02.087 [TEMP] obj=104.5C amb=50.1C OK fails=0 recov=0
+14:54:03.093 [TEMP] obj=104.3C amb=50.1C OK fails=0 recov=0
+14:54:04.092 [TEMP] obj=104.0C amb=50.1C OK fails=0 recov=0
+14:54:05.090 [TEMP] obj=103.8C amb=50.1C OK fails=0 recov=0
+14:54:06.093 [TEMP] obj=103.6C amb=50.1C OK fails=0 recov=0
+14:54:07.079 [TEMP] obj=103.2C amb=50.2C OK fails=0 recov=0
+14:54:08.094 [TEMP] obj=102.8C amb=50.2C OK fails=0 recov=0
+14:54:09.095 [TEMP] obj=102.7C amb=50.1C OK fails=0 recov=0
+14:54:10.082 [TEMP] obj=102.3C amb=50.1C OK fails=0 recov=0
+14:54:11.087 [TEMP] obj=102.3C amb=50.2C OK fails=0 recov=0
+14:54:12.087 [TEMP] obj=102.2C amb=50.2C OK fails=0 recov=0
+14:54:13.092 [TEMP] obj=101.9C amb=50.2C OK fails=0 recov=0
+14:54:14.092 [TEMP] obj=101.4C amb=50.2C OK fails=0 recov=0
+14:54:15.087 [TEMP] obj=101.0C amb=50.2C OK fails=0 recov=0
+14:54:16.089 [TEMP] obj=100.9C amb=50.2C OK fails=0 recov=0
+14:54:17.080 [TEMP] obj=100.7C amb=50.2C OK fails=0 recov=0
+14:54:18.089 [TEMP] obj=100.4C amb=50.2C OK fails=0 recov=0
+14:54:19.091 [TEMP] obj=100.1C amb=50.2C OK fails=0 recov=0
+14:54:20.090 [TEMP] obj=99.9C amb=50.2C OK fails=0 recov=0
+14:54:21.081 [TEMP] obj=99.8C amb=50.2C OK fails=0 recov=0
+14:54:21.598 [TX -> Pi Local Order Start] {"type":"telemetry","order_id":103,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":99.7}
+14:54:21.598 [SM State 0: IDLE] START command received -> Exiting IDLE state.
+14:54:21.598 [OLED Direct Order] Local order #103 placed for 15 hoppers & START command sent!
+14:54:21.598 [SM State Transition] -> HOMING
+14:54:21.614 [Lid Homing] Starting dual-stage homing sequence...
+14:54:21.616 [SM State Transition] -> HOMING
+14:54:21.616 [Lid Homing] Driving UP slowly to locate home switch...
+14:54:22.084 [TEMP] obj=99.6C amb=50.2C OK fails=0 recov=0
+14:54:23.093 [TEMP] obj=99.3C amb=50.2C OK fails=0 recov=0
+14:54:24.080 [TEMP] obj=99.1C amb=50.2C OK fails=0 recov=0
+14:54:25.088 [TEMP] obj=98.9C amb=50.2C OK fails=0 recov=0
+14:54:26.082 [TEMP] obj=98.4C amb=50.2C OK fails=0 recov=0
+14:54:27.093 [TEMP] obj=98.3C amb=50.2C OK fails=0 recov=0
+14:54:28.091 [TEMP] obj=98.0C amb=50.2C OK fails=0 recov=0
+14:54:29.083 [TEMP] obj=97.9C amb=50.2C OK fails=0 recov=0
+14:54:30.092 [TEMP] obj=97.6C amb=50.2C OK fails=0 recov=0
+14:54:31.093 [TEMP] obj=97.5C amb=50.2C OK fails=0 recov=0
+14:54:32.079 [TEMP] obj=97.4C amb=50.2C OK fails=0 recov=0
+14:54:32.825 [Lid Homing] Successfully homed to Position 0.
+14:54:33.025 [Lid] Moving to absolute position: -8000 steps
+14:54:33.041 [Lid] Safety Stop: Upper limit switch triggered!
+14:54:33.055 [Lid] Position arrived: 0
+14:54:33.060 [SM State Transition] -> PREHEATING
+14:54:33.071 [PRE-HEAT] Finding a station notch before assigning P0. Position physical P0 at Station 1 before starting.[OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=0C, P1=0C, P2=0C, P3=0C
+14:54:33.071 
+14:54:33.087 [PRE-HEAT] All starts require a fresh, stationary-validated notch before assigning P0.
+14:54:33.087 [PRE-HEAT] Seeking a fresh station notch from carousel position 0.
+14:54:33.087 [TEMP] obj=97.2C amb=50.2C OK fails=0 recov=0
+14:54:34.091 [TEMP] obj=95.8C amb=50.2C OK fails=0 recov=0
+14:54:35.088 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P-1 | Temps: P0=0C, P1=0C, P2=0C, P3=0C
+14:54:35.096 [TEMP] obj=91.8C amb=50.2C OK fails=0 recov=0
+14:54:36.084 [TEMP] obj=93.3C amb=50.2C OK fails=0 recov=0
+14:54:37.092 [TEMP] obj=97.5C amb=50.2C OK fails=0 recov=0
+14:54:37.105 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P-1 | Temps: P0=0C, P1=0C, P2=0C, P3=0C
+14:54:37.923 [PRE-HEAT] Existing notch signal cleared; waiting for a new notch activation.
+14:54:38.019 [PRE-HEAT] Fresh notch edge detected at position -19102; stopped for stationary sensor validation.
+14:54:38.071 [PRE-HEAT] Fresh notch remained active while stationary at edge position -19102; P0 reference established.
+14:54:38.071 [SM State Transition] -> PREHEATING
+14:54:38.084 [PRE-HEAT] Station 1 notch detected. Pan reference established: P0 is at Station 1.
+14:54:38.100 [PRE-HEAT] Adaptive holds: 1s survey holds until every pan is measured, then 1s measure holds, extended (max 8s) only when that lets every cold pan reach 135C+2C at its next reading this lap. Preheat ends when all four pans read 135C. Forced-air cooling runs above 140C within the hold only.
+14:54:38.100 [TEMP] obj=94.9C amb=50.2C OK fails=0 recov=0
+14:54:38.116 [SM State Transition] -> PREHEATING
+14:54:38.116 [PRE-HEAT] Index 0: 1.0s survey dwell at Station 1 for pan P0 (not all pans measured yet).
+14:54:38.926 [PRE-HEAT Target] Cold-pan burner routing enabled; any pan below 135C is tracked through both burner stations.
+14:54:39.084 [TEMP] obj=94.2C amb=50.2C OK fails=0 recov=0
+14:54:39.123 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=94C, P1=0C, P2=0C, P3=0C
+14:54:39.129 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:54:39.134 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 94.2C (below target).
+14:54:39.150 [PRE-HEAT Target] P0 completed its 1.0s survey Station 1 dwell at 94.2C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:54:39.150 [SM State Transition] -> STATION MVG
+14:54:39.152 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:54:40.079 [TEMP] obj=92.5C amb=50.2C OK fails=0 recov=0
+14:54:41.084 [TEMP] obj=88.4C amb=50.2C OK fails=0 recov=0
+14:54:42.088 [TEMP] obj=93.6C amb=50.2C OK fails=0 recov=0
+14:54:43.092 [TEMP] obj=101.8C amb=50.2C OK fails=0 recov=0
+14:54:43.985 [Sensor] Station Notch #1 detected at pos -19157
+14:54:44.001 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19157
+14:54:44.001 [SM State Transition] -> PREHEATING
+14:54:44.016 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=94C, P1=0C, P2=0C, P3=0C
+14:54:44.022 [PRE-HEAT] Index 1: 1.0s survey dwell at Station 1 for pan P1 (not all pans measured yet).
+14:54:44.031 [PRE-HEAT Target] P0 routed to Station 2/Burner 1; 1.0s survey burner dwell is active.
+14:54:44.091 [TEMP] obj=96.9C amb=50.2C OK fails=0 recov=0
+14:54:45.017 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:54:45.041 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 97.2C (below target).
+14:54:45.048 [PRE-HEAT Target] P1 completed its 1.0s survey Station 1 dwell at 97.2C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:54:45.048 [SM State Transition] -> STATION MVG
+14:54:45.048 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:54:45.082 [TEMP] obj=97.2C amb=50.2C OK fails=0 recov=0
+14:54:46.087 [TEMP] obj=94.3C amb=50.2C OK fails=0 recov=0
+14:54:47.088 [TEMP] obj=85.4C amb=50.2C OK fails=0 recov=0
+14:54:48.088 [TEMP] obj=86.2C amb=50.2C OK fails=0 recov=0
+14:54:49.087 [TEMP] obj=93.2C amb=50.2C OK fails=0 recov=0
+14:54:49.903 [Sensor] Station Notch #1 detected at pos -19129
+14:54:49.903 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19129
+14:54:49.912 [SM State Transition] -> PREHEATING
+14:54:49.920 [PRE-HEAT] Index 2: 1.0s survey dwell at Station 1 for pan P2 (not all pans measured yet).
+14:54:49.929 [PRE-HEAT Target] P0 routed to Station 3/Burner 2; 1.0s survey burner dwell is active.
+14:54:49.929 [PRE-HEAT Target] P1 routed to Station 2/Burner 1; 1.0s survey burner dwell is active.
+14:54:49.959 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=94C, P1=97C, P2=0C, P3=0C
+14:54:50.092 [TEMP] obj=92.9C amb=50.2C OK fails=0 recov=0
+14:54:50.933 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:54:50.940 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 92.9C (below target).
+14:54:50.950 [PRE-HEAT Target] P2 completed its 1.0s survey Station 1 dwell at 92.9C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:54:50.961 [SM State Transition] -> STATION MVG
+14:54:50.961 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:54:51.081 [TEMP] obj=92.9C amb=50.2C OK fails=0 recov=0
+14:54:52.093 [TEMP] obj=91.9C amb=50.2C OK fails=0 recov=0
+14:54:53.093 [TEMP] obj=91.0C amb=50.2C OK fails=0 recov=0
+14:54:54.093 [TEMP] obj=97.8C amb=50.2C OK fails=0 recov=0
+14:54:55.092 [TEMP] obj=103.4C amb=50.2C OK fails=0 recov=0
+14:54:55.785 [Sensor] Station Notch #1 detected at pos -19077
+14:54:55.797 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19077
+14:54:55.797 [SM State Transition] -> PREHEATING
+14:54:55.813 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P2 | Temps: P0=94C, P1=97C, P2=93C, P3=0C
+14:54:55.821 [PRE-HEAT] Index 3: 1.0s survey dwell at Station 1 for pan P3 (not all pans measured yet).
+14:54:55.834 [PRE-HEAT Target] P0 has completed both burner dwells and is passing Station 4; 1.0s survey station dwell is active.
+14:54:55.838 [PRE-HEAT Target] P1 routed to Station 3/Burner 2; 1.0s survey burner dwell is active.
+14:54:55.845 [PRE-HEAT Target] P2 routed to Station 2/Burner 1; 1.0s survey burner dwell is active.
+14:54:56.085 [TEMP] obj=101.3C amb=50.2C OK fails=0 recov=0
+14:54:56.845 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:54:56.853 [PRE-HEAT Measure] Pan P3 after Station 1 dwell = 101.2C (below target).
+14:54:56.862 [PRE-HEAT Target] P3 completed its 1.0s survey Station 1 dwell at 101.2C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:54:56.862 [SM State Transition] -> STATION MVG
+14:54:56.862 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:54:57.088 [TEMP] obj=101.1C amb=50.2C OK fails=0 recov=0
+14:54:58.092 [TEMP] obj=98.9C amb=50.2C OK fails=0 recov=0
+14:54:59.091 [TEMP] obj=95.3C amb=50.2C OK fails=0 recov=0
+14:55:00.092 [TEMP] obj=99.2C amb=50.2C OK fails=0 recov=0
+14:55:01.085 [TEMP] obj=103.9C amb=50.2C OK fails=0 recov=0
+14:55:01.708 [Sensor] Station Notch #1 detected at pos -19113
+14:55:01.721 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19113
+14:55:01.721 [SM State Transition] -> PREHEATING
+14:55:01.721 [PRE-HEAT] Index 4: 1.0s measure dwell at Station 1 for pan P0 (coldest pan 92.9C).
+14:55:01.744 [PRE-HEAT Target] P1 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:01.744 [PRE-HEAT Target] P2 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:01.753 [PRE-HEAT Target] P3 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:55:01.753 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P3 | Temps: P0=94C, P1=97C, P2=93C, P3=101C
+14:55:02.093 [TEMP] obj=102.4C amb=50.2C OK fails=0 recov=0
+14:55:02.756 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:02.756 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 102.4C (below target).
+14:55:02.775 [PRE-HEAT Target] P0 completed its 1.0s measure Station 1 dwell at 102.4C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:55:02.775 [SM State Transition] -> STATION MVG
+14:55:02.787 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:03.085 [TEMP] obj=102.2C amb=50.2C OK fails=0 recov=0
+14:55:04.083 [TEMP] obj=100.6C amb=50.2C OK fails=0 recov=0
+14:55:05.089 [TEMP] obj=100.5C amb=50.2C OK fails=0 recov=0
+14:55:06.087 [TEMP] obj=112.1C amb=50.2C OK fails=0 recov=0
+14:55:07.082 [TEMP] obj=118.2C amb=50.2C OK fails=0 recov=0
+14:55:07.632 [Sensor] Station Notch #1 detected at pos -19150
+14:55:07.632 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19150
+14:55:07.647 [SM State Transition] -> PREHEATING
+14:55:07.647 [PRE-HEAT] Index 5: 1.0s measure dwell at Station 1 for pan P1 (coldest pan 92.9C).
+14:55:07.647 [PRE-HEAT Target] P0 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:55:07.664 [PRE-HEAT Target] P2 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:07.664 [PRE-HEAT Target] P3 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:07.726 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=102C, P1=97C, P2=93C, P3=101C
+14:55:08.079 [TEMP] obj=115.0C amb=50.2C OK fails=0 recov=0
+14:55:08.673 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:08.673 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 115.1C (below target).
+14:55:08.692 [PRE-HEAT Target] P1 completed its 1.0s measure Station 1 dwell at 115.1C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:55:08.704 [SM State Transition] -> STATION MVG
+14:55:08.704 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:09.091 [TEMP] obj=114.9C amb=50.2C OK fails=0 recov=0
+14:55:10.088 [TEMP] obj=110.8C amb=50.3C OK fails=0 recov=0
+14:55:11.078 [TEMP] obj=102.2C amb=50.2C OK fails=0 recov=0
+14:55:12.087 [TEMP] obj=106.8C amb=50.3C OK fails=0 recov=0
+14:55:13.092 [TEMP] obj=111.3C amb=50.3C OK fails=0 recov=0
+14:55:13.544 [Sensor] Station Notch #1 detected at pos -19161
+14:55:13.560 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19161
+14:55:13.560 [SM State Transition] -> PREHEATING
+14:55:13.560 [PRE-HEAT] Index 6: 1.0s measure dwell at Station 1 for pan P2 (coldest pan 92.9C).
+14:55:13.576 [PRE-HEAT Target] P0 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:13.576 [PRE-HEAT Target] P1 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:55:13.592 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=102C, P1=115C, P2=93C, P3=101C
+14:55:13.599 [PRE-HEAT Target] P3 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:14.085 [TEMP] obj=110.4C amb=50.3C OK fails=0 recov=0
+14:55:14.597 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:14.614 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 110.4C (below target).
+14:55:14.614 [PRE-HEAT Target] P2 completed its 1.0s measure Station 1 dwell at 110.4C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:55:14.632 [SM State Transition] -> STATION MVG
+14:55:14.634 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:15.092 [TEMP] obj=110.2C amb=50.3C OK fails=0 recov=0
+14:55:16.088 [TEMP] obj=108.2C amb=50.3C OK fails=0 recov=0
+14:55:17.091 [TEMP] obj=107.4C amb=50.3C OK fails=0 recov=0
+14:55:18.091 [TEMP] obj=116.1C amb=50.3C OK fails=0 recov=0
+14:55:19.079 [TEMP] obj=121.7C amb=50.3C OK fails=0 recov=0
+14:55:19.476 [Sensor] Station Notch #1 detected at pos -19119
+14:55:19.481 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19119
+14:55:19.485 [SM State Transition] -> PREHEATING
+14:55:19.488 [PRE-HEAT] Index 7: 1.0s measure dwell at Station 1 for pan P3 (coldest pan 101.2C).
+14:55:19.501 [PRE-HEAT Target] P0 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:19.501 [PRE-HEAT Target] P1 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:19.501 [PRE-HEAT Target] P2 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:55:19.543 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P2 | Temps: P0=102C, P1=115C, P2=110C, P3=101C
+14:55:20.092 [TEMP] obj=120.9C amb=50.3C OK fails=0 recov=0
+14:55:20.520 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:20.528 [PRE-HEAT Measure] Pan P3 after Station 1 dwell = 120.9C (below target).
+14:55:20.532 [PRE-HEAT Target] P3 completed its 1.0s measure Station 1 dwell at 120.9C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:55:20.545 [SM State Transition] -> STATION MVG
+14:55:20.545 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:21.091 [TEMP] obj=120.6C amb=50.3C OK fails=0 recov=0
+14:55:22.085 [TEMP] obj=118.6C amb=50.3C OK fails=0 recov=0
+14:55:23.090 [TEMP] obj=118.0C amb=50.3C OK fails=0 recov=0
+14:55:24.091 [TEMP] obj=123.0C amb=50.3C OK fails=0 recov=0
+14:55:25.092 [TEMP] obj=124.5C amb=50.3C OK fails=0 recov=0
+14:55:25.397 [Sensor] Station Notch #1 detected at pos -19159
+14:55:25.402 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19159
+14:55:25.407 [SM State Transition] -> PREHEATING
+14:55:25.413 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P3 | Temps: P0=102C, P1=115C, P2=110C, P3=121C
+14:55:25.416 [PRE-HEAT] Index 8: 1.0s measure dwell at Station 1 for pan P0 (coldest pan 102.4C).
+14:55:25.434 [PRE-HEAT Target] P1 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:25.440 [PRE-HEAT Target] P2 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:25.440 [PRE-HEAT Target] P3 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:55:26.088 [TEMP] obj=122.5C amb=50.3C OK fails=0 recov=0
+14:55:26.449 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:26.449 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 122.4C (below target).
+14:55:26.469 [PRE-HEAT Target] P0 completed its 1.0s measure Station 1 dwell at 122.4C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:55:26.471 [SM State Transition] -> STATION MVG
+14:55:26.471 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:27.082 [TEMP] obj=122.0C amb=50.4C OK fails=0 recov=0
+14:55:28.091 [TEMP] obj=118.8C amb=50.4C OK fails=0 recov=0
+14:55:29.087 [TEMP] obj=118.8C amb=50.4C OK fails=0 recov=0
+14:55:30.089 [TEMP] obj=130.4C amb=50.4C OK fails=0 recov=0
+14:55:31.090 [TEMP] obj=134.8C amb=50.4C OK fails=0 recov=0
+14:55:31.317 [Sensor] Station Notch #1 detected at pos -19169
+14:55:31.333 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19169
+14:55:31.337 [SM State Transition] -> PREHEATING
+14:55:31.337 [PRE-HEAT] Index 9: 1.0s measure dwell at Station 1 for pan P1 (coldest pan 110.4C).
+14:55:31.349 [PRE-HEAT Target] P0 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:55:31.349 [PRE-HEAT Target] P2 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:31.370 [PRE-HEAT Target] P3 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:31.370 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=122C, P1=115C, P2=110C, P3=121C
+14:55:32.092 [TEMP] obj=131.9C amb=50.4C OK fails=0 recov=0
+14:55:32.363 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:32.375 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 131.9C (below target).
+14:55:32.391 [PRE-HEAT Target] P1 completed its 1.0s measure Station 1 dwell at 131.9C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:55:32.391 [SM State Transition] -> STATION MVG
+14:55:32.391 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:33.091 [TEMP] obj=130.5C amb=50.5C OK fails=0 recov=0
+14:55:34.086 [TEMP] obj=123.1C amb=50.5C OK fails=0 recov=0
+14:55:35.079 [TEMP] obj=117.0C amb=50.5C OK fails=0 recov=0
+14:55:36.091 [TEMP] obj=126.0C amb=50.5C OK fails=0 recov=0
+14:55:37.084 [TEMP] obj=129.6C amb=50.5C OK fails=0 recov=0
+14:55:37.239 [Sensor] Station Notch #1 detected at pos -19155
+14:55:37.252 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19155
+14:55:37.252 [SM State Transition] -> PREHEATING
+14:55:37.252 [PRE-HEAT] Index 10: 1.0s measure dwell at Station 1 for pan P2 (coldest pan 110.4C).
+14:55:37.272 [PRE-HEAT Target] P0 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:37.279 [PRE-HEAT Target] P1 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:55:37.284 [PRE-HEAT Target] P3 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:37.332 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=122C, P1=132C, P2=110C, P3=121C
+14:55:38.090 [TEMP] obj=127.9C amb=50.5C OK fails=0 recov=0
+14:55:38.279 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:38.293 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 127.9C (below target).
+14:55:38.307 [PRE-HEAT Target] P2 completed its 1.0s measure Station 1 dwell at 127.9C; next index sends it to Station 2/Burner 1, then Station 3/Burner 2, with the staged dwell at each.
+14:55:38.307 [SM State Transition] -> STATION MVG
+14:55:38.307 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:39.084 [TEMP] obj=126.7C amb=50.5C OK fails=0 recov=0
+14:55:40.083 [TEMP] obj=121.7C amb=50.6C OK fails=0 recov=0
+14:55:41.091 [TEMP] obj=123.5C amb=50.6C OK fails=0 recov=0
+14:55:42.081 [TEMP] obj=134.2C amb=50.6C OK fails=0 recov=0
+14:55:43.088 [TEMP] obj=138.5C amb=50.6C OK fails=0 recov=0
+14:55:43.151 [Sensor] Station Notch #1 detected at pos -19101
+14:55:43.151 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19101
+14:55:43.151 [SM State Transition] -> PREHEATING
+14:55:43.171 [PRE-HEAT] Index 11: 1.0s measure dwell at Station 1 for pan P3 (coldest pan 120.9C).
+14:55:43.175 [PRE-HEAT Target] P0 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:43.187 [PRE-HEAT Target] P1 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:43.199 [PRE-HEAT Target] P2 routed to Station 2/Burner 1; 1.0s measure burner dwell is active.
+14:55:43.203 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P2 | Temps: P0=122C, P1=132C, P2=128C, P3=121C
+14:55:43.899 [PRE-HEAT Target] P3 returned from both burner stations at 137.3C; its targeted burner route is complete.
+14:55:44.089 [TEMP] obj=137.1C amb=50.6C OK fails=0 recov=0
+14:55:44.187 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:44.204 [PRE-HEAT Measure] Pan P3 after Station 1 dwell = 137.1C (target reached).
+14:55:44.204 [SM State Transition] -> STATION MVG
+14:55:44.208 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:45.092 [TEMP] obj=135.5C amb=50.7C OK fails=0 recov=0
+14:55:46.086 [TEMP] obj=130.6C amb=50.7C OK fails=0 recov=0
+14:55:47.091 [TEMP] obj=132.1C amb=50.7C OK fails=0 recov=0
+14:55:48.089 [TEMP] obj=140.2C amb=50.7C OK fails=0 recov=0
+14:55:49.055 [Sensor] Station Notch #1 detected at pos -19180
+14:55:49.058 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19180
+14:55:49.064 [SM State Transition] -> PREHEATING
+14:55:49.073 [PRE-HEAT] Index 12: 1.0s measure dwell at Station 1 for pan P0 (coldest pan 122.4C).
+14:55:49.084 [PRE-HEAT Target] P1 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:49.089 [PRE-HEAT Target] P2 routed to Station 3/Burner 2; 1.0s measure burner dwell is active.
+14:55:49.093 [TEMP] obj=140.0C amb=50.8C OK fails=0 recov=0
+14:55:49.159 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P3 | Temps: P0=122C, P1=132C, P2=128C, P3=137C
+14:55:49.684 [PRE-HEAT Warning] At least three pans exceed 130C. TURN OFF THIRD BURNER.
+14:55:49.697 [PRE-HEAT Target] P0 returned from both burner stations at 139.3C; its targeted burner route is complete.
+14:55:50.084 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:50.098 [PRE-HEAT Measure] Pan P0 after Station 1 dwell = 139.2C (target reached).
+14:55:50.098 [TEMP] obj=138.9C amb=50.8C OK fails=0 recov=0
+14:55:50.104 [SM State Transition] -> STATION MVG
+14:55:50.104 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:51.092 [TEMP] obj=136.8C amb=50.9C OK fails=0 recov=0
+14:55:52.091 [TEMP] obj=130.7C amb=50.9C OK fails=0 recov=0
+14:55:53.088 [TEMP] obj=136.1C amb=50.9C OK fails=0 recov=0
+14:55:54.089 [TEMP] obj=148.7C amb=50.9C OK fails=0 recov=0
+14:55:54.954 [Sensor] Station Notch #1 detected at pos -19185
+14:55:54.964 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19185
+14:55:54.971 [SM State Transition] -> PREHEATING
+14:55:54.974 [PRE-HEAT] Index 13: 1.0s measure dwell at Station 1 for pan P1 (coldest pan 127.9C).
+14:55:54.984 [PRE-HEAT Target] P2 has completed both burner dwells and is passing Station 4; 1.0s measure station dwell is active.
+14:55:55.016 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P0 | Temps: P0=139C, P1=132C, P2=128C, P3=137C
+14:55:55.092 [TEMP] obj=146.6C amb=51.0C OK fails=0 recov=0
+14:55:55.684 [PRE-HEAT Target] P1 returned from both burner stations at 146.2C; its targeted burner route is complete.
+14:55:55.687 [PRE-HEAT Cooling] Pan P1 temp 146.2C exceeds 140.0C -> Forced Air Cooling ON
+14:55:55.984 [PRE-HEAT Cooling] Dwell ended with pan P1 still above 140.0C -> Forced Air Cooling OFF
+14:55:55.991 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:55:55.997 [PRE-HEAT Measure] Pan P1 after Station 1 dwell = 146.2C (target reached).
+14:55:55.998 [SM State Transition] -> STATION MVG
+14:55:56.003 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:55:56.091 [TEMP] obj=146.2C amb=51.0C OK fails=1 recov=0
+14:55:57.091 [TEMP] obj=142.1C amb=51.0C OK fails=0 recov=0
+14:55:58.084 [TEMP] obj=130.1C amb=51.0C OK fails=0 recov=0
+14:55:59.085 [TEMP] obj=130.7C amb=51.0C OK fails=0 recov=0
+14:56:00.084 [TEMP] obj=138.1C amb=51.1C OK fails=0 recov=0
+14:56:00.850 [Sensor] Station Notch #1 detected at pos -19174
+14:56:00.853 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19174
+14:56:00.853 [SM State Transition] -> PREHEATING
+14:56:00.867 [OLED UI] Rendering PRE-HEATING Screen | Active Pan: P1 | Temps: P0=139C, P1=146C, P2=128C, P3=137C
+14:56:00.874 [PRE-HEAT] Index 14: 1.0s measure dwell at Station 1 for pan P2 (coldest pan 127.9C).
+14:56:01.084 [TEMP] obj=135.3C amb=51.1C OK fails=0 recov=0
+14:56:01.673 [PRE-HEAT Target] P2 returned from both burner stations at 135.1C; its targeted burner route is complete.
+14:56:01.864 [PRE-HEAT Dwell] Station position held for 1000 active ms.
+14:56:01.876 [PRE-HEAT Measure] Pan P2 after Station 1 dwell = 135.1C (target reached).
+14:56:01.884 [PRE-HEAT Summary] mode=adaptive active=88.8s holds=15 P0=139.2C@0.71 P1=146.2C@0.61 P2=135.1C@0.30 P3=137.1C@0.69 (C/s)
+14:56:01.894 [BUZZER] Preheat complete. Sounding three-beep ready alert before production.
+14:56:02.091 [TEMP] obj=134.8C amb=51.1C OK fails=0 recov=0
+14:56:02.583 [PRE-HEAT Complete] All four pans have valid Station 1 readings >= 135C; continuing to production.
+14:56:02.593 [SM State Transition] -> PREHEAT EXIT
+14:56:02.594 [PRE-HEAT] Displaying exit message before production.
+14:56:03.090 [TEMP] obj=134.6C amb=51.1C OK fails=0 recov=0
+14:56:03.603 [Params Refreshed] Accel=1850 | PWM=124 | CcwDrop=124 | CookTime=25000ms | OilFeed=200ms | BypassLevel=ON | TempCheck=ON | BypassPiDisp=OFF
+14:56:03.603 [SM State Transition] -> STATION MVG
+14:56:03.603 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:56:04.087 [TEMP] obj=133.7C amb=51.1C OK fails=0 recov=0
+14:56:05.087 [TEMP] obj=129.5C amb=51.2C OK fails=0 recov=0
+14:56:06.082 [TEMP] obj=124.9C amb=51.2C OK fails=0 recov=0
+14:56:07.088 [TEMP] obj=135.4C amb=51.3C OK fails=0 recov=0
+14:56:08.087 [TEMP] obj=141.9C amb=51.3C OK fails=0 recov=0
+14:56:08.429 [Sensor] Station Notch #1 detected at pos -19129
+14:56:08.447 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19129
+14:56:08.447 [SM State Transition] -> STATION STP
+14:56:08.447 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:56:08.466 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:56:08.477 [TX -> Pi Live Progress] {"type":"telemetry","order_id":103,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":141.3}
+14:56:08.479 [Lid] Moving to absolute position: -10550 steps
+14:56:09.090 [TEMP] obj=139.8C amb=51.3C OK fails=0 recov=0
+14:56:10.087 [TEMP] obj=139.4C amb=51.3C OK fails=0 recov=0
+14:56:11.083 [TEMP] obj=139.0C amb=51.4C OK fails=0 recov=0
+14:56:12.086 [TEMP] obj=138.7C amb=51.4C OK fails=0 recov=0
+14:56:13.079 [TEMP] obj=138.1C amb=51.4C OK fails=0 recov=0
+14:56:13.902 [Lid] Position arrived: -10550
+14:56:13.902 [SM State Transition] -> TEMP CHECK
+14:56:13.919 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:56:14.079 [TEMP] obj=137.7C amb=51.5C OK fails=0 recov=0
+14:56:14.118 [SM Step 4: TEMP_CHECK] Attempt 1/4: Live Temp = 137.7 C
+14:56:14.127 [SM State Transition] -> RELAY SEQ
+14:56:14.127 [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+14:56:15.087 [TEMP] obj=137.3C amb=51.5C OK fails=0 recov=0
+14:56:16.090 [TEMP] obj=136.5C amb=51.5C OK fails=0 recov=0
+14:56:17.078 [TEMP] obj=135.8C amb=51.5C OK fails=0 recov=0
+14:56:18.090 [TEMP] obj=135.3C amb=51.5C OK fails=0 recov=0
+14:56:19.077 [TEMP] obj=135.1C amb=51.6C OK fails=0 recov=0
+14:56:19.348 [UART RX RAW] �
+14:56:19.348 [UART RX Error] JSON Parse Error: InvalidInput
+14:56:20.086 [TEMP] obj=134.5C amb=51.6C OK fails=0 recov=0
+14:56:20.327 [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+14:56:20.336 [SM State Transition] -> SPREAD MVG
+14:56:20.343 [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 134.5 C
+14:56:20.343 [Spread Cycle 1] Running Clockwise (CW) pour pass...
+14:56:21.088 [TEMP] obj=128.7C amb=51.6C OK fails=0 recov=0
+14:56:22.081 [TEMP] obj=133.4C amb=51.7C OK fails=0 recov=0
+14:56:23.090 [TEMP] obj=122.9C amb=51.7C OK fails=0 recov=0
+14:56:24.090 [TEMP] obj=133.1C amb=51.7C OK fails=0 recov=0
+14:56:24.694 [Sensor] Spread Trigger #1 detected at pos 7408
+14:56:24.697 [Spread Cycle 1] CW Sensor Detected at step 7408 -> Sweep 1 complete!
+14:56:24.811 [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+14:56:24.811 [Spread Cycle 2] CCW plunger PWM = 0 (CW 124 - drop 124)
+14:56:25.085 [TEMP] obj=132.6C amb=51.8C OK fails=0 recov=0
+14:56:26.088 [TEMP] obj=131.8C amb=51.8C OK fails=0 recov=0
+14:56:27.089 [TEMP] obj=125.9C amb=51.8C OK fails=0 recov=0
+14:56:28.085 [TEMP] obj=130.0C amb=51.8C OK fails=0 recov=0
+14:56:29.090 [TEMP] obj=128.9C amb=51.8C OK fails=0 recov=0
+14:56:29.122 [Sensor] Spread Trigger #1 detected at pos -7339
+14:56:29.179 [Spread Cycle 2] CCW Sensor Detected at step -7339 -> Sweep 2 complete!
+14:56:29.379 [POUR RESULT] ⚠️ Temperature drop not met (4.2 C < 15.0 C) | Queue [0, 0, 0]
+14:56:29.395 [TX -> Pi Live Progress] {"type":"telemetry","order_id":103,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":130.3}
+14:56:29.395 [SM State Transition] -> SPREAD STP
+14:56:29.401 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:56:30.087 [TEMP] obj=130.1C amb=51.9C OK fails=0 recov=0
+14:56:31.078 [TEMP] obj=129.5C amb=51.9C OK fails=0 recov=0
+14:56:32.086 [TEMP] obj=129.2C amb=52.0C OK fails=0 recov=0
+14:56:33.089 [TEMP] obj=128.8C amb=52.0C OK fails=0 recov=0
+14:56:33.489 [Lid] Moving to absolute position: -8000 steps
+14:56:34.089 [TEMP] obj=128.6C amb=52.0C OK fails=0 recov=0
+14:56:35.085 [TEMP] obj=128.3C amb=52.0C OK fails=0 recov=0
+14:56:36.087 [Lid] Position arrived: -8000
+14:56:36.087 [SM State Transition] -> STATION MVG
+14:56:36.092 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:56:36.092 [TEMP] obj=127.7C amb=52.1C OK fails=0 recov=0
+14:56:37.082 [TEMP] obj=126.1C amb=52.1C OK fails=0 recov=0
+14:56:38.085 [TEMP] obj=121.8C amb=52.1C OK fails=0 recov=0
+14:56:39.089 [TEMP] obj=126.1C amb=52.2C OK fails=0 recov=0
+14:56:40.088 [TEMP] obj=133.1C amb=52.2C OK fails=0 recov=0
+14:56:40.936 [Sensor] Station Notch #1 detected at pos -19198
+14:56:40.936 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19198
+14:56:40.936 [SM State Transition] -> STATION STP
+14:56:40.954 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:56:40.954 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:56:40.968 [TX -> Pi Live Progress] {"type":"telemetry","order_id":103,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":132.5}
+14:56:40.968 [Lid] Moving to absolute position: -10550 steps
+14:56:41.083 [TEMP] obj=130.4C amb=52.2C OK fails=0 recov=0
+14:56:42.076 [TEMP] obj=130.2C amb=52.2C OK fails=0 recov=0
+14:56:43.082 [TEMP] obj=130.1C amb=52.2C OK fails=0 recov=0
+14:56:43.497 [Lid] Position arrived: -10550
+14:56:43.513 [SM State Transition] -> TEMP CHECK
+14:56:43.513 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:56:43.611 [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 130.0 C < 135 C) -> retrying in 1 s
+14:56:44.086 [TEMP] obj=129.8C amb=52.3C OK fails=0 recov=0
+14:56:44.616 [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 129.6 C < 135 C) -> retrying in 1 s
+14:56:45.088 [TEMP] obj=129.4C amb=52.3C OK fails=0 recov=0
+14:56:45.613 [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 129.1 C < 135 C) -> retrying in 1 s
+14:56:46.085 [TEMP] obj=128.9C amb=52.3C OK fails=0 recov=0
+14:56:46.621 [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 128.6 C < 135 C)
+14:56:46.621 [SM Step 4: TEMP_CHECK] Pan below minimum (128.6 C < 135 C) -> skipping pour
+14:56:46.631 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:56:47.090 [TEMP] obj=128.4C amb=52.4C OK fails=0 recov=0
+14:56:48.089 [TEMP] obj=128.1C amb=52.4C OK fails=0 recov=0
+14:56:49.088 [TEMP] obj=127.5C amb=52.4C OK fails=0 recov=0
+14:56:50.088 [TEMP] obj=127.2C amb=52.4C OK fails=0 recov=0
+14:56:51.086 [TEMP] obj=126.8C amb=52.4C OK fails=0 recov=0
+14:56:52.077 [TEMP] obj=126.5C amb=52.4C OK fails=0 recov=0
+14:56:53.084 [TEMP] obj=126.7C amb=52.5C OK fails=0 recov=0
+14:56:54.089 [TEMP] obj=126.2C amb=52.5C OK fails=0 recov=0
+14:56:55.090 [TEMP] obj=125.7C amb=52.5C OK fails=0 recov=0
+14:56:56.085 [TEMP] obj=125.3C amb=52.6C OK fails=0 recov=0
+14:56:57.090 [TEMP] obj=125.0C amb=52.5C OK fails=0 recov=0
+14:56:58.079 [TEMP] obj=124.5C amb=52.6C OK fails=0 recov=0
+14:56:59.077 [TEMP] obj=124.2C amb=52.6C OK fails=0 recov=0
+14:57:00.085 [TEMP] obj=124.0C amb=52.6C OK fails=0 recov=0
+14:57:01.086 [TEMP] obj=123.7C amb=52.7C OK fails=0 recov=0
+14:57:02.087 [TEMP] obj=123.3C amb=52.7C OK fails=0 recov=0
+14:57:03.082 [TEMP] obj=123.3C amb=52.7C OK fails=0 recov=0
+14:57:04.082 [TEMP] obj=122.6C amb=52.8C OK fails=0 recov=0
+14:57:05.086 [TEMP] obj=122.3C amb=52.8C OK fails=0 recov=0
+14:57:06.022 [Lid] Moving to absolute position: -8000 steps
+14:57:06.085 [TEMP] obj=122.2C amb=52.8C OK fails=0 recov=0
+14:57:07.087 [TEMP] obj=121.7C amb=52.8C OK fails=0 recov=0
+14:57:08.089 [TEMP] obj=121.1C amb=52.8C OK fails=0 recov=0
+14:57:08.562 [Lid] Position arrived: -8000
+14:57:08.568 [SM State Transition] -> STATION MVG
+14:57:08.568 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:57:09.088 [TEMP] obj=120.2C amb=52.8C OK fails=0 recov=0
+14:57:10.074 [TEMP] obj=116.8C amb=52.9C OK fails=0 recov=0
+14:57:11.089 [TEMP] obj=115.3C amb=52.9C OK fails=0 recov=0
+14:57:12.090 [TEMP] obj=125.5C amb=52.9C OK fails=0 recov=0
+14:57:13.076 [TEMP] obj=128.5C amb=52.9C OK fails=0 recov=0
+14:57:13.412 [Sensor] Station Notch #1 detected at pos -19167
+14:57:13.413 [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19167
+14:57:13.413 [SM State Transition] -> STATION STP
+14:57:13.428 [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+14:57:13.434 [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+14:57:13.444 [TX -> Pi Live Progress] {"type":"telemetry","order_id":103,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":126.7}
+14:57:13.444 [Lid] Moving to absolute position: -10550 steps
+14:57:14.084 [TEMP] obj=123.8C amb=52.9C OK fails=0 recov=0
+14:57:15.077 [TEMP] obj=123.5C amb=53.0C OK fails=0 recov=0
+14:57:15.976 [Lid] Position arrived: -10550
+14:57:15.984 [SM State Transition] -> TEMP CHECK
+14:57:15.984 [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+14:57:16.078 [TEMP] obj=123.3C amb=53.0C OK fails=0 recov=0
+14:57:16.094 [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 123.3 C < 135 C) -> retrying in 1 s
+14:57:17.087 [TEMP] obj=122.9C amb=53.0C OK fails=0 recov=0
+14:57:17.141 [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 122.9 C < 135 C) -> retrying in 1 s
+14:57:18.089 [TEMP] obj=122.8C amb=53.0C OK fails=0 recov=0
+14:57:18.141 [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 122.8 C < 135 C) -> retrying in 1 s
+14:57:19.088 [TEMP] obj=122.2C amb=53.1C OK fails=0 recov=0
+14:57:19.144 [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 122.2 C < 135 C)
+14:57:19.150 [SM Step 4: TEMP_CHECK] Pan below minimum (122.2 C < 135 C) -> skipping pour
+14:57:19.150 [Dwell Step 6] Locking all stations for 25000 ms cook window...
+14:57:20.081 [TEMP] obj=121.6C amb=53.1C OK fails=0 recov=0
+14:57:21.087 [TEMP] obj=121.2C amb=53.1C OK fails=0 recov=0
+14:57:22.088 [TEMP] obj=120.9C amb=53.1C OK fails=0 recov=0
+14:57:23.086 [TEMP] obj=120.6C amb=53.2C OK fails=0 recov=0
+14:57:24.082 [TEMP] obj=120.3C amb=53.2C OK fails=0 recov=0
+14:57:25.088 [TEMP] obj=120.2C amb=53.2C OK fails=0 recov=0
+14:57:26.088 [TEMP] obj=119.9C amb=53.2C OK fails=0 recov=0
+14:57:27.081 [TEMP] obj=119.5C amb=53.2C OK fails=0 recov=0
+14:57:28.088 [TEMP] obj=119.2C amb=53.2C OK fails=0 recov=0
+14:57:29.094 [TEMP] obj=118.7C amb=53.2C OK fails=0 recov=0
+14:57:30.085 [TEMP] obj=118.6C amb=53.3C OK fails=0 recov=0
+14:57:31.086 [TEMP] obj=118.3C amb=53.3C OK fails=0 recov=0
+14:57:32.087 [TEMP] obj=117.9C amb=53.3C OK fails=0 recov=0
+14:57:33.088 [TEMP] obj=117.5C amb=53.3C OK fails=0 recov=0
+14:57:34.084 [TEMP] obj=117.3C amb=53.3C OK fails=0 recov=0
+14:57:35.086 [TEMP] obj=117.0C amb=53.4C OK fails=0 recov=0
+14:57:36.082 [TEMP] obj=116.7C amb=53.4C OK fails=0 recov=0
+14:57:37.075 [TEMP] obj=116.4C amb=53.4C OK fails=0 recov=0
+14:57:38.088 [TEMP] obj=115.9C amb=53.4C OK fails=0 recov=0
+14:57:38.447 [Lid] Moving to absolute position: -8000 steps
+14:57:39.087 [TEMP] obj=115.6C amb=53.4C OK fails=0 recov=0
+14:57:40.082 [TEMP] obj=115.4C amb=53.4C OK fails=0 recov=0
+14:57:40.979 [Lid] Position arrived: -8000
+14:57:40.979 [SM State Transition] -> STATION MVG
+14:57:40.992 [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+14:57:41.088 [TEMP] obj=114.8C amb=53.4C OK fails=0 recov=0
+14:57:42.081 [TEMP] obj=111.6C amb=53.4C OK fails=0 recov=0
+14:57:43.083 [TEMP] obj=103.4C amb=53.5C OK fails=0 recov=0
+14:57:44.088 [TEMP] obj=104.2C amb=53.4C OK fails=0 recov=0
+14:57:45.642 ESP-ROM:esp32s3-20210327
+14:57:45.658 Build:Mar 27 2021
+14:57:45.658 rst:0x1 (POWERON),boot:0xb (SPI_FAST_FLASH_BOOT)
+14:57:45.663 SPIWP:0xee
+14:57:45.663 mode:DIO, clock div:1
+14:57:45.665 load:0x3fce3808,len:0x4bc
+14:57:45.665 load:0x403c9700,len:0xbd8
+14:57:45.665 load:0x403cc700,len:0x2a0c
+14:57:45.665 entry 0x403c98d0
+14:57:45.769 E (118) esp_core_dump_flash: Core dump data check failed:
+14:57:46.771 
+14:57:46.771 
+14:57:46.776 ==================================================
+14:57:46.780 === ESP32-S3 Hopper Cooking Machine Firmware ===
+14:57:46.785 ==================================================
+14:57:46.792 [FW] Build marker: initial-preheat-fresh-notch-v6
+14:57:46.795 [UART Init] Initializing ESP-IDF UART Driver on Port 1...
+14:57:46.801 [UART Init] UART Driver initialized successfully on GPIO 17/18.
+14:57:46.801 [EEPROM] Valid configuration signature verified.
+14:57:46.801 [Main] Spawning FreeRTOS tasks across cores...
+14:57:46.810 [uartReceiveTask] Listener started on Core 0 at Priority 2.
+14:57:46.817 [MachineTask] FreeRTOS Task started on Core 1 at Priority 5.
+14:57:46.821 [TempSensor] Task started on Core 0 at Priority 4 (250 ms sampling, 1 Hz log).
+14:57:46.840 [Params Refreshed] Accel=1850 | PWM=124 | CcwDrop=124 | CookTime=25000ms | OilFeed=200ms | BypassLevel=ON | TempCheck=ON | BypassPiDisp=OFF
+14:57:46.840 [TempSensor] Sensor OK (obj=109.1C)
+14:57:46.840 [HW Init] Configuring GPIO pins, steppers, and sensors...
+14:57:46.851 [DisplayTask] Task started on Core 0 at Priority 3.
+14:57:46.851 [SM State Transition] -> IDLE
+14:57:46.851 [SM State 0: IDLE] Waiting for start or maintenance command...
+14:57:46.860 [Main] All tasks launched successfully.
+14:57:47.004 [Joystick Task] Calibrating resting center position...
+14:57:47.506 [Joystick Task] Resting center calibrated -> X=1875 | Y=1987
+14:57:47.511 [DisplayTask] UI Render Loop active (~20 Hz refresh rate).
+14:57:47.578 [TEMP] obj=109.0C amb=53.5C OK fails=0 recov=0
+14:57:48.574 [TEMP] obj=108.8C amb=53.5C OK fails=0 recov=0
+14:57:49.576 [TEMP] obj=108.8C amb=53.5C OK fails=0 recov=0
+14:57:50.581 [TEMP] obj=108.1C amb=53.5C OK fails=0 recov=0
+14:57:51.576 [TEMP] obj=107.8C amb=53.5C OK fails=0 recov=0
+14:57:52.578 [TEMP] obj=107.6C amb=53.5C OK fails=0 recov=0
+14:57:53.577 [TEMP] obj=107.5C amb=53.6C OK fails=0 recov=0
+14:57:54.581 [TEMP] obj=107.4C amb=53.6C OK fails=0 recov=0
+14:57:55.578 [TEMP] obj=106.8C amb=53.6C OK fails=0 recov=0
+14:57:56.575 [TEMP] obj=106.7C amb=53.6C OK fails=0 recov=0
+14:57:56.821 [TempSensor] Stack high-water mark: 1860 bytes free
+14:57:57.576 [TEMP] obj=106.4C amb=53.6C OK fails=0 recov=0
+14:57:58.573 [TEMP] obj=106.2C amb=53.6C OK fails=0 recov=0
+14:57:59.577 [TEMP] obj=106.0C amb=53.6C OK fails=0 recov=0
+14:58:00.575 [TEMP] obj=105.5C amb=53.6C OK fails=0 recov=0
+14:58:01.576 [TEMP] obj=105.4C amb=53.6C OK fails=0 recov=0
+14:58:02.577 [TEMP] obj=105.3C amb=53.6C OK fails=0 recov=0
+14:58:03.578 [TEMP] obj=105.0C amb=53.6C OK fails=0 recov=0
+14:58:04.576 [TEMP] obj=104.4C amb=53.6C OK fails=0 recov=0
+14:58:05.573 [TEMP] obj=104.2C amb=53.6C OK fails=0 recov=0
+14:58:06.574 [TEMP] obj=103.7C amb=53.6C OK fails=0 recov=0
+14:58:07.576 [TEMP] obj=103.4C amb=53.6C OK fails=0 recov=0
+14:58:08.576 [TEMP] obj=103.4C amb=53.6C OK fails=0 recov=0
+14:58:09.574 [TEMP] obj=103.1C amb=53.6C OK fails=0 recov=0
+14:58:10.571 [TEMP] obj=103.0C amb=53.6C OK fails=0 recov=0
+14:58:11.574 [TEMP] obj=102.7C amb=53.6C OK fails=0 recov=0
+14:58:12.580 [TEMP] obj=102.6C amb=53.6C OK fails=0 recov=0
+14:58:13.577 [TEMP] obj=102.5C amb=53.6C OK fails=0 recov=0
+14:58:14.578 [TEMP] obj=102.2C amb=53.7C OK fails=0 recov=0
+14:58:15.571 [TEMP] obj=101.8C amb=53.7C OK fails=0 recov=0
+14:58:16.577 [TEMP] obj=101.7C amb=53.7C OK fails=0 recov=0
+14:58:17.570 [TEMP] obj=101.3C amb=53.6C OK fails=0 recov=0
+14:58:18.578 [TEMP] obj=101.1C amb=53.6C OK fails=0 recov=0
+14:58:19.578 [TEMP] obj=100.7C amb=53.7C OK fails=0 recov=0
+14:58:20.579 [TEMP] obj=100.6C amb=53.7C OK fails=0 recov=0
+14:58:21.570 [TEMP] obj=100.3C amb=53.6C OK fails=0 recov=0
+14:58:22.570 [TEMP] obj=100.0C amb=53.7C OK fails=0 recov=0
+14:58:23.577 [TEMP] obj=99.9C amb=53.7C OK fails=0 recov=0
+14:58:24.578 [TEMP] obj=99.8C amb=53.7C OK fails=0 recov=0
+14:58:25.576 [TEMP] obj=99.5C amb=53.7C OK fails=0 recov=0
+14:58:26.575 [TEMP] obj=99.2C amb=53.6C OK fails=0 recov=0
+14:58:27.574 [TEMP] obj=98.8C amb=53.6C OK fails=0 recov=0
+14:58:28.570 [TEMP] obj=98.7C amb=53.6C OK fails=0 recov=0
+14:58:29.577 [TEMP] obj=98.5C amb=53.7C OK fails=0 recov=0
+14:58:30.577 [TEMP] obj=98.3C amb=53.7C OK fails=0 recov=0
+14:58:31.570 [TEMP] obj=98.2C amb=53.6C OK fails=0 recov=0
+14:58:32.577 [TEMP] obj=98.0C amb=53.6C OK fails=0 recov=0
+14:58:33.577 [TEMP] obj=97.8C amb=53.7C OK fails=0 recov=0
+14:58:34.569 [TEMP] obj=97.4C amb=53.6C OK fails=0 recov=0
+14:58:35.578 [TEMP] obj=97.0C amb=53.6C OK fails=0 recov=0
+14:58:36.576 [TEMP] obj=97.0C amb=53.6C OK fails=0 recov=0
+14:58:37.572 [TEMP] obj=97.0C amb=53.6C OK fails=0 recov=0
+14:58:38.568 [TEMP] obj=96.8C amb=53.6C OK fails=0 recov=0
+14:58:39.570 [TEMP] obj=96.4C amb=53.6C OK fails=0 recov=0
+14:58:40.580 [TEMP] obj=96.3C amb=53.6C OK fails=0 recov=0
+14:58:41.573 [TEMP] obj=96.1C amb=53.6C OK fails=0 recov=0
+14:58:42.570 [TEMP] obj=96.0C amb=53.6C OK fails=0 recov=0
+14:58:43.579 [TEMP] obj=95.9C amb=53.6C OK fails=0 recov=0
+14:58:44.568 [TEMP] obj=95.6C amb=53.6C OK fails=0 recov=0
+14:58:45.569 [TEMP] obj=95.4C amb=53.6C OK fails=0 recov=0
+14:58:46.578 [TEMP] obj=95.2C amb=53.6C OK fails=0 recov=0
+14:58:47.566 [TEMP] obj=94.7C amb=53.6C OK fails=0 recov=0
+14:58:48.565 [TEMP] obj=94.6C amb=53.6C OK fails=0 recov=0
+14:58:49.573 [TEMP] obj=94.5C amb=53.6C OK fails=0 recov=0
+14:58:50.575 [TEMP] obj=94.3C amb=53.6C OK fails=0 recov=0
+14:58:51.567 [TEMP] obj=93.8C amb=53.6C OK fails=0 recov=0
+14:58:52.576 [TEMP] obj=93.7C amb=53.6C OK fails=0 recov=0
+14:58:53.575 [TEMP] obj=93.7C amb=53.6C OK fails=0 recov=0
+14:58:54.575 [TEMP] obj=93.3C amb=53.6C OK fails=0 recov=0
+14:58:55.577 [TEMP] obj=93.2C amb=53.6C OK fails=0 recov=0
+14:58:56.570 [TEMP] obj=93.0C amb=53.5C OK fails=0 recov=0
+14:58:57.565 [TEMP] obj=92.8C amb=53.5C OK fails=0 recov=0
+14:58:58.574 [TEMP] obj=92.7C amb=53.5C OK fails=0 recov=0
+14:58:59.567 [TEMP] obj=92.3C amb=53.5C OK fails=0 recov=0
+14:59:00.566 [TEMP] obj=92.2C amb=53.5C OK fails=0 recov=0
+14:59:01.577 [TEMP] obj=91.8C amb=53.5C OK fails=0 recov=0
+14:59:02.574 [TEMP] obj=91.4C amb=53.5C OK fails=0 recov=0
+14:59:03.577 [TEMP] obj=91.1C amb=53.5C OK fails=0 recov=0
+14:59:04.576 [TEMP] obj=90.9C amb=53.5C OK fails=0 recov=0
+14:59:05.575 [TEMP] obj=90.5C amb=53.4C OK fails=0 recov=0
+14:59:06.565 [TEMP] obj=90.2C amb=53.4C OK fails=0 recov=0
+14:59:07.572 [TEMP] obj=90.2C amb=53.4C OK fails=0 recov=0
+14:59:08.572 [TEMP] obj=89.9C amb=53.4C OK fails=0 recov=0
+14:59:09.576 [TEMP] obj=89.6C amb=53.4C OK fails=0 recov=0
+14:59:10.571 [TEMP] obj=89.4C amb=53.4C OK fails=0 recov=0
+14:59:11.569 [TEMP] obj=89.2C amb=53.4C OK fails=0 recov=0
+14:59:12.581 [TEMP] obj=89.1C amb=53.4C OK fails=0 recov=0
+14:59:13.566 [TEMP] obj=89.0C amb=53.3C OK fails=0 recov=0
+14:59:14.566 [TEMP] obj=88.7C amb=53.3C OK fails=0 recov=0
+14:59:15.569 [TEMP] obj=88.5C amb=53.3C OK fails=0 recov=0
+14:59:16.577 [TEMP] obj=88.3C amb=53.3C OK fails=0 recov=0
+14:59:17.576 [TEMP] obj=88.2C amb=53.3C OK fails=0 recov=0
+14:59:18.574 [TEMP] obj=87.9C amb=53.2C OK fails=0 recov=0
+14:59:19.577 [TEMP] obj=87.8C amb=53.2C OK fails=0 recov=0
+14:59:20.576 [TEMP] obj=87.7C amb=53.2C OK fails=0 recov=0
+14:59:21.577 [TEMP] obj=87.6C amb=53.2C OK fails=0 recov=0
+14:59:22.572 [TEMP] obj=87.4C amb=53.2C OK fails=0 recov=0
+14:59:23.568 [TEMP] obj=87.2C amb=53.2C OK fails=0 recov=0
+14:59:24.563 [TEMP] obj=86.7C amb=53.2C OK fails=0 recov=0
+14:59:25.574 [TEMP] obj=86.6C amb=53.1C OK fails=0 recov=0
+14:59:26.570 [TEMP] obj=86.6C amb=53.1C OK fails=0 recov=0
+14:59:27.567 [TEMP] obj=86.3C amb=53.1C OK fails=0 recov=0
+14:59:28.561 [TEMP] obj=86.2C amb=53.0C OK fails=0 recov=0
+14:59:29.565 [TEMP] obj=85.9C amb=53.0C OK fails=0 recov=0
+14:59:30.569 [TEMP] obj=86.0C amb=53.0C OK fails=0 recov=0
+14:59:31.561 [TEMP] obj=85.8C amb=53.0C OK fails=0 recov=0
+14:59:32.575 [TEMP] obj=85.4C amb=53.0C OK fails=0 recov=0
+14:59:33.561 [TEMP] obj=85.2C amb=53.0C OK fails=0 recov=0
+14:59:34.576 [TEMP] obj=85.0C amb=53.0C OK fails=0 recov=0
+14:59:35.561 [TEMP] obj=84.9C amb=52.9C OK fails=0 recov=0
+14:59:36.572 [TEMP] obj=84.6C amb=52.9C OK fails=0 recov=0
+14:59:37.567 [TEMP] obj=84.4C amb=52.9C OK fails=0 recov=0
+14:59:38.574 [TEMP] obj=84.4C amb=52.8C OK fails=0 recov=0
+14:59:39.568 [TEMP] obj=84.2C amb=52.8C OK fails=0 recov=0
+14:59:40.562 [TEMP] obj=83.8C amb=52.8C OK fails=0 recov=0
+14:59:41.571 [TEMP] obj=83.6C amb=52.8C OK fails=0 recov=0
+14:59:42.575 [TEMP] obj=83.6C amb=52.8C OK fails=0 recov=0
+14:59:43.571 [TEMP] obj=83.4C amb=52.7C OK fails=0 recov=0
+14:59:44.576 [TEMP] obj=83.1C amb=52.7C OK fails=0 recov=0
+14:59:45.568 [TEMP] obj=83.0C amb=52.7C OK fails=0 recov=0
+14:59:46.574 [TEMP] obj=83.0C amb=52.7C OK fails=0 recov=0
+14:59:47.575 [TEMP] obj=82.4C amb=52.6C OK fails=0 recov=0
+14:59:48.576 [TEMP] obj=82.2C amb=52.6C OK fails=0 recov=0
+14:59:49.575 [TEMP] obj=82.2C amb=52.5C OK fails=0 recov=0
+14:59:50.570 [TEMP] obj=82.0C amb=52.5C OK fails=0 recov=0
+14:59:51.567 [TEMP] obj=81.7C amb=52.5C OK fails=0 recov=0
+14:59:52.568 [TEMP] obj=81.6C amb=52.5C OK fails=0 recov=0
+14:59:53.570 [TEMP] obj=81.5C amb=52.4C OK fails=0 recov=0
+14:59:54.575 [TEMP] obj=81.3C amb=52.4C OK fails=0 recov=0
+14:59:55.574 [TEMP] obj=81.2C amb=52.4C OK fails=0 recov=0
+14:59:56.574 [TEMP] obj=81.1C amb=52.3C OK fails=0 recov=0
+14:59:57.576 [TEMP] obj=81.1C amb=52.3C OK fails=0 recov=0
+14:59:58.576 [TEMP] obj=81.0C amb=52.3C OK fails=0 recov=0
+14:59:59.575 [TEMP] obj=80.8C amb=52.2C OK fails=0 recov=0
+15:00:00.573 [TEMP] obj=80.5C amb=52.2C OK fails=0 recov=0
+15:00:01.572 [TEMP] obj=80.3C amb=52.2C OK fails=0 recov=0
+15:00:02.562 [TEMP] obj=80.0C amb=52.2C OK fails=0 recov=0
+15:00:03.573 [TEMP] obj=79.8C amb=52.1C OK fails=0 recov=0
+15:00:04.576 [TEMP] obj=79.7C amb=52.1C OK fails=0 recov=0
+15:00:05.576 [TEMP] obj=79.4C amb=52.1C OK fails=0 recov=0
+15:00:06.576 [TEMP] obj=79.2C amb=52.0C OK fails=0 recov=0
+15:00:07.567 [TEMP] obj=79.2C amb=52.0C OK fails=0 recov=0
+15:00:08.576 [TEMP] obj=78.9C amb=52.0C OK fails=0 recov=0
+15:00:09.575 [TEMP] obj=78.7C amb=51.9C OK fails=0 recov=0
+15:00:10.562 [TEMP] obj=78.5C amb=51.9C OK fails=0 recov=0
+15:00:11.563 [TEMP] obj=78.4C amb=51.8C OK fails=0 recov=0
+15:00:12.566 [TEMP] obj=78.3C amb=51.8C OK fails=0 recov=0
+15:00:13.573 [TEMP] obj=78.2C amb=51.8C OK fails=0 recov=0
+15:00:14.560 [TEMP] obj=78.1C amb=51.8C OK fails=0 recov=0
+15:00:15.575 [TEMP] obj=78.0C amb=51.7C OK fails=0 recov=0
+15:00:16.573 [TEMP] obj=77.8C amb=51.6C OK fails=0 recov=0
+15:00:17.574 [TEMP] obj=77.7C amb=51.6C OK fails=0 recov=0
+15:00:18.574 [TEMP] obj=77.7C amb=51.6C OK fails=0 recov=0
+15:00:19.575 [TEMP] obj=77.8C amb=51.5C OK fails=0 recov=0
+15:00:20.574 [TEMP] obj=77.7C amb=51.5C OK fails=0 recov=0
+15:00:21.566 [TEMP] obj=77.6C amb=51.5C OK fails=0 recov=0
+15:00:22.563 [TEMP] obj=77.5C amb=51.4C OK fails=0 recov=0
+15:00:23.569 [TEMP] obj=77.4C amb=51.4C OK fails=0 recov=0
+15:00:24.567 [TEMP] obj=77.3C amb=51.4C OK fails=0 recov=0
+15:00:25.572 [TEMP] obj=77.2C amb=51.3C OK fails=0 recov=0
+15:00:26.573 [TEMP] obj=77.1C amb=51.3C OK fails=0 recov=0
+15:00:27.570 [TEMP] obj=77.0C amb=51.3C OK fails=0 recov=0
+15:00:28.567 [TEMP] obj=76.5C amb=51.2C OK fails=0 recov=0
+15:00:29.569 [TEMP] obj=76.3C amb=51.2C OK fails=0 recov=0
+15:00:30.575 [TEMP] obj=76.3C amb=51.2C OK fails=0 recov=0
+15:00:31.563 [TEMP] obj=76.1C amb=51.1C OK fails=0 recov=0
+15:00:32.574 [TEMP] obj=76.3C amb=51.1C OK fails=0 recov=0
+15:00:33.574 [TEMP] obj=76.4C amb=51.1C OK fails=0 recov=0
+15:00:34.574 [TEMP] obj=76.0C amb=51.0C OK fails=0 recov=0
+15:00:35.575 [TEMP] obj=75.9C amb=51.0C OK fails=0 recov=0
+15:00:36.570 [TEMP] obj=75.7C amb=51.0C OK fails=0 recov=0
+15:00:37.575 [TEMP] obj=75.3C amb=50.9C OK fails=0 recov=0
+15:00:38.570 [TEMP] obj=75.1C amb=50.9C OK fails=0 recov=0
+15:00:39.563 [TEMP] obj=75.2C amb=50.9C OK fails=0 recov=0
+15:00:40.564 [TEMP] obj=75.2C amb=50.8C OK fails=0 recov=0
+15:00:41.563 [TEMP] obj=74.9C amb=50.8C OK fails=0 recov=0
+15:00:42.574 [TEMP] obj=74.8C amb=50.8C OK fails=0 recov=0
+15:00:43.574 [TEMP] obj=74.8C amb=50.7C OK fails=0 recov=0
+15:00:44.569 [TEMP] obj=74.8C amb=50.7C OK fails=0 recov=0
+15:00:45.573 [TEMP] obj=74.8C amb=50.7C OK fails=0 recov=0
+15:00:46.562 [TEMP] obj=74.4C amb=50.7C OK fails=0 recov=0
+15:00:47.570 [TEMP] obj=74.4C amb=50.7C OK fails=0 recov=0
+15:00:48.571 [TEMP] obj=74.2C amb=50.6C OK fails=0 recov=0
+15:00:49.574 [TEMP] obj=74.1C amb=50.6C OK fails=0 recov=0
+15:00:50.574 [TEMP] obj=74.0C amb=50.6C OK fails=0 recov=0
+15:00:51.563 [TEMP] obj=73.9C amb=50.5C OK fails=0 recov=0
+15:00:52.572 [TEMP] obj=73.7C amb=50.5C OK fails=0 recov=0
+15:00:53.561 [TEMP] obj=73.6C amb=50.5C OK fails=0 recov=0
+15:00:54.571 [TEMP] obj=73.6C amb=50.5C OK fails=0 recov=0
+15:00:55.565 [TEMP] obj=73.4C amb=50.4C OK fails=0 recov=0
+15:00:56.572 [TEMP] obj=73.4C amb=50.4C OK fails=0 recov=0
+15:00:57.566 [TEMP] obj=73.1C amb=50.3C OK fails=0 recov=0
+15:00:58.573 [TEMP] obj=73.0C amb=50.3C OK fails=0 recov=0
+15:00:59.567 [TEMP] obj=72.9C amb=50.3C OK fails=0 recov=0
+15:01:00.574 [TEMP] obj=72.8C amb=50.3C OK fails=0 recov=0
+15:01:01.574 [TEMP] obj=72.7C amb=50.3C OK fails=0 recov=0
+15:01:02.573 [TEMP] obj=72.2C amb=50.2C OK fails=0 recov=0
+15:01:03.572 [TEMP] obj=72.1C amb=50.2C OK fails=0 recov=0
+15:01:04.569 [TEMP] obj=71.9C amb=50.1C OK fails=0 recov=0
+15:01:05.563 [TEMP] obj=71.8C amb=50.1C OK fails=0 recov=0
+15:01:06.562 [TEMP] obj=71.7C amb=50.1C OK fails=0 recov=0
+15:01:07.560 [TEMP] obj=71.6C amb=50.0C OK fails=0 recov=0
+15:01:08.563 [TEMP] obj=71.4C amb=50.0C OK fails=0 recov=0
+15:01:09.563 [TEMP] obj=71.4C amb=50.0C OK fails=0 recov=0
+15:01:10.562 [TEMP] obj=71.3C amb=49.9C OK fails=0 recov=0
+15:01:11.564 [TEMP] obj=71.0C amb=49.9C OK fails=0 recov=0
+15:01:12.572 [TEMP] obj=70.8C amb=49.9C OK fails=0 recov=0
+15:01:13.570 [TEMP] obj=70.7C amb=49.8C OK fails=0 recov=0
+15:01:14.566 [TEMP] obj=70.4C amb=49.8C OK fails=0 recov=0
+15:01:15.570 [TEMP] obj=70.4C amb=49.8C OK fails=0 recov=0
+15:01:16.568 [TEMP] obj=70.4C amb=49.7C OK fails=0 recov=0
+15:01:17.566 [TEMP] obj=70.3C amb=49.7C OK fails=0 recov=0
+15:01:18.573 [TEMP] obj=70.2C amb=49.6C OK fails=0 recov=0
+15:01:19.563 [TEMP] obj=69.8C amb=49.6C OK fails=0 recov=0
+15:01:20.568 [TEMP] obj=69.8C amb=49.6C OK fails=0 recov=0
+15:01:21.572 [TEMP] obj=69.7C amb=49.6C OK fails=0 recov=0
+15:01:22.565 [TEMP] obj=69.7C amb=49.5C OK fails=0 recov=0
+15:01:23.567 [TEMP] obj=69.6C amb=49.5C OK fails=0 recov=0
+15:01:24.572 [TEMP] obj=69.5C amb=49.5C OK fails=0 recov=0
+15:01:25.568 [TEMP] obj=69.6C amb=49.4C OK fails=0 recov=0
+15:01:26.569 [TEMP] obj=69.4C amb=49.4C OK fails=0 recov=0
+15:01:27.573 [TEMP] obj=69.5C amb=49.4C OK fails=0 recov=0
+15:01:28.574 [TEMP] obj=69.4C amb=49.3C OK fails=0 recov=0
+15:01:29.573 [TEMP] obj=69.0C amb=49.3C OK fails=0 recov=0
+15:01:30.574 [TEMP] obj=68.9C amb=49.2C OK fails=0 recov=0
+15:01:31.559 [TEMP] obj=68.7C amb=49.2C OK fails=0 recov=0
+15:01:32.568 [TEMP] obj=68.7C amb=49.2C OK fails=0 recov=0
+15:01:33.573 [TEMP] obj=68.7C amb=49.1C OK fails=0 recov=0
+15:01:34.565 [TEMP] obj=68.6C amb=49.1C OK fails=0 recov=0
+15:01:35.570 [TEMP] obj=68.6C amb=49.1C OK fails=0 recov=0
+15:01:36.560 [TEMP] obj=68.3C amb=49.0C OK fails=0 recov=0
+15:01:37.564 [TEMP] obj=68.0C amb=49.0C OK fails=0 recov=0
+15:01:38.560 [TEMP] obj=67.9C amb=49.0C OK fails=0 recov=0
+15:01:39.560 [TEMP] obj=67.8C amb=49.0C OK fails=0 recov=0
+15:01:40.570 [TEMP] obj=67.5C amb=48.9C OK fails=0 recov=0
+15:01:41.562 [TEMP] obj=67.3C amb=48.9C OK fails=0 recov=0
+15:01:42.572 [TEMP] obj=67.3C amb=48.8C OK fails=0 recov=0
+15:01:43.573 [TEMP] obj=67.4C amb=48.8C OK fails=0 recov=0
+15:01:44.570 [TEMP] obj=67.2C amb=48.8C OK fails=0 recov=0
+15:01:45.570 [TEMP] obj=67.1C amb=48.8C OK fails=0 recov=0
+15:01:46.573 [TEMP] obj=66.9C amb=48.7C OK fails=0 recov=0
+15:01:47.572 [TEMP] obj=66.7C amb=48.7C OK fails=0 recov=0
+15:01:48.570 [TEMP] obj=66.7C amb=48.7C OK fails=0 recov=0
+15:01:49.562 [TEMP] obj=66.5C amb=48.6C OK fails=0 recov=0
+15:01:50.562 [TEMP] obj=66.4C amb=48.6C OK fails=0 recov=0
+15:01:51.572 [TEMP] obj=66.4C amb=48.6C OK fails=0 recov=0
+15:01:52.567 [TEMP] obj=66.3C amb=48.5C OK fails=0 recov=0
+15:01:53.573 [TEMP] obj=66.3C amb=48.5C OK fails=0 recov=0
+15:01:54.559 [TEMP] obj=65.9C amb=48.4C OK fails=0 recov=0
+15:01:55.561 [TEMP] obj=65.8C amb=48.4C OK fails=0 recov=0
+15:01:56.569 [TEMP] obj=65.9C amb=48.4C OK fails=0 recov=0
+15:01:57.572 [TEMP] obj=65.9C amb=48.3C OK fails=0 recov=0
+15:01:58.570 [TEMP] obj=65.7C amb=48.3C OK fails=0 recov=0
+15:01:59.571 [TEMP] obj=65.6C amb=48.3C OK fails=0 recov=0
+15:02:00.573 [TEMP] obj=65.5C amb=48.2C OK fails=0 recov=0
+15:02:01.573 [TEMP] obj=65.4C amb=48.2C OK fails=0 recov=0
+15:02:02.571 [TEMP] obj=65.3C amb=48.2C OK fails=0 recov=0
+15:02:03.571 [TEMP] obj=65.2C amb=48.1C OK fails=0 recov=0
+15:02:04.571 [TEMP] obj=65.1C amb=48.1C OK fails=0 recov=0
+15:02:05.573 [TEMP] obj=65.2C amb=48.1C OK fails=0 recov=0
+15:02:06.567 [TEMP] obj=65.1C amb=48.0C OK fails=0 recov=0
+15:02:07.558 [TEMP] obj=64.8C amb=48.0C OK fails=0 recov=0
+15:02:08.564 [TEMP] obj=64.7C amb=48.0C OK fails=0 recov=0
+15:02:09.567 [TEMP] obj=64.6C amb=48.0C OK fails=0 recov=0
+15:02:10.566 [TEMP] obj=64.5C amb=47.9C OK fails=0 recov=0
+15:02:11.562 [TEMP] obj=64.4C amb=47.9C OK fails=0 recov=0
+15:02:12.562 [TEMP] obj=64.3C amb=47.8C OK fails=0 recov=0
+15:02:13.565 [TEMP] obj=64.1C amb=47.8C OK fails=0 recov=0
+15:02:14.570 [TEMP] obj=64.0C amb=47.8C OK fails=0 recov=0
+15:02:15.566 [TEMP] obj=64.0C amb=47.7C OK fails=0 recov=0
+15:02:16.560 [TEMP] obj=63.9C amb=47.7C OK fails=0 recov=0
+15:02:17.568 [TEMP] obj=63.9C amb=47.6C OK fails=0 recov=0
+15:02:18.568 [TEMP] obj=63.9C amb=47.6C OK fails=0 recov=0
+15:02:19.563 [TEMP] obj=63.8C amb=47.6C OK fails=0 recov=0
+15:02:20.569 [TEMP] obj=63.8C amb=47.5C OK fails=0 recov=0
+15:02:21.569 [TEMP] obj=63.5C amb=47.5C OK fails=0 recov=0
+15:02:22.559 [TEMP] obj=63.3C amb=47.5C OK fails=0 recov=0
+15:02:23.567 [TEMP] obj=63.1C amb=47.4C OK fails=0 recov=0
+15:02:24.565 [TEMP] obj=63.1C amb=47.4C OK fails=0 recov=0
+15:02:25.572 [TEMP] obj=62.9C amb=47.4C OK fails=0 recov=0
+15:02:26.560 [TEMP] obj=63.0C amb=47.3C OK fails=0 recov=0
+15:02:27.570 [TEMP] obj=62.9C amb=47.3C OK fails=0 recov=0
+15:02:28.559 [TEMP] obj=62.9C amb=47.3C OK fails=0 recov=0
+15:02:29.558 [TEMP] obj=62.7C amb=47.3C OK fails=0 recov=0
+15:02:30.563 [TEMP] obj=62.5C amb=47.2C OK fails=0 recov=0
+15:02:31.560 [TEMP] obj=62.5C amb=47.2C OK fails=0 recov=0
+15:02:32.567 [TEMP] obj=62.5C amb=47.1C OK fails=0 recov=0
+15:02:33.559 [TEMP] obj=62.4C amb=47.1C OK fails=0 recov=0
+15:02:34.560 [TEMP] obj=62.1C amb=47.1C OK fails=0 recov=0
+15:02:35.562 [TEMP] obj=62.1C amb=47.0C OK fails=0 recov=0
+15:02:36.570 [TEMP] obj=62.1C amb=47.0C OK fails=0 recov=0
+15:02:37.565 [TEMP] obj=62.0C amb=47.0C OK fails=0 recov=0
+15:02:38.571 [TEMP] obj=62.0C amb=46.9C OK fails=0 recov=0
+15:02:39.559 [TEMP] obj=61.9C amb=46.9C OK fails=0 recov=0
+15:02:40.567 [TEMP] obj=61.8C amb=46.8C OK fails=0 recov=0
+15:02:41.556 [TEMP] obj=61.8C amb=46.8C OK fails=0 recov=0
+15:02:42.562 [TEMP] obj=61.6C amb=46.8C OK fails=0 recov=0
+15:02:43.572 [TEMP] obj=61.6C amb=46.7C OK fails=0 recov=0
+15:02:44.571 [TEMP] obj=61.4C amb=46.7C OK fails=0 recov=0
+15:02:45.557 [TEMP] obj=61.4C amb=46.7C OK fails=0 recov=0
+15:02:46.572 [TEMP] obj=61.1C amb=46.7C OK fails=0 recov=0
+15:02:47.568 [TEMP] obj=61.1C amb=46.6C OK fails=0 recov=0
+15:02:48.557 [TEMP] obj=60.9C amb=46.5C OK fails=0 recov=0
+15:02:49.567 [TEMP] obj=60.8C amb=46.5C OK fails=0 recov=0
+15:02:50.572 [TEMP] obj=60.8C amb=46.5C OK fails=0 recov=0
+15:02:51.562 [TEMP] obj=60.8C amb=46.4C OK fails=0 recov=0
+15:02:52.561 [TEMP] obj=60.6C amb=46.4C OK fails=0 recov=0
+15:02:53.566 [TEMP] obj=60.6C amb=46.3C OK fails=0 recov=0
+15:02:54.560 [TEMP] obj=60.6C amb=46.3C OK fails=0 recov=0
+15:02:55.562 [TEMP] obj=60.5C amb=46.3C OK fails=0 recov=0
+15:02:56.567 [TEMP] obj=60.5C amb=46.2C OK fails=0 recov=0
+15:02:57.571 [TEMP] obj=60.3C amb=46.2C OK fails=0 recov=0
+15:02:58.570 [TEMP] obj=60.2C amb=46.2C OK fails=0 recov=0
+15:02:59.568 [TEMP] obj=60.2C amb=46.1C OK fails=0 recov=0
+15:03:00.558 [TEMP] obj=60.0C amb=46.1C OK fails=0 recov=0
+15:03:01.563 [TEMP] obj=60.0C amb=46.1C OK fails=0 recov=0
+15:03:02.565 [TEMP] obj=60.0C amb=46.0C OK fails=0 recov=0
+15:03:03.564 [TEMP] obj=59.9C amb=46.0C OK fails=0 recov=0
+15:03:04.559 [TEMP] obj=59.9C amb=46.0C OK fails=0 recov=0
+15:03:05.570 [TEMP] obj=59.9C amb=46.0C OK fails=0 recov=0
+15:03:06.568 [TEMP] obj=59.8C amb=45.8C OK fails=0 recov=0
+15:03:07.571 [TEMP] obj=59.7C amb=45.9C OK fails=0 recov=0
+15:03:08.562 [TEMP] obj=59.7C amb=45.8C OK fails=0 recov=0
+15:03:09.557 [TEMP] obj=59.7C amb=45.8C OK fails=0 recov=0
+15:03:10.563 [TEMP] obj=59.6C amb=45.8C OK fails=0 recov=0
+15:03:11.570 [TEMP] obj=59.5C amb=45.7C OK fails=0 recov=0
+15:03:12.557 [TEMP] obj=59.4C amb=45.7C OK fails=0 recov=0
+15:03:13.570 [TEMP] obj=59.4C amb=45.7C OK fails=0 recov=0
+15:03:14.571 [TEMP] obj=59.3C amb=45.6C OK fails=0 recov=0
+15:03:15.560 [TEMP] obj=59.2C amb=45.6C OK fails=0 recov=0
+15:03:16.570 [TEMP] obj=59.0C amb=45.6C OK fails=0 recov=0
+15:03:17.571 [TEMP] obj=59.0C amb=45.5C OK fails=0 recov=0
+15:03:18.561 [TEMP] obj=59.0C amb=45.5C OK fails=0 recov=0
+15:03:19.560 [TEMP] obj=58.6C amb=45.4C OK fails=0 recov=0
+15:03:20.567 [TEMP] obj=58.6C amb=45.4C OK fails=0 recov=0
+15:03:21.570 [TEMP] obj=58.5C amb=45.4C OK fails=0 recov=0
+15:03:22.560 [TEMP] obj=58.4C amb=45.4C OK fails=0 recov=0
+15:03:23.572 [TEMP] obj=58.3C amb=45.3C OK fails=0 recov=0
+15:03:24.566 [TEMP] obj=58.3C amb=45.3C OK fails=0 recov=0
+15:03:25.566 [TEMP] obj=58.2C amb=45.3C OK fails=0 recov=0
+15:03:26.556 [TEMP] obj=58.0C amb=45.2C OK fails=0 recov=0
+15:03:27.571 [TEMP] obj=58.1C amb=45.2C OK fails=0 recov=0
+15:03:28.568 [TEMP] obj=58.0C amb=45.2C OK fails=0 recov=0
+15:03:29.570 [TEMP] obj=58.0C amb=45.1C OK fails=0 recov=0
+15:03:30.569 [TEMP] obj=57.9C amb=45.1C OK fails=0 recov=0
+15:03:31.566 [TEMP] obj=57.9C amb=45.0C OK fails=0 recov=0
+15:03:32.565 [TEMP] obj=57.8C amb=45.0C OK fails=0 recov=0
+15:03:33.563 [TEMP] obj=57.5C amb=45.0C OK fails=0 recov=0
+15:03:34.562 [TEMP] obj=57.3C amb=45.0C OK fails=0 recov=0
+15:03:35.566 [TEMP] obj=57.4C amb=45.0C OK fails=0 recov=0
+15:03:36.570 [TEMP] obj=57.3C amb=44.9C OK fails=0 recov=0
+15:03:37.560 [TEMP] obj=57.3C amb=44.9C OK fails=0 recov=0
+15:03:38.566 [TEMP] obj=57.2C amb=44.8C OK fails=0 recov=0
+15:03:39.562 [TEMP] obj=57.2C amb=44.8C OK fails=0 recov=0
+15:03:40.571 [TEMP] obj=57.2C amb=44.8C OK fails=0 recov=0
+15:03:41.564 [TEMP] obj=57.2C amb=44.8C OK fails=0 recov=0
+15:03:42.559 [TEMP] obj=57.1C amb=44.7C OK fails=0 recov=0
+15:03:43.569 [TEMP] obj=56.8C amb=44.7C OK fails=0 recov=0
+15:03:44.559 [TEMP] obj=56.8C amb=44.7C OK fails=0 recov=0
+15:03:45.558 [TEMP] obj=56.9C amb=44.6C OK fails=0 recov=0
+15:03:46.571 [TEMP] obj=56.9C amb=44.6C OK fails=0 recov=0
+15:03:47.556 [TEMP] obj=56.9C amb=44.6C OK fails=0 recov=0
+15:03:48.557 [TEMP] obj=56.9C amb=44.5C OK fails=0 recov=0
+15:03:49.563 [TEMP] obj=56.8C amb=44.5C OK fails=0 recov=0
+15:03:50.565 [TEMP] obj=56.8C amb=44.5C OK fails=0 recov=0
+15:03:51.567 [TEMP] obj=56.5C amb=44.5C OK fails=0 recov=0
+15:03:52.561 [TEMP] obj=56.3C amb=44.4C OK fails=0 recov=0
+15:03:53.569 [TEMP] obj=56.2C amb=44.4C OK fails=0 recov=0
+15:03:54.570 [TEMP] obj=56.2C amb=44.4C OK fails=0 recov=0
+15:03:55.563 [TEMP] obj=56.1C amb=44.3C OK fails=0 recov=0
+15:03:56.570 [TEMP] obj=56.0C amb=44.3C OK fails=0 recov=0
+15:03:57.569 [TEMP] obj=55.9C amb=44.2C OK fails=0 recov=0
+15:03:58.569 [TEMP] obj=55.9C amb=44.2C OK fails=0 recov=0
+15:03:59.563 [TEMP] obj=56.0C amb=44.2C OK fails=0 recov=0
+15:04:00.569 [TEMP] obj=55.8C amb=44.1C OK fails=0 recov=0
+15:04:01.567 [TEMP] obj=55.6C amb=44.1C OK fails=0 recov=0
+15:04:02.572 [TEMP] obj=55.7C amb=44.1C OK fails=0 recov=0
+15:04:03.561 [TEMP] obj=55.7C amb=44.1C OK fails=0 recov=0
+15:04:04.563 [TEMP] obj=55.5C amb=44.0C OK fails=0 recov=0
+15:04:05.556 [TEMP] obj=55.6C amb=44.0C OK fails=0 recov=0
+15:04:06.568 [TEMP] obj=55.4C amb=43.9C OK fails=0 recov=0
+15:04:07.570 [TEMP] obj=55.2C amb=43.9C OK fails=0 recov=0
+15:04:08.568 [TEMP] obj=55.3C amb=43.9C OK fails=0 recov=0
+15:04:09.562 [TEMP] obj=55.3C amb=43.9C OK fails=0 recov=0
+15:04:10.558 [TEMP] obj=55.2C amb=43.8C OK fails=0 recov=0
+15:04:11.563 [TEMP] obj=55.1C amb=43.8C OK fails=0 recov=0
+15:04:12.566 [TEMP] obj=55.1C amb=43.8C OK fails=0 recov=0
+15:04:13.557 [TEMP] obj=55.0C amb=43.8C OK fails=0 recov=0
+15:04:14.564 [TEMP] obj=55.1C amb=43.7C OK fails=0 recov=0
+15:04:15.563 [TEMP] obj=55.0C amb=43.7C OK fails=0 recov=0
+15:04:16.562 [TEMP] obj=54.8C amb=43.7C OK fails=0 recov=0
+15:04:17.568 [TEMP] obj=54.9C amb=43.7C OK fails=0 recov=0
+15:04:18.561 [TEMP] obj=54.8C amb=43.6C OK fails=0 recov=0
+15:04:19.569 [TEMP] obj=54.7C amb=43.6C OK fails=0 recov=0
+15:04:20.561 [TEMP] obj=54.5C amb=43.6C OK fails=0 recov=0
+15:04:21.561 [TEMP] obj=54.4C amb=43.5C OK fails=0 recov=0
+15:04:22.569 [TEMP] obj=54.3C amb=43.5C OK fails=0 recov=0
+15:04:23.565 [TEMP] obj=54.4C amb=43.5C OK fails=0 recov=0
+15:04:24.561 [TEMP] obj=54.2C amb=43.5C OK fails=0 recov=0
+15:04:25.570 [TEMP] obj=54.2C amb=43.5C OK fails=0 recov=0
+15:04:26.554 [TEMP] obj=54.1C amb=43.4C OK fails=0 recov=0
+15:04:27.567 [TEMP] obj=54.1C amb=43.3C OK fails=0 recov=0
+15:04:28.561 [TEMP] obj=53.8C amb=43.3C OK fails=0 recov=0
+15:04:29.563 [TEMP] obj=54.0C amb=43.3C OK fails=0 recov=0
+15:04:30.558 [TEMP] obj=53.8C amb=43.3C OK fails=0 recov=0
+15:04:31.553 [TEMP] obj=53.9C amb=43.2C OK fails=0 recov=0
+15:04:32.563 [TEMP] obj=53.8C amb=43.2C OK fails=0 recov=0
+15:04:33.558 [TEMP] obj=53.8C amb=43.2C OK fails=0 recov=0
+15:04:34.564 [TEMP] obj=53.8C amb=43.1C OK fails=0 recov=0
+15:04:35.554 [TEMP] obj=53.8C amb=43.1C OK fails=0 recov=0
+15:04:36.557 [TEMP] obj=53.6C amb=43.1C OK fails=0 recov=0
+15:04:37.560 [TEMP] obj=53.6C amb=43.1C OK fails=0 recov=0
+15:04:38.562 [TEMP] obj=53.6C amb=43.1C OK fails=0 recov=0
+15:04:39.569 [TEMP] obj=53.5C amb=43.0C OK fails=0 recov=0
+15:04:40.562 [TEMP] obj=53.3C amb=43.0C OK fails=0 recov=0
+15:04:41.554 [TEMP] obj=53.4C amb=43.0C OK fails=0 recov=0
+15:04:42.556 [TEMP] obj=53.3C amb=42.9C OK fails=0 recov=0
+15:04:43.564 [TEMP] obj=53.1C amb=42.9C OK fails=0 recov=0
+15:04:44.565 [TEMP] obj=53.2C amb=42.9C OK fails=0 recov=0
+15:04:45.556 [TEMP] obj=53.0C amb=42.9C OK fails=0 recov=0
+15:04:46.562 [TEMP] obj=52.9C amb=42.8C OK fails=0 recov=0
+15:04:47.568 [TEMP] obj=52.8C amb=42.8C OK fails=0 recov=0
+15:04:48.564 [TEMP] obj=52.7C amb=42.8C OK fails=0 recov=0
+15:04:49.570 [TEMP] obj=52.6C amb=42.7C OK fails=0 recov=0
+15:04:50.562 [TEMP] obj=52.6C amb=42.7C OK fails=0 recov=0
+15:04:51.553 [TEMP] obj=52.4C amb=42.7C OK fails=0 recov=0
+15:04:52.565 [TEMP] obj=52.4C amb=42.6C OK fails=0 recov=0
+15:04:53.559 [TEMP] obj=52.2C amb=42.6C OK fails=0 recov=0
+15:04:54.561 [TEMP] obj=52.2C amb=42.6C OK fails=0 recov=0
+15:04:55.563 [TEMP] obj=52.2C amb=42.5C OK fails=0 recov=0
+15:04:56.569 [TEMP] obj=52.1C amb=42.5C OK fails=0 recov=0
+15:04:57.555 [TEMP] obj=52.1C amb=42.5C OK fails=0 recov=0
+15:04:58.561 [TEMP] obj=52.0C amb=42.4C OK fails=0 recov=0
+15:04:59.568 [TEMP] obj=52.0C amb=42.5C OK fails=0 recov=0
+15:05:00.561 [TEMP] obj=52.0C amb=42.4C OK fails=0 recov=0
+15:05:01.559 [TEMP] obj=52.0C amb=42.4C OK fails=0 recov=0
+15:05:02.569 [TEMP] obj=52.0C amb=42.3C OK fails=0 recov=0
+15:05:03.561 [TEMP] obj=51.8C amb=42.3C OK fails=0 recov=0
+15:05:04.558 [TEMP] obj=51.8C amb=42.3C OK fails=0 recov=0
+15:05:05.563 [TEMP] obj=51.8C amb=42.3C OK fails=0 recov=0
+15:05:06.567 [TEMP] obj=51.8C amb=42.2C OK fails=0 recov=0
+15:05:07.568 [TEMP] obj=51.8C amb=42.2C OK fails=0 recov=0
+15:05:08.567 [TEMP] obj=51.8C amb=42.2C OK fails=0 recov=0
+15:05:09.561 [TEMP] obj=51.7C amb=42.1C OK fails=0 recov=0
+15:05:10.556 [TEMP] obj=51.7C amb=42.1C OK fails=0 recov=0
+15:05:11.566 [TEMP] obj=51.5C amb=42.1C OK fails=0 recov=0
+15:05:12.556 [TEMP] obj=51.4C amb=42.1C OK fails=0 recov=0
+15:05:13.566 [TEMP] obj=51.3C amb=42.0C OK fails=0 recov=0
+15:05:14.568 [TEMP] obj=51.4C amb=42.0C OK fails=0 recov=0
+15:05:15.560 [TEMP] obj=51.5C amb=42.0C OK fails=0 recov=0
+15:05:16.567 [TEMP] obj=51.3C amb=41.9C OK fails=0 recov=0
+15:05:17.568 [TEMP] obj=51.2C amb=41.9C OK fails=0 recov=0
+15:05:18.563 [TEMP] obj=51.1C amb=41.9C OK fails=0 recov=0
+15:05:19.568 [TEMP] obj=51.2C amb=41.9C OK fails=0 recov=0
+15:05:20.567 [TEMP] obj=51.3C amb=41.8C OK fails=0 recov=0
+15:05:21.568 [TEMP] obj=51.0C amb=41.8C OK fails=0 recov=0
+15:05:22.563 [TEMP] obj=50.8C amb=41.8C OK fails=0 recov=0
+15:05:23.568 [TEMP] obj=50.7C amb=41.8C OK fails=0 recov=0
+15:05:24.561 [TEMP] obj=50.8C amb=41.8C OK fails=0 recov=0
+15:05:25.561 [TEMP] obj=50.7C amb=41.7C OK fails=0 recov=0
+15:05:26.562 [TEMP] obj=50.6C amb=41.7C OK fails=0 recov=0
+15:05:27.554 [TEMP] obj=50.7C amb=41.6C OK fails=0 recov=0
+15:05:28.560 [TEMP] obj=50.6C amb=41.6C OK fails=0 recov=0
+15:05:29.563 [TEMP] obj=50.6C amb=41.6C OK fails=0 recov=0
+15:05:30.562 [TEMP] obj=50.6C amb=41.6C OK fails=0 recov=0
+15:05:31.568 [TEMP] obj=50.5C amb=41.5C OK fails=0 recov=0
+15:05:32.560 [TEMP] obj=50.5C amb=41.5C OK fails=0 recov=0
+15:05:33.563 [TEMP] obj=50.4C amb=41.5C OK fails=0 recov=0
+15:05:34.559 [TEMP] obj=50.5C amb=41.5C OK fails=0 recov=0
+15:05:35.567 [TEMP] obj=50.5C amb=41.5C OK fails=0 recov=0
+15:05:36.558 [TEMP] obj=50.3C amb=41.4C OK fails=0 recov=0
+15:05:37.565 [TEMP] obj=50.2C amb=41.4C OK fails=0 recov=0
+15:05:38.567 [TEMP] obj=50.2C amb=41.4C OK fails=0 recov=0
+15:05:39.561 [TEMP] obj=50.3C amb=41.3C OK fails=0 recov=0
+15:05:40.568 [TEMP] obj=50.3C amb=41.3C OK fails=0 recov=0
+15:05:41.566 [TEMP] obj=50.2C amb=41.3C OK fails=0 recov=0
+15:05:42.567 [TEMP] obj=50.1C amb=41.3C OK fails=0 recov=0
+15:05:43.565 [TEMP] obj=50.1C amb=41.3C OK fails=0 recov=0
+15:05:44.563 [TEMP] obj=50.0C amb=41.2C OK fails=0 recov=0
+15:05:45.566 [TEMP] obj=50.1C amb=41.2C OK fails=0 recov=0
+15:05:46.563 [TEMP] obj=49.9C amb=41.2C OK fails=0 recov=0
+15:05:47.553 [TEMP] obj=50.0C amb=41.2C OK fails=0 recov=0
+15:05:48.553 [TEMP] obj=49.9C amb=41.1C OK fails=0 recov=0
+15:05:49.559 [TEMP] obj=49.9C amb=41.1C OK fails=0 recov=0
+15:05:50.560 [TEMP] obj=49.9C amb=41.1C OK fails=0 recov=0
+15:05:51.559 [TEMP] obj=49.7C amb=41.1C OK fails=0 recov=0
+15:05:52.567 [TEMP] obj=49.8C amb=41.1C OK fails=0 recov=0
+15:05:53.559 [TEMP] obj=49.7C amb=41.0C OK fails=0 recov=0
+15:05:54.562 [TEMP] obj=49.6C amb=41.0C OK fails=0 recov=0
+15:05:55.556 [TEMP] obj=49.6C amb=41.0C OK fails=0 recov=0
+15:05:56.563 [TEMP] obj=49.4C amb=41.0C OK fails=0 recov=0
+15:05:57.561 [TEMP] obj=49.3C amb=41.0C OK fails=0 recov=0
+15:05:58.566 [TEMP] obj=49.5C amb=41.0C OK fails=0 recov=0
+15:05:59.568 [TEMP] obj=49.4C amb=40.9C OK fails=0 recov=0
+15:06:00.561 [TEMP] obj=49.2C amb=40.9C OK fails=0 recov=0
+15:06:01.563 [TEMP] obj=49.2C amb=40.8C OK fails=0 recov=0
+15:06:02.559 [TEMP] obj=49.2C amb=40.8C OK fails=0 recov=0
+15:06:03.563 [TEMP] obj=49.1C amb=40.8C OK fails=0 recov=0
+15:06:04.568 [TEMP] obj=49.1C amb=40.8C OK fails=0 recov=0
+15:06:05.553 [TEMP] obj=49.0C amb=40.8C OK fails=0 recov=0
+15:06:06.553 [TEMP] obj=49.0C amb=40.8C OK fails=0 recov=0
+15:06:07.557 [TEMP] obj=49.0C amb=40.7C OK fails=0 recov=0
+15:06:08.557 [TEMP] obj=48.9C amb=40.7C OK fails=0 recov=0
+15:06:09.558 [TEMP] obj=48.9C amb=40.6C OK fails=0 recov=0
+15:06:10.559 [TEMP] obj=48.9C amb=40.6C OK fails=0 recov=0
+15:06:11.565 [TEMP] obj=48.7C amb=40.6C OK fails=0 recov=0
+15:06:12.570 [TEMP] obj=48.7C amb=40.6C OK fails=0 recov=0
+15:06:13.567 [TEMP] obj=48.7C amb=40.6C OK fails=0 recov=0
+15:06:14.566 [TEMP] obj=48.6C amb=40.6C OK fails=0 recov=0
+15:06:15.563 [TEMP] obj=48.6C amb=40.5C OK fails=0 recov=0
+15:06:16.565 [TEMP] obj=48.4C amb=40.5C OK fails=0 recov=0
+15:06:17.566 [TEMP] obj=48.4C amb=40.5C OK fails=0 recov=0
+15:06:18.559 [TEMP] obj=48.4C amb=40.5C OK fails=0 recov=0
+15:06:19.562 [TEMP] obj=48.5C amb=40.5C OK fails=0 recov=0
+15:06:20.561 [TEMP] obj=48.4C amb=40.4C OK fails=0 recov=0
+15:06:21.560 [TEMP] obj=48.4C amb=40.4C OK fails=0 recov=0
+15:06:22.568 [TEMP] obj=48.3C amb=40.4C OK fails=0 recov=0
+15:06:23.563 [TEMP] obj=48.3C amb=40.4C OK fails=0 recov=0
+15:06:24.558 [TEMP] obj=48.2C amb=40.3C OK fails=0 recov=0
+15:06:25.558 [TEMP] obj=48.0C amb=40.3C OK fails=0 recov=0
+15:06:26.558 [TEMP] obj=47.9C amb=40.3C OK fails=0 recov=0
+15:06:27.558 [TEMP] obj=47.8C amb=40.3C OK fails=0 recov=0
+15:06:28.563 [TEMP] obj=47.8C amb=40.3C OK fails=0 recov=0
+15:06:29.554 [TEMP] obj=47.5C amb=40.2C OK fails=0 recov=0
+15:06:30.565 [TEMP] obj=47.7C amb=40.2C OK fails=0 recov=0
+15:06:31.560 [TEMP] obj=47.8C amb=40.2C OK fails=0 recov=0
+15:06:32.561 [TEMP] obj=47.8C amb=40.2C OK fails=0 recov=0
+15:06:33.564 [TEMP] obj=47.9C amb=40.1C OK fails=0 recov=0
+15:06:34.558 [TEMP] obj=47.9C amb=40.1C OK fails=0 recov=0
+15:06:35.560 [TEMP] obj=47.8C amb=40.1C OK fails=0 recov=0
+15:06:36.564 [TEMP] obj=47.7C amb=40.1C OK fails=0 recov=0
+15:06:37.553 [TEMP] obj=47.6C amb=40.1C OK fails=0 recov=0
+15:06:38.552 [TEMP] obj=47.4C amb=40.1C OK fails=0 recov=0
+15:06:39.557 [TEMP] obj=47.3C amb=40.0C OK fails=0 recov=0
+15:06:40.553 [TEMP] obj=47.1C amb=40.0C OK fails=0 recov=0
+15:06:41.563 [TEMP] obj=47.3C amb=40.0C OK fails=0 recov=0
+15:06:42.565 [TEMP] obj=47.2C amb=40.0C OK fails=0 recov=0
+15:06:43.558 [TEMP] obj=47.1C amb=39.9C OK fails=0 recov=0
+15:06:44.566 [TEMP] obj=47.2C amb=40.0C OK fails=0 recov=0
+15:06:45.558 [TEMP] obj=47.2C amb=39.9C OK fails=0 recov=0
+15:06:46.565 [TEMP] obj=47.2C amb=39.9C OK fails=0 recov=0
+15:06:47.556 [TEMP] obj=47.3C amb=39.9C OK fails=0 recov=0
+15:06:48.563 [TEMP] obj=47.0C amb=39.9C OK fails=0 recov=0
+15:06:49.557 [TEMP] obj=47.0C amb=39.8C OK fails=0 recov=0
+15:06:50.551 [TEMP] obj=46.9C amb=39.8C OK fails=0 recov=0
+15:06:51.561 [TEMP] obj=47.0C amb=39.8C OK fails=0 recov=0
+15:06:52.563 [TEMP] obj=46.9C amb=39.7C OK fails=0 recov=0
+15:06:53.559 [TEMP] obj=46.8C amb=39.7C OK fails=0 recov=0
+15:06:54.564 [TEMP] obj=46.8C amb=39.7C OK fails=0 recov=0
+15:06:55.565 [TEMP] obj=46.6C amb=39.7C OK fails=0 recov=0
+15:06:56.560 [TEMP] obj=46.6C amb=39.7C OK fails=0 recov=0
+15:06:57.565 [TEMP] obj=46.6C amb=39.6C OK fails=0 recov=0
+15:06:58.553 [TEMP] obj=46.5C amb=39.6C OK fails=0 recov=0
+15:06:59.556 [TEMP] obj=46.4C amb=39.6C OK fails=0 recov=0
+15:07:00.563 [TEMP] obj=46.4C amb=39.6C OK fails=0 recov=0
+15:07:01.563 [TEMP] obj=46.4C amb=39.5C OK fails=0 recov=0
+15:07:02.565 [TEMP] obj=46.4C amb=39.5C OK fails=0 recov=0
+15:07:03.565 [TEMP] obj=46.4C amb=39.5C OK fails=0 recov=0
+15:07:04.565 [TEMP] obj=46.4C amb=39.5C OK fails=0 recov=0
+15:07:05.565 [TEMP] obj=46.3C amb=39.5C OK fails=0 recov=0
+15:07:06.564 [TEMP] obj=46.3C amb=39.5C OK fails=0 recov=0
+15:07:07.564 [TEMP] obj=46.3C amb=39.5C OK fails=0 recov=0
+15:07:08.565 [TEMP] obj=46.3C amb=39.4C OK fails=0 recov=0
+15:07:09.565 [TEMP] obj=46.1C amb=39.4C OK fails=0 recov=0
+15:07:10.565 [TEMP] obj=46.2C amb=39.4C OK fails=0 recov=0
+15:07:11.565 [TEMP] obj=46.1C amb=39.3C OK fails=0 recov=0
+15:07:12.564 [TEMP] obj=46.0C amb=39.3C OK fails=0 recov=0
+15:07:13.565 [TEMP] obj=46.0C amb=39.3C OK fails=0 recov=0
+15:07:14.552 [TEMP] obj=45.9C amb=39.3C OK fails=0 recov=0
+15:07:15.564 [TEMP] obj=45.9C amb=39.3C OK fails=0 recov=0
+15:07:16.566 [TEMP] obj=45.8C amb=39.2C OK fails=0 recov=0
+15:07:17.564 [TEMP] obj=45.8C amb=39.2C OK fails=0 recov=0
+15:07:18.565 [TEMP] obj=45.8C amb=39.2C OK fails=0 recov=0
+15:07:19.550 [TEMP] obj=46.0C amb=39.2C OK fails=0 recov=0
+15:07:20.561 [TEMP] obj=45.8C amb=39.2C OK fails=0 recov=0
+15:07:21.563 [TEMP] obj=45.7C amb=39.1C OK fails=0 recov=0
+15:07:22.561 [TEMP] obj=45.6C amb=39.1C OK fails=0 recov=0
+15:07:23.551 [TEMP] obj=45.6C amb=39.1C OK fails=0 recov=0
+15:07:24.560 [TEMP] obj=45.6C amb=39.0C OK fails=0 recov=0
+15:07:25.565 [TEMP] obj=45.5C amb=39.0C OK fails=0 recov=0
+15:07:26.564 [TEMP] obj=45.6C amb=39.0C OK fails=0 recov=0
+15:07:27.565 [TEMP] obj=45.6C amb=39.0C OK fails=0 recov=0
+15:07:28.565 [TEMP] obj=45.6C amb=39.0C OK fails=0 recov=0
+15:07:29.553 [TEMP] obj=45.4C amb=39.0C OK fails=0 recov=0
+15:07:30.559 [TEMP] obj=45.4C amb=38.9C OK fails=0 recov=0
+15:07:31.562 [TEMP] obj=45.2C amb=38.9C OK fails=0 recov=0
+15:07:32.561 [TEMP] obj=45.2C amb=38.9C OK fails=0 recov=0
+15:07:33.563 [TEMP] obj=45.2C amb=38.9C OK fails=0 recov=0
+15:07:34.558 [TEMP] obj=45.1C amb=38.8C OK fails=0 recov=0
+15:07:35.558 [TEMP] obj=45.2C amb=38.8C OK fails=0 recov=0
+15:07:36.557 [TEMP] obj=45.1C amb=38.8C OK fails=0 recov=0

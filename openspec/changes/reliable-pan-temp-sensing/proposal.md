@@ -11,8 +11,8 @@ The OLED shows `TEMP: 0.0C` and never updates when the MLX90614 does not answer 
 - Track sensor health: whether the latest reading is valid, its age, consecutive failures and recovery count. Publish this to shared telemetry next to the temperature.
 - Print one temperature status line on the debug Serial port every 1 s, in every machine state, including when the sensor is failing.
 - Show only the pan (object) temperature on the OLED STATUS screen, because of the OLED's limited space: `TEMP: 152.3C` when valid, `TEMP: ERR` when not. It never shows a frozen `0.0C`. Ambient temperature and health counters appear only in the Serial log.
-- Change the pan temperature window from 140–160 °C to **135–145 °C**. Above 145 °C triggers forced-air cooldown; below 135 °C counts as too cold.
-- Retry TEMP_CHECK instead of deciding on the first reading. With temp check ON, an invalid reading or one below 135 °C is retried up to 3 more times, 1 s apart. The pour is skipped only if every attempt fails; the machine keeps running and the log states the reason (sensor unavailable, or below minimum). The forced-air cooldown loop stops and releases the relay if the sensor fails mid-cooldown, instead of waiting forever with the relay ON.
+- Change the pan temperature window from 140–160 °C to **130–145 °C**. Above 145 °C triggers forced-air cooldown; below 130 °C counts as too cold.
+- Retry TEMP_CHECK instead of deciding on the first reading. With temp check ON, an invalid reading or one below 130 °C is retried up to 3 more times, 1 s apart. The pour is skipped only if every attempt fails; the machine keeps running and the log states the reason (sensor unavailable, or below minimum). The forced-air cooldown loop stops and releases the relay if the sensor fails mid-cooldown, instead of waiting forever with the relay ON.
 - Pour verification (the temperature drop check) uses the shared readings. If the sensor is unavailable it keeps today's "assume valid" result and logs the pour as unverified.
 - Remove the now-unused Adafruit MLX90614 library dependency.
 
@@ -28,7 +28,7 @@ The OLED shows `TEMP: 0.0C` and never updates when the MLX90614 does not answer 
 
 - **Code**:
   - New sensor module: `include/temp_sensor.h` and `src/temp_sensor.cpp`.
-  - `src/machine_task.cpp`: remove the `mlx` object and every direct read; TEMP_CHECK (with retries and the 135/145 °C window), cooldown and pour verification consume the shared readings; `updateTelemetry` stops writing temperature.
+  - `src/machine_task.cpp`: remove the `mlx` object and every direct read; TEMP_CHECK (with retries and the 130/145 °C window), cooldown and pour verification consume the shared readings; `updateTelemetry` stops writing temperature.
   - `src/main.cpp`: create the sensor task; initialise the new telemetry fields.
   - `include/shared.h`: new `SharedData` fields and the sensor task handle.
   - `src/display_task.cpp`: temperature row shows the object temperature or `ERR`.

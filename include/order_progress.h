@@ -22,6 +22,17 @@ inline bool isOrderComplete(int completed, int target, const int (&queue)[QUEUE_
     return target > 0 && completed >= target && inFlightCount(queue) == 0;
 }
 
+// Order progress in percent. Holds at 99% after the last pour until the last hopper
+// reaches the removal station, so 100% means the order is really finished.
+inline int progressPercent(int completed, int target, const int (&queue)[QUEUE_SLOTS]) {
+    if (target <= 0) return 0;
+    int pct = (completed * 100) / target;
+    if (pct > 100) pct = 100;
+    if (pct < 0) pct = 0;
+    if (pct == 100 && !isOrderComplete(completed, target, queue)) pct = 99;
+    return pct;
+}
+
 inline int countAfterAcceptedPour(int completed, int target) {
     if (target <= 0) return completed;
     return completed < target ? completed + 1 : target;

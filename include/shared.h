@@ -208,6 +208,16 @@ struct SharedData {
     long         stationPos;
     long         spreadPos;
     unsigned long cookTimerMs;
+    uint32_t     cycleWindowStartMs; // millis() when the active cycle window began (lid closed)
+    uint32_t     cycleWindowMs;      // Active cycle window length; 0 = no active window
+    uint32_t     cyclePausedMs;      // Completed pause time inside the active window
+    uint32_t     cyclePauseStartMs;  // millis() when the ongoing pause began
+    bool         cyclePaused;        // A pause is ongoing inside the active window
+    uint32_t     preheatStartMs;     // millis() when the current preheat session began
+    uint32_t     preheatPauseBaseMs; // pausedTotalMs at that moment
+    uint32_t     pausedTotalMs;      // Completed pause time since boot (mirror of machine task)
+    uint32_t     pauseStartMs;       // millis() when the ongoing pause began
+    bool         pauseActive;        // A pause is ongoing
     bool         isRunning;
 
     int          userId;

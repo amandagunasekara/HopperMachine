@@ -1,0 +1,787 @@
+# --- logging COM7 @ 115200 started 2026-10-23T16:48:59 ---
+16:48:59.725  ESP-ROM:esp32s3-20210327
+16:48:59.743  Build:Mar 27 2021
+16:48:59.745  rst:0x1 (POWERON),boot:0xb (SPI_FAST_FLASH_BOOT)
+16:48:59.745  SPIWP:0xee
+16:48:59.745  mode:DIO, clock div:1
+16:48:59.752  load:0x3fce3808,len:0x4bc
+16:48:59.752  load:0x403c9700,len:0xbd8
+16:48:59.752  load:0x403cc700,len:0x2a0c
+16:48:59.752  entry 0x403c98d0
+16:48:59.854  E (118) esp_core_dump_flash: Core dump data check failed:
+16:49:00.859  
+16:49:00.859  
+16:49:00.861  ==================================================
+16:49:00.865  === ESP32-S3 Hopper Cooking Machine Firmware ===
+16:49:00.871  ==================================================
+16:49:00.876  [FW] Build marker: initial-preheat-fresh-notch-v6
+16:49:00.882  [UART Init] Initializing ESP-IDF UART Driver on Port 1...
+16:49:00.887  [UART Init] UART Driver initialized successfully on GPIO 17/18.
+16:49:00.888  [EEPROM] Valid configuration signature verified.
+16:49:00.893  [Main] Spawning FreeRTOS tasks across cores...
+16:49:00.899  [uartReceiveTask] Listener started on Core 0 at Priority 2.
+16:49:00.903  [MachineTask] FreeRTOS Task started on Core 1 at Priority 5.
+16:49:00.910  [TempSensor] Task started on Core 0 at Priority 4 (250 ms sampling, 1 Hz log).
+16:49:00.926  [Params Refreshed] Accel=1850 | PWM=124 | CcwDrop=30 | CookTime=25000ms | OilFeed=300ms | BypassLevel=ON | TempCheck=ON | BypassPiDisp=OFF
+16:49:00.926  [TempSensor] Sensor OK (obj=33.3C)
+16:49:00.933  [HW Init] Configuring GPIO pins, steppers, and sensors...
+16:49:00.938  [DisplayTask] Task started on Core 0 at Priority 3.
+16:49:00.938  [SM State Transition] -> IDLE
+16:49:00.938  [SM State 0: IDLE] Waiting for start or maintenance command...
+16:49:00.946  [Main] All tasks launched successfully.
+16:49:01.090  [Joystick Task] Calibrating resting center position...
+16:49:01.588  [Joystick Task] Resting center calibrated -> X=1873 | Y=1983
+16:49:01.596  [DisplayTask] UI Render Loop active (~20 Hz refresh rate).
+16:49:01.664  [TEMP] obj=33.4C amb=40.6C OK fails=0 recov=0
+16:49:02.664  [TEMP] obj=33.3C amb=40.6C OK fails=0 recov=0
+16:49:03.664  [TEMP] obj=33.4C amb=40.5C OK fails=0 recov=0
+16:49:04.657  [TEMP] obj=33.2C amb=40.5C OK fails=0 recov=0
+16:49:05.663  [TEMP] obj=33.1C amb=40.5C OK fails=0 recov=0
+16:49:06.664  [TEMP] obj=33.0C amb=40.5C OK fails=0 recov=0
+16:49:07.654  [TEMP] obj=33.0C amb=40.5C OK fails=0 recov=0
+16:49:08.661  [TEMP] obj=33.2C amb=40.4C OK fails=0 recov=0
+16:49:09.664  [TEMP] obj=33.3C amb=40.4C OK fails=0 recov=0
+16:49:10.666  [TEMP] obj=33.2C amb=40.4C OK fails=0 recov=0
+16:49:10.915  [TempSensor] Stack high-water mark: 1860 bytes free
+16:49:11.663  [TEMP] obj=33.0C amb=40.4C OK fails=0 recov=0
+16:49:12.663  [TEMP] obj=33.3C amb=40.3C OK fails=0 recov=0
+16:49:13.663  [TEMP] obj=33.2C amb=40.3C OK fails=0 recov=0
+16:49:14.652  [TEMP] obj=33.0C amb=40.3C OK fails=0 recov=0
+16:49:15.663  [TEMP] obj=33.2C amb=40.3C OK fails=0 recov=0
+16:49:16.665  [TEMP] obj=33.1C amb=40.3C OK fails=0 recov=0
+16:49:17.665  [TEMP] obj=33.5C amb=40.2C OK fails=0 recov=0
+16:49:18.663  [TEMP] obj=33.4C amb=40.2C OK fails=0 recov=0
+16:49:19.663  [TEMP] obj=33.1C amb=40.2C OK fails=0 recov=0
+16:49:20.664  [TEMP] obj=33.3C amb=40.2C OK fails=0 recov=0
+16:49:21.662  [TEMP] obj=33.2C amb=40.1C OK fails=0 recov=0
+16:49:22.660  [TEMP] obj=33.1C amb=40.1C OK fails=0 recov=0
+16:49:23.664  [TEMP] obj=33.2C amb=40.1C OK fails=0 recov=0
+16:49:24.664  [TEMP] obj=33.3C amb=40.1C OK fails=0 recov=0
+16:49:25.663  [TEMP] obj=33.3C amb=40.1C OK fails=0 recov=0
+16:49:26.664  [TEMP] obj=33.5C amb=40.0C OK fails=0 recov=0
+16:49:27.658  [TEMP] obj=33.5C amb=40.0C OK fails=0 recov=0
+16:49:28.662  [TEMP] obj=33.5C amb=40.0C OK fails=0 recov=0
+16:49:29.665  [TEMP] obj=33.3C amb=40.0C OK fails=0 recov=0
+16:49:30.663  [TEMP] obj=33.2C amb=40.0C OK fails=0 recov=0
+16:49:31.664  [TEMP] obj=33.1C amb=39.9C OK fails=0 recov=0
+16:49:32.663  [TEMP] obj=33.1C amb=39.9C OK fails=0 recov=0
+16:49:33.662  [TEMP] obj=33.1C amb=39.9C OK fails=0 recov=0
+16:49:34.664  [TEMP] obj=33.1C amb=39.9C OK fails=0 recov=0
+16:49:35.659  [TEMP] obj=33.1C amb=39.8C OK fails=0 recov=0
+16:49:36.664  [TEMP] obj=33.2C amb=39.8C OK fails=0 recov=0
+16:49:37.663  [TEMP] obj=33.3C amb=39.8C OK fails=0 recov=0
+16:49:38.659  [TEMP] obj=33.3C amb=39.8C OK fails=0 recov=0
+16:49:39.660  [TEMP] obj=33.2C amb=39.8C OK fails=0 recov=0
+16:49:40.663  [TEMP] obj=33.3C amb=39.7C OK fails=0 recov=0
+16:49:41.663  [TEMP] obj=33.4C amb=39.7C OK fails=0 recov=0
+16:49:42.663  [TEMP] obj=33.6C amb=39.7C OK fails=0 recov=0
+16:49:43.663  [TEMP] obj=33.2C amb=39.7C OK fails=0 recov=0
+16:49:44.233  [TX -> Pi Local Order Start] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":33.1}
+16:49:44.238  [SM State 0: IDLE] START command received -> Exiting IDLE state.
+16:49:44.238  [OLED Direct Order] Local order #97 placed for 15 hoppers & START command sent!
+16:49:44.238  [SM State Transition] -> HOMING
+16:49:44.251  [Lid Homing] Starting dual-stage homing sequence...
+16:49:44.255  [SM State Transition] -> HOMING
+16:49:44.255  [Lid Homing] Driving UP slowly to locate home switch...
+16:49:44.655  [TEMP] obj=33.1C amb=39.7C OK fails=0 recov=0
+16:49:45.661  [TEMP] obj=33.1C amb=39.6C OK fails=0 recov=0
+16:49:46.663  [TEMP] obj=33.1C amb=39.6C OK fails=0 recov=0
+16:49:47.663  [TEMP] obj=33.2C amb=39.6C OK fails=0 recov=0
+16:49:48.657  [TEMP] obj=33.0C amb=39.5C OK fails=0 recov=0
+16:49:49.663  [TEMP] obj=33.0C amb=39.5C OK fails=0 recov=0
+16:49:50.654  [TEMP] obj=33.2C amb=39.6C OK fails=0 recov=0
+16:49:51.661  [TEMP] obj=33.1C amb=39.5C OK fails=0 recov=0
+16:49:52.663  [TEMP] obj=33.0C amb=39.5C OK fails=0 recov=0
+16:49:53.663  [TEMP] obj=33.1C amb=39.5C OK fails=0 recov=0
+16:49:54.656  [TEMP] obj=33.0C amb=39.5C OK fails=0 recov=0
+16:49:55.471  [Lid Homing] Successfully homed to Position 0.
+16:49:55.663  [TEMP] obj=33.1C amb=39.5C OK fails=0 recov=0
+16:49:55.663  [Lid] Moving to absolute position: -8000 steps
+16:49:55.698  [Lid] Safety Stop: Upper limit switch triggered!
+16:49:55.698  [Lid] Position arrived: 0
+16:49:55.698  [PRE-HEAT] Bypass is ON; skipping the complete four-pan preheat sequence.
+16:49:55.698  [SM State Transition] -> PREHEAT EXIT
+16:49:55.711  [PRE-HEAT] Displaying exit message before production.
+16:49:56.659  [TEMP] obj=33.0C amb=39.5C OK fails=0 recov=0
+16:49:56.707  [Params Refreshed] Accel=1850 | PWM=124 | CcwDrop=30 | CookTime=25000ms | OilFeed=300ms | BypassLevel=ON | TempCheck=ON | BypassPiDisp=OFF
+16:49:56.707  [SM State Transition] -> STATION MVG
+16:49:56.723  [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:49:57.663  [TEMP] obj=33.2C amb=39.4C OK fails=0 recov=0
+16:49:58.663  [TEMP] obj=34.2C amb=39.3C OK fails=0 recov=0
+16:49:59.664  [TEMP] obj=34.9C amb=39.3C OK fails=0 recov=0
+16:50:00.658  [TEMP] obj=33.9C amb=39.3C OK fails=0 recov=0
+16:50:01.566  [Sensor] Station Notch #1 detected at pos -19211
+16:50:01.581  [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19211
+16:50:01.586  [SM State Transition] -> STATION STP
+16:50:01.586  [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:50:01.597  [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+16:50:01.597  [TX -> Pi Live Progress] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":34.4}
+16:50:01.597  [Lid] Moving to absolute position: -10550 steps
+16:50:01.663  [TEMP] obj=35.7C amb=39.3C OK fails=0 recov=0
+16:50:02.659  [TEMP] obj=35.9C amb=39.3C OK fails=0 recov=0
+16:50:03.663  [TEMP] obj=36.2C amb=39.3C OK fails=0 recov=0
+16:50:04.663  [TEMP] obj=36.6C amb=39.3C OK fails=0 recov=0
+16:50:05.654  [TEMP] obj=36.5C amb=39.2C OK fails=0 recov=0
+16:50:06.653  [TEMP] obj=36.9C amb=39.2C OK fails=0 recov=0
+16:50:07.044  [Lid] Position arrived: -10550
+16:50:07.044  [SM State Transition] -> TEMP CHECK
+16:50:07.044  [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+16:50:07.205  [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 36.8 C < 135 C) -> retrying in 1 s
+16:50:07.653  [TEMP] obj=37.1C amb=39.2C OK fails=0 recov=0
+16:50:08.200  [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 37.2 C < 135 C) -> retrying in 1 s
+16:50:08.656  [TEMP] obj=36.9C amb=39.2C OK fails=0 recov=0
+16:50:09.199  [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 37.0 C < 135 C) -> retrying in 1 s
+16:50:09.658  [TEMP] obj=37.3C amb=39.2C OK fails=0 recov=0
+16:50:10.209  [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 36.9 C < 135 C)
+16:50:10.215  [SM Step 4: TEMP_CHECK] Pan below minimum (36.9 C < 135 C) -> skipping pour
+16:50:10.217  [Dwell Step 6] Locking all stations for 25000 ms cook window...
+16:50:10.654  [TEMP] obj=36.8C amb=39.2C OK fails=0 recov=0
+16:50:11.658  [TEMP] obj=37.3C amb=39.1C OK fails=0 recov=0
+16:50:12.659  [TEMP] obj=37.0C amb=39.1C OK fails=0 recov=0
+16:50:13.654  [TEMP] obj=36.9C amb=39.1C OK fails=0 recov=0
+16:50:14.661  [TEMP] obj=36.6C amb=39.2C OK fails=0 recov=0
+16:50:15.655  [TEMP] obj=36.5C amb=39.1C OK fails=0 recov=0
+16:50:16.662  [TEMP] obj=37.2C amb=39.1C OK fails=0 recov=0
+16:50:17.663  [TEMP] obj=36.8C amb=39.1C OK fails=0 recov=0
+16:50:18.662  [TEMP] obj=36.8C amb=39.1C OK fails=0 recov=0
+16:50:19.656  [TEMP] obj=37.3C amb=39.1C OK fails=0 recov=0
+16:50:20.656  [TEMP] obj=37.2C amb=39.1C OK fails=0 recov=0
+16:50:21.655  [TEMP] obj=37.0C amb=39.1C OK fails=0 recov=0
+16:50:22.653  [TEMP] obj=37.0C amb=39.1C OK fails=0 recov=0
+16:50:23.656  [TEMP] obj=36.8C amb=39.1C OK fails=0 recov=0
+16:50:24.657  [TEMP] obj=36.9C amb=39.1C OK fails=0 recov=0
+16:50:25.658  [TEMP] obj=36.9C amb=39.1C OK fails=0 recov=0
+16:50:26.658  [TEMP] obj=36.8C amb=39.1C OK fails=0 recov=0
+16:50:27.663  [TEMP] obj=37.0C amb=39.0C OK fails=0 recov=0
+16:50:28.662  [TEMP] obj=36.9C amb=39.0C OK fails=0 recov=0
+16:50:29.662  [TEMP] obj=36.5C amb=39.1C OK fails=0 recov=0
+16:50:30.658  [TEMP] obj=36.7C amb=39.0C OK fails=0 recov=0
+16:50:31.655  [TEMP] obj=36.4C amb=39.0C OK fails=0 recov=0
+16:50:32.103  [Lid] Moving to absolute position: -8000 steps
+16:50:32.662  [TEMP] obj=36.3C amb=39.0C OK fails=0 recov=0
+16:50:33.658  [TEMP] obj=36.3C amb=39.0C OK fails=0 recov=0
+16:50:34.662  [TEMP] obj=36.1C amb=39.0C OK fails=0 recov=0
+16:50:34.695  [Lid] Position arrived: -8000
+16:50:34.702  [SM State Transition] -> STATION MVG
+16:50:34.707  [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:50:35.656  [TEMP] obj=38.2C amb=39.0C OK fails=0 recov=0
+16:50:36.661  [TEMP] obj=49.1C amb=39.0C OK fails=0 recov=0
+16:50:37.662  [TEMP] obj=85.6C amb=39.0C OK fails=0 recov=0
+16:50:38.662  [TEMP] obj=138.7C amb=38.9C OK fails=0 recov=0
+16:50:39.540  [Sensor] Station Notch #1 detected at pos -19187
+16:50:39.558  [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19187
+16:50:39.558  [SM State Transition] -> STATION STP
+16:50:39.558  [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:50:39.575  [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+16:50:39.586  [TX -> Pi Live Progress] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":147.0}
+16:50:39.586  [Lid] Moving to absolute position: -10550 steps
+16:50:39.657  [TEMP] obj=144.6C amb=39.0C OK fails=0 recov=0
+16:50:40.657  [TEMP] obj=144.1C amb=39.0C OK fails=0 recov=0
+16:50:41.663  [TEMP] obj=143.8C amb=39.0C OK fails=0 recov=0
+16:50:42.111  [Lid] Position arrived: -10550
+16:50:42.111  [SM State Transition] -> TEMP CHECK
+16:50:42.127  [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+16:50:42.178  [SM Step 4: TEMP_CHECK] Attempt 1/4: Live Temp = 143.7 C
+16:50:42.178  [SM State Transition] -> RELAY SEQ
+16:50:42.191  [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:50:42.661  [TEMP] obj=143.6C amb=39.0C OK fails=0 recov=0
+16:50:43.659  [TEMP] obj=142.9C amb=39.1C OK fails=0 recov=0
+16:50:44.660  [TEMP] obj=142.8C amb=39.1C OK fails=0 recov=0
+16:50:45.247  [UART RX RAW] 
+16:50:45.249  [UART RX Error] JSON Parse Error: EmptyInput
+16:50:45.662  [TEMP] obj=142.3C amb=39.1C OK fails=0 recov=0
+16:50:46.661  [TEMP] obj=141.3C amb=39.1C OK fails=0 recov=0
+16:50:47.527  [UART RX RAW] 
+16:50:47.527  [UART RX Error] JSON Parse Error: EmptyInput
+16:50:47.575  [UART RX RAW] ����������w�����z�&W[��N�P ���
+16:50:47.575  [UART RX Error] JSON Parse Error: InvalidInput
+16:50:47.660  [TEMP] obj=140.4C amb=39.1C OK fails=0 recov=0
+16:50:48.480  [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:50:48.497  [SM State Transition] -> SPREAD MVG
+16:50:48.499  [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 140.0 C
+16:50:48.505  [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:50:48.512  [UART RX RAW] 
+16:50:48.512  [UART RX Error] JSON Parse Error: EmptyInput
+16:50:48.543  [UART RX RAW] ������������0�QH
+16:50:48.556  [UART RX Error] JSON Parse Error: InvalidInput
+16:50:48.659  [TEMP] obj=139.5C amb=39.2C OK fails=0 recov=0
+16:50:49.659  [TEMP] obj=133.3C amb=39.2C OK fails=0 recov=0
+16:50:50.650  [TEMP] obj=138.2C amb=39.2C OK fails=0 recov=0
+16:50:51.652  [TEMP] obj=129.5C amb=39.2C OK fails=0 recov=0
+16:50:52.657  [TEMP] obj=141.1C amb=39.3C OK fails=0 recov=0
+16:50:52.851  [Sensor] Spread Trigger #1 detected at pos 7409
+16:50:52.867  [Spread Cycle 1] CW Sensor Detected at step 7409 -> Sweep 1 complete!
+16:50:52.972  [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:50:52.972  [Spread Cycle 2] CCW plunger PWM = 94 (CW 124 - drop 30)
+16:50:53.659  [TEMP] obj=140.2C amb=39.3C OK fails=0 recov=0
+16:50:54.658  [TEMP] obj=130.6C amb=39.3C OK fails=0 recov=0
+16:50:55.654  [TEMP] obj=136.3C amb=39.3C OK fails=0 recov=0
+16:50:56.654  [TEMP] obj=131.3C amb=39.3C OK fails=0 recov=0
+16:50:57.284  [Sensor] Spread Trigger #1 detected at pos -7339
+16:50:57.335  [Spread Cycle 2] CCW Sensor Detected at step -7339 -> Sweep 2 complete!
+16:50:57.440  [POUR RESULT] ⚠️ Temperature drop not met (4.5 C < 15.0 C) | Queue [0, 0, 0]
+16:50:57.455  [TX -> Pi Live Progress] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":135.5}
+16:50:57.455  [SM State Transition] -> SPREAD STP
+16:50:57.455  [Dwell Step 6] Locking all stations for 25000 ms cook window...
+16:50:57.659  [TEMP] obj=135.7C amb=39.4C OK fails=0 recov=0
+16:50:58.661  [TEMP] obj=135.4C amb=39.5C OK fails=0 recov=0
+16:50:59.661  [TEMP] obj=134.9C amb=39.5C OK fails=0 recov=0
+16:51:00.657  [TEMP] obj=134.2C amb=39.5C OK fails=0 recov=0
+16:51:01.660  [TEMP] obj=133.7C amb=39.5C OK fails=0 recov=0
+16:51:02.656  [TEMP] obj=133.5C amb=39.6C OK fails=0 recov=0
+16:51:03.661  [TEMP] obj=133.0C amb=39.6C OK fails=0 recov=0
+16:51:04.661  [TEMP] obj=132.4C amb=39.6C OK fails=0 recov=0
+16:51:05.660  [TEMP] obj=132.1C amb=39.7C OK fails=0 recov=0
+16:51:06.661  [TEMP] obj=131.5C amb=39.7C OK fails=0 recov=0
+16:51:07.149  [Lid] Moving to absolute position: -8000 steps
+16:51:07.661  [TEMP] obj=131.4C amb=39.8C OK fails=0 recov=0
+16:51:08.659  [TEMP] obj=130.9C amb=39.8C OK fails=0 recov=0
+16:51:09.661  [TEMP] obj=130.2C amb=39.8C OK fails=0 recov=0
+16:51:09.696  [Lid] Position arrived: -8000
+16:51:09.704  [SM State Transition] -> STATION MVG
+16:51:09.704  [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:51:10.660  [TEMP] obj=126.2C amb=39.9C OK fails=0 recov=0
+16:51:11.661  [TEMP] obj=103.0C amb=39.9C OK fails=0 recov=0
+16:51:12.662  [TEMP] obj=65.0C amb=39.9C OK fails=0 recov=0
+16:51:12.818  [Joystick Input] DOWN sampled at 133084 ms -> Pause requested.
+16:51:12.818  [SM] Pause response began 0 ms after joystick sample; outputs off and axis stopping started.
+16:51:13.661  [TEMP] obj=45.5C amb=40.0C OK fails=0 recov=0
+16:51:14.653  [TEMP] obj=39.8C amb=40.0C OK fails=0 recov=0
+16:51:15.193  [SM State Transition] -> PAUSED
+16:51:15.193  [SM] Machine PAUSED - waiting for joystick UP.
+16:51:15.660  [TEMP] obj=39.0C amb=40.0C OK fails=0 recov=0
+16:51:16.662  [TEMP] obj=37.7C amb=40.0C OK fails=0 recov=0
+16:51:17.662  [TEMP] obj=37.8C amb=40.0C OK fails=0 recov=0
+16:51:18.660  [TEMP] obj=37.8C amb=40.1C OK fails=0 recov=0
+16:51:19.647  [TEMP] obj=37.3C amb=40.1C OK fails=0 recov=0
+16:51:20.661  [TEMP] obj=36.8C amb=40.1C OK fails=0 recov=0
+16:51:21.662  [TEMP] obj=36.9C amb=40.1C OK fails=0 recov=0
+16:51:22.661  [TEMP] obj=57.0C amb=40.2C OK fails=0 recov=0
+16:51:23.655  [TEMP] obj=51.4C amb=40.4C OK fails=0 recov=0
+16:51:24.654  [TEMP] obj=45.2C amb=40.5C OK fails=0 recov=0
+16:51:25.661  [TEMP] obj=40.9C amb=40.5C OK fails=0 recov=0
+16:51:26.660  [TEMP] obj=40.0C amb=40.6C OK fails=0 recov=0
+16:51:27.654  [TEMP] obj=42.3C amb=40.6C OK fails=0 recov=0
+16:51:28.651  [TEMP] obj=41.8C amb=40.6C OK fails=0 recov=0
+16:51:29.661  [TEMP] obj=41.6C amb=40.6C OK fails=0 recov=0
+16:51:30.660  [TEMP] obj=42.1C amb=40.6C OK fails=0 recov=0
+16:51:31.653  [TEMP] obj=45.7C amb=40.7C OK fails=0 recov=0
+16:51:32.661  [TEMP] obj=44.2C amb=40.8C OK fails=0 recov=0
+16:51:33.662  [TEMP] obj=44.6C amb=40.8C OK fails=0 recov=0
+16:51:34.652  [TEMP] obj=44.2C amb=40.8C OK fails=0 recov=0
+16:51:35.655  [TEMP] obj=46.8C amb=40.9C OK fails=0 recov=0
+16:51:36.656  [TEMP] obj=44.5C amb=41.0C OK fails=0 recov=0
+16:51:37.656  [TEMP] obj=43.4C amb=41.0C OK fails=0 recov=0
+16:51:38.658  [TEMP] obj=43.1C amb=41.0C OK fails=0 recov=0
+16:51:39.661  [TEMP] obj=42.9C amb=41.1C OK fails=0 recov=0
+16:51:40.656  [TEMP] obj=43.0C amb=41.1C OK fails=0 recov=0
+16:51:41.648  [TEMP] obj=42.5C amb=41.2C OK fails=0 recov=0
+16:51:42.661  [TEMP] obj=44.2C amb=41.2C OK fails=0 recov=0
+16:51:43.647  [TEMP] obj=45.3C amb=41.2C OK fails=0 recov=0
+16:51:44.661  [TEMP] obj=44.0C amb=41.3C OK fails=0 recov=0
+16:51:45.654  [TEMP] obj=44.9C amb=41.3C OK fails=0 recov=0
+16:51:46.660  [TEMP] obj=42.3C amb=41.4C OK fails=0 recov=0
+16:51:47.660  [TEMP] obj=45.8C amb=41.4C OK fails=0 recov=0
+16:51:48.660  [TEMP] obj=45.9C amb=41.5C OK fails=0 recov=0
+16:51:49.659  [TEMP] obj=44.6C amb=41.6C OK fails=0 recov=0
+16:51:50.658  [TEMP] obj=44.3C amb=41.6C OK fails=0 recov=0
+16:51:51.656  [TEMP] obj=45.2C amb=41.7C OK fails=0 recov=0
+16:51:52.658  [TEMP] obj=44.6C amb=41.7C OK fails=0 recov=0
+16:51:53.658  [TEMP] obj=44.1C amb=41.8C OK fails=0 recov=0
+16:51:54.648  [TEMP] obj=45.2C amb=41.8C OK fails=0 recov=0
+16:51:55.653  [TEMP] obj=43.4C amb=41.9C OK fails=0 recov=0
+16:51:56.659  [TEMP] obj=49.0C amb=41.9C OK fails=0 recov=0
+16:51:57.660  [TEMP] obj=48.4C amb=42.0C OK fails=0 recov=0
+16:51:58.654  [TEMP] obj=46.2C amb=42.1C OK fails=0 recov=0
+16:51:59.659  [TEMP] obj=46.4C amb=42.1C OK fails=0 recov=0
+16:52:00.658  [TEMP] obj=46.0C amb=42.2C OK fails=0 recov=0
+16:52:01.660  [TEMP] obj=46.7C amb=42.3C OK fails=0 recov=0
+16:52:02.659  [TEMP] obj=45.7C amb=42.3C OK fails=0 recov=0
+16:52:03.646  [TEMP] obj=47.2C amb=42.4C OK fails=0 recov=0
+16:52:04.654  [TEMP] obj=46.2C amb=42.5C OK fails=0 recov=0
+16:52:05.653  [TEMP] obj=44.4C amb=42.5C OK fails=0 recov=0
+16:52:06.652  [TEMP] obj=44.1C amb=42.6C OK fails=0 recov=0
+16:52:07.659  [TEMP] obj=45.0C amb=42.6C OK fails=0 recov=0
+16:52:08.653  [TEMP] obj=45.8C amb=42.7C OK fails=0 recov=0
+16:52:09.659  [TEMP] obj=45.5C amb=42.8C OK fails=0 recov=0
+16:52:10.658  [TEMP] obj=45.7C amb=42.8C OK fails=0 recov=0
+16:52:11.661  [TEMP] obj=47.3C amb=42.9C OK fails=0 recov=0
+16:52:12.660  [TEMP] obj=47.5C amb=43.0C OK fails=0 recov=0
+16:52:13.657  [TEMP] obj=46.6C amb=43.0C OK fails=0 recov=0
+16:52:14.654  [TEMP] obj=45.5C amb=43.1C OK fails=0 recov=0
+16:52:15.659  [TEMP] obj=44.4C amb=43.1C OK fails=0 recov=0
+16:52:16.648  [TEMP] obj=47.5C amb=43.2C OK fails=0 recov=0
+16:52:17.651  [TEMP] obj=46.3C amb=43.2C OK fails=0 recov=0
+16:52:18.660  [TEMP] obj=48.4C amb=43.3C OK fails=0 recov=0
+16:52:19.659  [TEMP] obj=46.7C amb=43.4C OK fails=0 recov=0
+16:52:20.653  [TEMP] obj=45.8C amb=43.5C OK fails=0 recov=0
+16:52:21.647  [TEMP] obj=45.1C amb=43.5C OK fails=0 recov=0
+16:52:22.647  [TEMP] obj=47.0C amb=43.6C OK fails=0 recov=0
+16:52:23.654  [TEMP] obj=47.2C amb=43.6C OK fails=0 recov=0
+16:52:24.658  [TEMP] obj=45.8C amb=43.7C OK fails=0 recov=0
+16:52:25.654  [TEMP] obj=44.8C amb=43.7C OK fails=0 recov=0
+16:52:26.659  [TEMP] obj=46.7C amb=43.8C OK fails=0 recov=0
+16:52:27.658  [TEMP] obj=45.8C amb=43.8C OK fails=0 recov=0
+16:52:28.659  [TEMP] obj=47.6C amb=43.9C OK fails=0 recov=0
+16:52:29.649  [TEMP] obj=45.7C amb=43.9C OK fails=0 recov=0
+16:52:30.659  [TEMP] obj=47.8C amb=44.0C OK fails=0 recov=0
+16:52:31.652  [TEMP] obj=46.4C amb=44.1C OK fails=0 recov=0
+16:52:32.652  [TEMP] obj=47.2C amb=44.1C OK fails=0 recov=0
+16:52:33.659  [TEMP] obj=50.6C amb=44.2C OK fails=0 recov=0
+16:52:34.659  [TEMP] obj=52.2C amb=44.3C OK fails=0 recov=0
+16:52:35.660  [TEMP] obj=48.4C amb=44.4C OK fails=0 recov=0
+16:52:36.651  [TEMP] obj=46.0C amb=44.5C OK fails=0 recov=0
+16:52:37.644  [TEMP] obj=45.3C amb=44.5C OK fails=0 recov=0
+16:52:38.660  [TEMP] obj=46.0C amb=44.6C OK fails=0 recov=0
+16:52:39.658  [TEMP] obj=46.5C amb=44.6C OK fails=0 recov=0
+16:52:40.653  [TEMP] obj=46.3C amb=44.7C OK fails=0 recov=0
+16:52:41.658  [TEMP] obj=47.6C amb=44.8C OK fails=0 recov=0
+16:52:42.252  [Joystick Input] UP -> Resume requested.
+16:52:42.273  [SM State Transition] -> STATION MVG
+16:52:42.275  [SM] Resuming interrupted operation.
+16:52:42.526  [Sensor] Station Notch #1 detected at pos -16432
+16:52:42.532  [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -16432
+16:52:42.536  [SM State Transition] -> STATION STP
+16:52:42.542  [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:52:42.542  [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+16:52:42.560  [TX -> Pi Live Progress] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":50.0}
+16:52:42.560  [Lid] Moving to absolute position: -10550 steps
+16:52:42.655  [TEMP] obj=50.2C amb=44.8C OK fails=0 recov=0
+16:52:43.652  [TEMP] obj=45.3C amb=44.9C OK fails=0 recov=0
+16:52:44.655  [TEMP] obj=44.6C amb=45.0C OK fails=0 recov=0
+16:52:45.090  [Lid] Position arrived: -10550
+16:52:45.095  [SM State Transition] -> TEMP CHECK
+16:52:45.101  [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+16:52:45.200  [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 45.0 C < 135 C) -> retrying in 1 s
+16:52:45.656  [TEMP] obj=44.3C amb=45.0C OK fails=0 recov=0
+16:52:46.199  [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 44.0 C < 135 C) -> retrying in 1 s
+16:52:46.656  [TEMP] obj=46.7C amb=45.0C OK fails=0 recov=0
+16:52:47.206  [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 44.8 C < 135 C) -> retrying in 1 s
+16:52:47.654  [TEMP] obj=43.9C amb=45.0C OK fails=0 recov=0
+16:52:48.200  [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 43.5 C < 135 C)
+16:52:48.215  [SM Step 4: TEMP_CHECK] Pan below minimum (43.5 C < 135 C) -> skipping pour
+16:52:48.217  [Dwell Step 6] Locking all stations for 25000 ms cook window...
+16:52:48.655  [TEMP] obj=43.7C amb=45.1C OK fails=0 recov=0
+16:52:49.654  [TEMP] obj=43.8C amb=45.1C OK fails=0 recov=0
+16:52:50.658  [TEMP] obj=43.4C amb=45.2C OK fails=0 recov=0
+16:52:51.658  [TEMP] obj=43.6C amb=45.2C OK fails=0 recov=0
+16:52:52.657  [TEMP] obj=43.8C amb=45.2C OK fails=0 recov=0
+16:52:53.659  [TEMP] obj=44.0C amb=45.3C OK fails=0 recov=0
+16:52:54.649  [TEMP] obj=43.7C amb=45.4C OK fails=0 recov=0
+16:52:55.658  [TEMP] obj=43.1C amb=45.4C OK fails=0 recov=0
+16:52:56.658  [TEMP] obj=42.8C amb=45.4C OK fails=0 recov=0
+16:52:57.659  [TEMP] obj=42.6C amb=45.5C OK fails=0 recov=0
+16:52:58.658  [TEMP] obj=42.5C amb=45.5C OK fails=0 recov=0
+16:52:59.660  [TEMP] obj=42.7C amb=45.5C OK fails=0 recov=0
+16:53:00.649  [TEMP] obj=42.4C amb=45.6C OK fails=0 recov=0
+16:53:01.654  [TEMP] obj=42.5C amb=45.6C OK fails=0 recov=0
+16:53:02.651  [TEMP] obj=42.4C amb=45.6C OK fails=0 recov=0
+16:53:03.647  [TEMP] obj=42.6C amb=45.7C OK fails=0 recov=0
+16:53:04.647  [TEMP] obj=42.7C amb=45.7C OK fails=0 recov=0
+16:53:05.657  [TEMP] obj=42.8C amb=45.8C OK fails=0 recov=0
+16:53:06.653  [TEMP] obj=42.4C amb=45.8C OK fails=0 recov=0
+16:53:07.654  [TEMP] obj=42.5C amb=45.8C OK fails=0 recov=0
+16:53:08.654  [TEMP] obj=42.1C amb=45.8C OK fails=0 recov=0
+16:53:09.658  [TEMP] obj=42.1C amb=45.9C OK fails=0 recov=0
+16:53:10.103  [Lid] Moving to absolute position: -8000 steps
+16:53:10.651  [TEMP] obj=42.0C amb=45.9C OK fails=0 recov=0
+16:53:11.658  [TEMP] obj=42.1C amb=46.0C OK fails=0 recov=0
+16:53:12.651  [Lid] Position arrived: -8000
+16:53:12.655  [SM State Transition] -> STATION MVG
+16:53:12.658  [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:53:12.658  [TEMP] obj=42.4C amb=46.0C OK fails=0 recov=0
+16:53:13.658  [TEMP] obj=46.6C amb=46.0C OK fails=0 recov=0
+16:53:14.655  [TEMP] obj=69.2C amb=46.0C OK fails=0 recov=0
+16:53:15.650  [TEMP] obj=131.5C amb=46.1C OK fails=0 recov=0
+16:53:16.658  [TEMP] obj=185.0C amb=46.1C OK fails=0 recov=0
+16:53:17.512  [Sensor] Station Notch #1 detected at pos -19227
+16:53:17.518  [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19227
+16:53:17.518  [SM State Transition] -> STATION STP
+16:53:17.518  [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:53:17.533  [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+16:53:17.539  [TX -> Pi Live Progress] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":193.8}
+16:53:17.539  [Lid] Moving to absolute position: -10550 steps
+16:53:17.646  [TEMP] obj=189.9C amb=46.2C OK fails=0 recov=0
+16:53:18.660  [TEMP] obj=189.3C amb=46.3C OK fails=0 recov=0
+16:53:19.651  [TEMP] obj=188.0C amb=46.3C OK fails=0 recov=0
+16:53:20.073  [Lid] Position arrived: -10550
+16:53:20.073  [SM State Transition] -> TEMP CHECK
+16:53:20.073  [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+16:53:20.189  [SM Step 4: TEMP_CHECK] Attempt 1/4: Live Temp = 187.4 C
+16:53:20.189  [SM Step 4: TEMP_CHECK] Pan temp (187.4 C) > 145 C -> Starting forced air cooling (budget 9890 ms)...
+16:53:20.652  [TEMP] obj=187.3C amb=46.4C OK fails=0 recov=0
+16:53:20.700  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 187.3 C (Target <= 145 C)
+16:53:21.199  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 186.8 C (Target <= 145 C)
+16:53:21.650  [TEMP] obj=186.2C amb=46.5C OK fails=0 recov=0
+16:53:21.699  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 186.2 C (Target <= 145 C)
+16:53:22.198  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 185.9 C (Target <= 145 C)
+16:53:22.645  [TEMP] obj=185.6C amb=46.5C OK fails=0 recov=0
+16:53:22.703  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 185.6 C (Target <= 145 C)
+16:53:23.208  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 185.6 C (Target <= 145 C)
+16:53:23.656  [TEMP] obj=185.0C amb=46.6C OK fails=0 recov=0
+16:53:23.708  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 185.0 C (Target <= 145 C)
+16:53:24.210  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 184.5 C (Target <= 145 C)
+16:53:24.657  [TEMP] obj=184.2C amb=46.7C OK fails=0 recov=0
+16:53:24.712  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 184.2 C (Target <= 145 C)
+16:53:25.209  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 183.8 C (Target <= 145 C)
+16:53:25.658  [TEMP] obj=183.6C amb=46.8C OK fails=0 recov=0
+16:53:25.701  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 183.6 C (Target <= 145 C)
+16:53:26.205  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 183.0 C (Target <= 145 C)
+16:53:26.654  [TEMP] obj=182.6C amb=46.9C OK fails=0 recov=0
+16:53:26.714  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 182.6 C (Target <= 145 C)
+16:53:27.213  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 181.9 C (Target <= 145 C)
+16:53:27.645  [TEMP] obj=181.5C amb=46.9C OK fails=0 recov=0
+16:53:27.711  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 181.5 C (Target <= 145 C)
+16:53:28.219  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 181.0 C (Target <= 145 C)
+16:53:28.651  [TEMP] obj=180.6C amb=47.0C OK fails=0 recov=0
+16:53:28.716  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 180.6 C (Target <= 145 C)
+16:53:29.219  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 180.5 C (Target <= 145 C)
+16:53:29.650  [TEMP] obj=179.8C amb=47.0C OK fails=0 recov=0
+16:53:29.719  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 179.8 C (Target <= 145 C)
+16:53:30.221  [SM Step 4: TEMP_CHECK] Air Relay ACTIVE (GPIO 40 = HIGH) | Live Temp = 179.2 C (Target <= 145 C)
+16:53:30.230  [SM Step 4: TEMP_CHECK] Cooldown BUDGET: 10020 ms used, pan still 179.2 C > 145 C -> Air Relay OFF, pouring to hold cycle time.
+16:53:30.230  [SM State Transition] -> RELAY SEQ
+16:53:30.247  [SM Step 5A: RELAY_SEQUENCE] Firing cleaning air, batter feed, and release relays...
+16:53:30.247  [UART RX RAW] 
+16:53:30.247  [UART RX Error] JSON Parse Error: EmptyInput
+16:53:30.291  [UART RX RAW] ���������������~o�|��_��/�xh�
+16:53:30.295  [UART RX Error] JSON Parse Error: InvalidInput
+16:53:30.655  [TEMP] obj=178.6C amb=47.1C OK fails=0 recov=0
+16:53:31.657  [TEMP] obj=178.6C amb=47.2C OK fails=0 recov=0
+16:53:32.657  [TEMP] obj=177.3C amb=47.2C OK fails=0 recov=0
+16:53:33.261  [UART RX RAW] 
+16:53:33.262  [UART RX Error] JSON Parse Error: EmptyInput
+16:53:33.310  [UART RX RAW] ���������������}��y������������������~����u��__��=���? 
+16:53:33.315  [UART RX Error] JSON Parse Error: InvalidInput
+16:53:33.655  [TEMP] obj=176.6C amb=47.3C OK fails=0 recov=0
+16:53:34.659  [TEMP] obj=175.9C amb=47.4C OK fails=0 recov=0
+16:53:35.551  [UART RX RAW] 
+16:53:35.551  [UART RX Error] JSON Parse Error: EmptyInput
+16:53:35.597  [UART RX RAW] �������߿��55Cӧ@YA�( �l
+16:53:35.604  [UART RX Error] JSON Parse Error: InvalidInput
+16:53:35.657  [TEMP] obj=174.9C amb=47.5C OK fails=0 recov=0
+16:53:36.538  [SM Step 5A: RELAY_SEQUENCE] Relays sequence finished.
+16:53:36.542  [SM State Transition] -> SPREAD MVG
+16:53:36.551  [SM Step 5B: SPREAD_MOVING] Starting 1 CW + 1 CCW sweep. Temp before pour = 174.3 C
+16:53:36.551  [Spread Cycle 1] Running Clockwise (CW) pour pass...
+16:53:36.551  [UART RX RAW] 
+16:53:36.551  [UART RX Error] JSON Parse Error: InvalidInput
+16:53:36.602  [UART RX RAW] ���������-X�Oy|�(������������������������������������A�
+16:53:36.602  [UART RX Error] JSON Parse Error: InvalidInput
+16:53:36.658  [TEMP] obj=174.3C amb=47.5C OK fails=0 recov=0
+16:53:37.656  [TEMP] obj=165.5C amb=47.5C OK fails=0 recov=0
+16:53:38.650  [TEMP] obj=172.5C amb=47.6C OK fails=0 recov=0
+16:53:39.650  [TEMP] obj=161.3C amb=47.7C OK fails=0 recov=0
+16:53:40.649  [TEMP] obj=176.3C amb=47.8C OK fails=0 recov=0
+16:53:40.904  [Sensor] Spread Trigger #1 detected at pos 7410
+16:53:40.917  [Spread Cycle 1] CW Sensor Detected at step 7410 -> Sweep 1 complete!
+16:53:41.020  [Spread Cycle 2] Running Counter-Clockwise (CCW) return pass...
+16:53:41.020  [Spread Cycle 2] CCW plunger PWM = 94 (CW 124 - drop 30)
+16:53:41.650  [TEMP] obj=174.5C amb=47.9C OK fails=0 recov=0
+16:53:42.654  [TEMP] obj=164.6C amb=47.9C OK fails=0 recov=0
+16:53:43.657  [TEMP] obj=167.9C amb=48.0C OK fails=0 recov=0
+16:53:44.657  [TEMP] obj=164.5C amb=48.0C OK fails=0 recov=0
+16:53:45.326  [Sensor] Spread Trigger #1 detected at pos -7338
+16:53:45.380  [Spread Cycle 2] CCW Sensor Detected at step -7338 -> Sweep 2 complete!
+16:53:45.439  [POUR RESULT] ⚠️ Temperature drop not met (8.9 C < 15.0 C) | Queue [0, 0, 0]
+16:53:45.455  [TX -> Pi Live Progress] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":165.4}
+16:53:45.457  [SM State Transition] -> SPREAD STP
+16:53:45.460  [Dwell Step 6] Locking all stations for 25000 ms cook window...
+16:53:45.460  [Lid] Moving to absolute position: -8000 steps
+16:53:45.647  [TEMP] obj=166.7C amb=48.1C OK fails=0 recov=0
+16:53:46.655  [TEMP] obj=166.5C amb=48.2C OK fails=0 recov=0
+16:53:47.656  [TEMP] obj=166.0C amb=48.2C OK fails=0 recov=0
+16:53:47.990  [Lid] Position arrived: -8000
+16:53:47.990  [SM State Transition] -> STATION MVG
+16:53:47.990  [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:53:48.656  [TEMP] obj=163.1C amb=48.3C OK fails=0 recov=0
+16:53:49.656  [TEMP] obj=141.0C amb=48.4C OK fails=0 recov=0
+16:53:50.657  [TEMP] obj=95.9C amb=48.5C OK fails=0 recov=0
+16:53:51.658  [TEMP] obj=54.6C amb=48.5C OK fails=0 recov=0
+16:53:52.657  [TEMP] obj=41.3C amb=48.5C OK fails=0 recov=0
+16:53:52.842  [Sensor] Station Notch #1 detected at pos -19155
+16:53:52.847  [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19155
+16:53:52.847  [SM State Transition] -> STATION STP
+16:53:52.858  [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:53:52.860  [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+16:53:52.874  [TX -> Pi Live Progress] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":41.3}
+16:53:52.874  [Lid] Moving to absolute position: -10550 steps
+16:53:53.655  [TEMP] obj=40.5C amb=48.5C OK fails=0 recov=0
+16:53:54.657  [TEMP] obj=39.7C amb=48.6C OK fails=0 recov=0
+16:53:55.408  [Lid] Position arrived: -10550
+16:53:55.414  [SM State Transition] -> TEMP CHECK
+16:53:55.415  [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+16:53:55.656  [TEMP] obj=39.9C amb=48.6C OK fails=0 recov=0
+16:53:55.672  [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 39.9 C < 135 C) -> retrying in 1 s
+16:53:56.656  [TEMP] obj=40.0C amb=48.6C OK fails=0 recov=0
+16:53:56.672  [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 40.0 C < 135 C) -> retrying in 1 s
+16:53:57.655  [TEMP] obj=40.0C amb=48.7C OK fails=0 recov=0
+16:53:57.672  [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 40.0 C < 135 C) -> retrying in 1 s
+16:53:58.657  [TEMP] obj=40.0C amb=48.7C OK fails=0 recov=0
+16:53:58.676  [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 40.0 C < 135 C)
+16:53:58.681  [SM Step 4: TEMP_CHECK] Pan below minimum (40.0 C < 135 C) -> skipping pour
+16:53:58.683  [Dwell Step 6] Locking all stations for 25000 ms cook window...
+16:53:59.656  [TEMP] obj=39.7C amb=48.7C OK fails=0 recov=0
+16:54:00.657  [TEMP] obj=39.1C amb=48.8C OK fails=0 recov=0
+16:54:01.657  [TEMP] obj=38.8C amb=48.8C OK fails=0 recov=0
+16:54:02.657  [TEMP] obj=38.7C amb=48.8C OK fails=0 recov=0
+16:54:03.658  [TEMP] obj=38.8C amb=48.8C OK fails=0 recov=0
+16:54:04.656  [TEMP] obj=38.5C amb=48.8C OK fails=0 recov=0
+16:54:05.656  [TEMP] obj=38.3C amb=48.8C OK fails=0 recov=0
+16:54:06.654  [TEMP] obj=38.5C amb=48.8C OK fails=0 recov=0
+16:54:07.648  [TEMP] obj=37.4C amb=48.8C OK fails=0 recov=0
+16:54:08.656  [TEMP] obj=37.3C amb=48.9C OK fails=0 recov=0
+16:54:09.656  [TEMP] obj=37.5C amb=48.8C OK fails=0 recov=0
+16:54:10.648  [TEMP] obj=37.8C amb=48.9C OK fails=0 recov=0
+16:54:11.649  [TEMP] obj=37.9C amb=48.9C OK fails=0 recov=0
+16:54:12.653  [TEMP] obj=37.8C amb=48.9C OK fails=0 recov=0
+16:54:13.657  [TEMP] obj=37.8C amb=48.9C OK fails=0 recov=0
+16:54:14.656  [TEMP] obj=37.3C amb=48.9C OK fails=0 recov=0
+16:54:15.652  [TEMP] obj=37.2C amb=48.9C OK fails=0 recov=0
+16:54:16.647  [TEMP] obj=37.4C amb=48.9C OK fails=0 recov=0
+16:54:17.644  [TEMP] obj=37.0C amb=48.9C OK fails=0 recov=0
+16:54:18.657  [TEMP] obj=37.5C amb=48.9C OK fails=0 recov=0
+16:54:19.644  [TEMP] obj=37.4C amb=48.9C OK fails=0 recov=0
+16:54:20.465  [Lid] Moving to absolute position: -8000 steps
+16:54:20.657  [TEMP] obj=37.5C amb=48.9C OK fails=0 recov=0
+16:54:21.653  [TEMP] obj=37.2C amb=48.9C OK fails=0 recov=0
+16:54:22.651  [TEMP] obj=37.0C amb=48.9C OK fails=0 recov=0
+16:54:23.007  [Lid] Position arrived: -8000
+16:54:23.019  [SM State Transition] -> STATION MVG
+16:54:23.025  [SM Step 1: STATION_MOVING] Rotating carousel stepper...
+16:54:23.657  [TEMP] obj=36.9C amb=48.9C OK fails=0 recov=0
+16:54:24.652  [TEMP] obj=36.9C amb=48.9C OK fails=0 recov=0
+16:54:25.654  [TEMP] obj=37.7C amb=48.8C OK fails=0 recov=0
+16:54:26.655  [TEMP] obj=36.7C amb=48.9C OK fails=0 recov=0
+16:54:27.648  [TEMP] obj=35.1C amb=48.8C OK fails=0 recov=0
+16:54:27.861  [Sensor] Station Notch #1 detected at pos -19141
+16:54:27.867  [SM Step 1: STATION_MOVING] Stopped at notch 1/1! Pos = -19141
+16:54:27.872  [SM State Transition] -> STATION STP
+16:54:27.878  [SM Step 2: STATION_STOPPED] Settling carousel at notch...
+16:54:27.881  [CAROUSEL QUEUE SHIFT] S1:0 | S2:0 | S3:0 | Exiting S3 to S4:0
+16:54:27.895  [TX -> Pi Live Progress] {"type":"telemetry","order_id":97,"status":"PROCESSING","completed":0,"target":15,"percentage":0,"temp":35.1}
+16:54:27.895  [Lid] Moving to absolute position: -10550 steps
+16:54:28.654  [TEMP] obj=35.1C amb=48.8C OK fails=0 recov=0
+16:54:29.652  [TEMP] obj=35.3C amb=48.8C OK fails=0 recov=0
+16:54:30.429  [Lid] Position arrived: -10550
+16:54:30.429  [SM State Transition] -> TEMP CHECK
+16:54:30.429  [SM Step 4: TEMP_CHECK] Temperature Check ENABLED (Min: 135 C | Max: 145 C)
+16:54:30.654  [TEMP] obj=35.0C amb=48.8C OK fails=0 recov=0
+16:54:30.686  [SM Step 4: TEMP_CHECK] Attempt 1/4 not usable (COLD, 35.0 C < 135 C) -> retrying in 1 s
+16:54:31.650  [TEMP] obj=35.1C amb=48.8C OK fails=0 recov=0
+16:54:31.687  [SM Step 4: TEMP_CHECK] Attempt 2/4 not usable (COLD, 35.1 C < 135 C) -> retrying in 1 s
+16:54:32.653  [TEMP] obj=35.0C amb=48.8C OK fails=0 recov=0
+16:54:32.691  [SM Step 4: TEMP_CHECK] Attempt 3/4 not usable (COLD, 35.0 C < 135 C) -> retrying in 1 s
+16:54:33.656  [TEMP] obj=34.6C amb=48.7C OK fails=0 recov=0
+16:54:33.695  [SM Step 4: TEMP_CHECK] Attempt 4/4 not usable (COLD, 34.6 C < 135 C)
+16:54:33.695  [SM Step 4: TEMP_CHECK] Pan below minimum (34.6 C < 135 C) -> skipping pour
+16:54:33.702  [Dwell Step 6] Locking all stations for 25000 ms cook window...
+16:54:34.647  [TEMP] obj=35.0C amb=48.7C OK fails=0 recov=0
+16:54:35.643  [TEMP] obj=34.8C amb=48.7C OK fails=0 recov=0
+16:54:36.644  [TEMP] obj=34.8C amb=48.7C OK fails=0 recov=0
+16:54:37.655  [TEMP] obj=34.8C amb=48.7C OK fails=0 recov=0
+16:54:38.655  [TEMP] obj=34.7C amb=48.6C OK fails=0 recov=0
+16:54:39.657  [TEMP] obj=34.9C amb=48.6C OK fails=0 recov=0
+16:54:40.649  [TEMP] obj=34.9C amb=48.6C OK fails=0 recov=0
+16:54:41.654  [TEMP] obj=35.0C amb=48.6C OK fails=0 recov=0
+16:54:42.652  [TEMP] obj=34.8C amb=48.6C OK fails=0 recov=0
+16:54:43.656  [TEMP] obj=34.8C amb=48.6C OK fails=0 recov=0
+16:54:44.651  [TEMP] obj=34.8C amb=48.5C OK fails=0 recov=0
+16:54:45.515  [Joystick Input] DOWN sampled at 345786 ms -> Pause requested.
+16:54:45.530  [SM] Pause response began 10 ms after joystick sample; outputs off and axis stopping started.
+16:54:45.530  [SM State Transition] -> PAUSED
+16:54:45.535  [SM] Machine PAUSED - waiting for joystick UP.
+16:54:45.656  [TEMP] obj=34.5C amb=48.5C OK fails=0 recov=0
+16:54:46.655  [TEMP] obj=34.5C amb=48.5C OK fails=0 recov=0
+16:54:47.654  [TEMP] obj=34.5C amb=48.5C OK fails=0 recov=0
+16:54:48.654  [TEMP] obj=34.3C amb=48.4C OK fails=0 recov=0
+16:54:49.645  [TEMP] obj=34.1C amb=48.4C OK fails=0 recov=0
+16:54:50.651  [TEMP] obj=34.2C amb=48.4C OK fails=0 recov=0
+16:54:51.656  [TEMP] obj=34.2C amb=48.4C OK fails=0 recov=0
+16:54:52.656  [TEMP] obj=34.3C amb=48.3C OK fails=0 recov=0
+16:54:53.656  [TEMP] obj=33.6C amb=48.3C OK fails=0 recov=0
+16:54:54.655  [TEMP] obj=33.5C amb=48.2C OK fails=0 recov=0
+16:54:55.648  [TEMP] obj=33.6C amb=48.2C OK fails=0 recov=0
+16:54:56.655  [TEMP] obj=33.6C amb=48.2C OK fails=0 recov=0
+16:54:57.644  [TEMP] obj=33.8C amb=48.2C OK fails=0 recov=0
+16:54:58.646  [TEMP] obj=33.7C amb=48.1C OK fails=0 recov=0
+16:54:59.655  [TEMP] obj=34.0C amb=48.1C OK fails=0 recov=0
+16:55:00.651  [TEMP] obj=33.8C amb=48.0C OK fails=0 recov=0
+16:55:01.647  [TEMP] obj=33.9C amb=48.0C OK fails=0 recov=0
+16:55:02.655  [TEMP] obj=33.8C amb=48.0C OK fails=0 recov=0
+16:55:03.648  [TEMP] obj=33.9C amb=48.0C OK fails=0 recov=0
+16:55:04.646  [TEMP] obj=34.0C amb=47.9C OK fails=0 recov=0
+16:55:05.656  [TEMP] obj=33.9C amb=47.9C OK fails=0 recov=0
+16:55:06.656  [TEMP] obj=34.0C amb=47.9C OK fails=0 recov=0
+16:55:07.654  [TEMP] obj=33.8C amb=47.8C OK fails=0 recov=0
+16:55:08.654  [TEMP] obj=33.5C amb=47.8C OK fails=0 recov=0
+16:55:09.653  [TEMP] obj=33.5C amb=47.8C OK fails=0 recov=0
+16:55:10.653  [TEMP] obj=33.0C amb=47.7C OK fails=0 recov=0
+16:55:11.655  [TEMP] obj=33.2C amb=47.7C OK fails=0 recov=0
+16:55:12.655  [TEMP] obj=33.1C amb=47.6C OK fails=0 recov=0
+16:55:13.654  [TEMP] obj=33.2C amb=47.6C OK fails=0 recov=0
+16:55:14.657  [TEMP] obj=33.5C amb=47.6C OK fails=0 recov=0
+16:55:15.656  [TEMP] obj=33.3C amb=47.5C OK fails=0 recov=0
+16:55:16.655  [TEMP] obj=33.5C amb=47.5C OK fails=0 recov=0
+16:55:17.654  [TEMP] obj=33.2C amb=47.5C OK fails=0 recov=0
+16:55:18.648  [TEMP] obj=33.2C amb=47.4C OK fails=0 recov=0
+16:55:19.647  [TEMP] obj=33.1C amb=47.4C OK fails=0 recov=0
+16:55:20.655  [TEMP] obj=33.1C amb=47.3C OK fails=0 recov=0
+16:55:21.649  [TEMP] obj=33.5C amb=47.3C OK fails=0 recov=0
+16:55:22.651  [TEMP] obj=33.6C amb=47.3C OK fails=0 recov=0
+16:55:23.656  [TEMP] obj=33.5C amb=47.3C OK fails=0 recov=0
+16:55:24.653  [TEMP] obj=33.5C amb=47.2C OK fails=0 recov=0
+16:55:25.651  [TEMP] obj=33.5C amb=47.2C OK fails=0 recov=0
+16:55:26.647  [TEMP] obj=33.5C amb=47.1C OK fails=0 recov=0
+16:55:27.649  [TEMP] obj=33.7C amb=47.1C OK fails=0 recov=0
+16:55:28.648  [TEMP] obj=33.3C amb=47.1C OK fails=0 recov=0
+16:55:29.654  [TEMP] obj=33.2C amb=47.0C OK fails=0 recov=0
+16:55:30.648  [TEMP] obj=33.3C amb=47.0C OK fails=0 recov=0
+16:55:31.648  [TEMP] obj=33.2C amb=47.0C OK fails=0 recov=0
+16:55:32.654  [TEMP] obj=33.1C amb=46.9C OK fails=0 recov=0
+16:55:33.649  [TEMP] obj=33.0C amb=46.9C OK fails=0 recov=0
+16:55:34.645  [TEMP] obj=33.3C amb=46.8C OK fails=0 recov=0
+16:55:35.653  [TEMP] obj=33.3C amb=46.8C OK fails=0 recov=0
+16:55:36.647  [TEMP] obj=33.3C amb=46.8C OK fails=0 recov=0
+16:55:37.655  [TEMP] obj=33.2C amb=46.7C OK fails=0 recov=0
+16:55:38.654  [TEMP] obj=33.1C amb=46.7C OK fails=0 recov=0
+16:55:39.648  [TEMP] obj=33.0C amb=46.6C OK fails=0 recov=0
+16:55:40.640  [TEMP] obj=33.2C amb=46.6C OK fails=0 recov=0
+16:55:41.648  [TEMP] obj=33.1C amb=46.5C OK fails=0 recov=0
+16:55:42.642  [TEMP] obj=32.8C amb=46.5C OK fails=0 recov=0
+16:55:43.654  [TEMP] obj=33.0C amb=46.5C OK fails=0 recov=0
+16:55:44.648  [TEMP] obj=33.0C amb=46.4C OK fails=0 recov=0
+16:55:45.647  [TEMP] obj=33.2C amb=46.4C OK fails=0 recov=0
+16:55:46.654  [TEMP] obj=33.2C amb=46.4C OK fails=0 recov=0
+16:55:47.646  [TEMP] obj=33.0C amb=46.3C OK fails=0 recov=0
+16:55:48.640  [TEMP] obj=33.1C amb=46.2C OK fails=0 recov=0
+16:55:49.648  [TEMP] obj=32.8C amb=46.2C OK fails=0 recov=0
+16:55:50.646  [TEMP] obj=32.8C amb=46.1C OK fails=0 recov=0
+16:55:51.651  [TEMP] obj=32.6C amb=46.1C OK fails=0 recov=0
+16:55:52.652  [TEMP] obj=32.5C amb=46.1C OK fails=0 recov=0
+16:55:53.646  [TEMP] obj=32.8C amb=46.0C OK fails=0 recov=0
+16:55:54.639  [TEMP] obj=33.0C amb=46.0C OK fails=0 recov=0
+16:55:55.652  [TEMP] obj=32.8C amb=46.0C OK fails=0 recov=0
+16:55:56.641  [TEMP] obj=32.9C amb=45.9C OK fails=0 recov=0
+16:55:57.654  [TEMP] obj=33.0C amb=45.8C OK fails=0 recov=0
+16:55:58.651  [TEMP] obj=32.5C amb=45.8C OK fails=0 recov=0
+16:55:59.650  [TEMP] obj=32.8C amb=45.8C OK fails=0 recov=0
+16:56:00.644  [TEMP] obj=32.6C amb=45.7C OK fails=0 recov=0
+16:56:01.650  [TEMP] obj=32.8C amb=45.7C OK fails=0 recov=0
+16:56:02.644  [TEMP] obj=32.8C amb=45.6C OK fails=0 recov=0
+16:56:03.645  [TEMP] obj=32.5C amb=45.6C OK fails=0 recov=0
+16:56:04.653  [TEMP] obj=32.6C amb=45.6C OK fails=0 recov=0
+16:56:05.650  [TEMP] obj=32.9C amb=45.5C OK fails=0 recov=0
+16:56:06.645  [TEMP] obj=33.0C amb=45.5C OK fails=0 recov=0
+16:56:07.641  [TEMP] obj=33.0C amb=45.4C OK fails=0 recov=0
+16:56:08.655  [TEMP] obj=32.9C amb=45.4C OK fails=0 recov=0
+16:56:09.653  [TEMP] obj=33.0C amb=45.4C OK fails=0 recov=0
+16:56:10.649  [TEMP] obj=33.0C amb=45.3C OK fails=0 recov=0
+16:56:11.654  [TEMP] obj=33.0C amb=45.3C OK fails=0 recov=0
+16:56:12.653  [TEMP] obj=32.8C amb=45.3C OK fails=0 recov=0
+16:56:13.646  [TEMP] obj=32.9C amb=45.2C OK fails=0 recov=0
+16:56:14.640  [TEMP] obj=32.9C amb=45.2C OK fails=0 recov=0
+16:56:15.653  [TEMP] obj=32.8C amb=45.1C OK fails=0 recov=0
+16:56:16.654  [TEMP] obj=32.8C amb=45.1C OK fails=0 recov=0
+16:56:17.654  [TEMP] obj=32.9C amb=45.0C OK fails=0 recov=0
+16:56:18.648  [TEMP] obj=32.7C amb=45.0C OK fails=0 recov=0
+16:56:19.654  [TEMP] obj=32.5C amb=45.0C OK fails=0 recov=0
+16:56:20.651  [TEMP] obj=32.5C amb=44.9C OK fails=0 recov=0
+16:56:21.642  [TEMP] obj=32.8C amb=44.9C OK fails=0 recov=0
+16:56:22.654  [TEMP] obj=32.6C amb=44.8C OK fails=0 recov=0
+16:56:23.649  [TEMP] obj=32.5C amb=44.8C OK fails=0 recov=0
+16:56:24.652  [TEMP] obj=32.5C amb=44.7C OK fails=0 recov=0
+16:56:25.642  [TEMP] obj=32.7C amb=44.7C OK fails=0 recov=0
+16:56:26.653  [TEMP] obj=32.8C amb=44.7C OK fails=0 recov=0
+16:56:27.645  [TEMP] obj=32.9C amb=44.6C OK fails=0 recov=0
+16:56:28.654  [TEMP] obj=32.8C amb=44.6C OK fails=0 recov=0
+16:56:29.653  [TEMP] obj=32.9C amb=44.5C OK fails=0 recov=0
+16:56:30.645  [TEMP] obj=32.5C amb=44.5C OK fails=0 recov=0
+16:56:31.646  [TEMP] obj=32.5C amb=44.5C OK fails=0 recov=0
+16:56:32.654  [TEMP] obj=32.2C amb=44.4C OK fails=0 recov=0
+16:56:33.653  [TEMP] obj=32.3C amb=44.4C OK fails=0 recov=0
+16:56:34.646  [TEMP] obj=32.7C amb=44.3C OK fails=0 recov=0
+16:56:35.647  [TEMP] obj=32.5C amb=44.3C OK fails=0 recov=0
+16:56:36.654  [TEMP] obj=32.5C amb=44.2C OK fails=0 recov=0
+16:56:37.650  [TEMP] obj=32.6C amb=44.2C OK fails=0 recov=0
+16:56:38.645  [TEMP] obj=32.5C amb=44.1C OK fails=0 recov=0
+16:56:39.653  [TEMP] obj=32.6C amb=44.1C OK fails=0 recov=0
+16:56:40.652  [TEMP] obj=32.4C amb=44.0C OK fails=0 recov=0
+16:56:41.649  [TEMP] obj=32.2C amb=44.0C OK fails=0 recov=0
+16:56:42.641  [TEMP] obj=32.1C amb=44.0C OK fails=0 recov=0
+16:56:43.652  [TEMP] obj=32.2C amb=43.9C OK fails=0 recov=0
+16:56:44.651  [TEMP] obj=32.0C amb=43.9C OK fails=0 recov=0
+16:56:45.652  [TEMP] obj=32.0C amb=43.8C OK fails=0 recov=0
+16:56:46.652  [TEMP] obj=32.1C amb=43.8C OK fails=0 recov=0
+16:56:47.652  [TEMP] obj=32.0C amb=43.7C OK fails=0 recov=0
+16:56:48.647  [TEMP] obj=32.1C amb=43.7C OK fails=0 recov=0
+16:56:49.651  [TEMP] obj=32.2C amb=43.7C OK fails=0 recov=0
+16:56:50.650  [TEMP] obj=32.3C amb=43.7C OK fails=0 recov=0
+16:56:51.643  [TEMP] obj=32.0C amb=43.6C OK fails=0 recov=0
+16:56:52.652  [TEMP] obj=32.2C amb=43.6C OK fails=0 recov=0
+16:56:53.649  [TEMP] obj=32.2C amb=43.5C OK fails=0 recov=0
+16:56:54.639  [TEMP] obj=32.2C amb=43.5C OK fails=0 recov=0
+16:56:55.652  [TEMP] obj=32.3C amb=43.4C OK fails=0 recov=0
+16:56:56.650  [TEMP] obj=32.4C amb=43.5C OK fails=0 recov=0
+16:56:57.638  [TEMP] obj=32.3C amb=43.3C OK fails=0 recov=0
+16:56:58.651  [TEMP] obj=32.3C amb=43.3C OK fails=0 recov=0
+16:56:59.649  [TEMP] obj=32.6C amb=43.3C OK fails=0 recov=0
+16:57:00.638  [TEMP] obj=32.5C amb=43.2C OK fails=0 recov=0
+16:57:01.649  [TEMP] obj=32.2C amb=43.2C OK fails=0 recov=0
+16:57:02.648  [TEMP] obj=32.1C amb=43.1C OK fails=0 recov=0
+16:57:03.638  [TEMP] obj=32.2C amb=43.1C OK fails=0 recov=0
+16:57:04.652  [TEMP] obj=32.0C amb=43.1C OK fails=0 recov=0
+16:57:05.652  [TEMP] obj=32.2C amb=43.0C OK fails=0 recov=0
+16:57:06.640  [TEMP] obj=32.3C amb=43.0C OK fails=0 recov=0
+16:57:07.652  [TEMP] obj=32.3C amb=42.9C OK fails=0 recov=0
+16:57:08.647  [TEMP] obj=32.2C amb=42.9C OK fails=0 recov=0
+16:57:09.644  [TEMP] obj=32.3C amb=42.9C OK fails=0 recov=0
+16:57:10.652  [TEMP] obj=32.1C amb=42.8C OK fails=0 recov=0
+16:57:11.652  [TEMP] obj=32.2C amb=42.8C OK fails=0 recov=0
+16:57:12.652  [TEMP] obj=32.1C amb=42.7C OK fails=0 recov=0
+16:57:13.652  [TEMP] obj=32.4C amb=42.7C OK fails=0 recov=0
+16:57:14.641  [TEMP] obj=32.5C amb=42.6C OK fails=0 recov=0
+16:57:15.652  [TEMP] obj=32.5C amb=42.6C OK fails=0 recov=0
+16:57:16.651  [TEMP] obj=32.5C amb=42.6C OK fails=0 recov=0
+16:57:17.646  [TEMP] obj=32.4C amb=42.5C OK fails=0 recov=0
+16:57:18.652  [TEMP] obj=32.5C amb=42.5C OK fails=0 recov=0
+16:57:19.650  [TEMP] obj=32.5C amb=42.5C OK fails=0 recov=0
+16:57:20.640  [TEMP] obj=32.4C amb=42.4C OK fails=0 recov=0
+16:57:21.651  [TEMP] obj=32.2C amb=42.4C OK fails=0 recov=0
+16:57:22.647  [TEMP] obj=32.1C amb=42.3C OK fails=0 recov=0
+16:57:23.640  [TEMP] obj=32.1C amb=42.3C OK fails=0 recov=0
+16:57:24.652  [TEMP] obj=32.1C amb=42.3C OK fails=0 recov=0
+16:57:25.647  [TEMP] obj=32.0C amb=42.2C OK fails=0 recov=0
+16:57:26.647  [TEMP] obj=32.0C amb=42.2C OK fails=0 recov=0
+16:57:27.653  [TEMP] obj=32.0C amb=42.1C OK fails=0 recov=0
+16:57:28.649  [TEMP] obj=31.9C amb=42.1C OK fails=0 recov=0
+16:57:29.653  [TEMP] obj=32.1C amb=42.0C OK fails=0 recov=0
+16:57:30.648  [TEMP] obj=32.0C amb=42.0C OK fails=0 recov=0
+16:57:31.647  [TEMP] obj=31.8C amb=42.0C OK fails=0 recov=0
+16:57:32.641  [TEMP] obj=32.0C amb=41.9C OK fails=0 recov=0
+16:57:33.650  [TEMP] obj=32.0C amb=41.9C OK fails=0 recov=0
+16:57:34.642  [TEMP] obj=31.9C amb=41.8C OK fails=0 recov=0
+16:57:35.653  [TEMP] obj=32.1C amb=41.8C OK fails=0 recov=0
+16:57:36.651  [TEMP] obj=32.2C amb=41.8C OK fails=0 recov=0
+16:57:37.646  [TEMP] obj=32.2C amb=41.8C OK fails=0 recov=0
+16:57:38.641  [TEMP] obj=31.8C amb=41.7C OK fails=0 recov=0
+16:57:39.651  [TEMP] obj=31.8C amb=41.6C OK fails=0 recov=0
+16:57:40.651  [TEMP] obj=31.7C amb=41.6C OK fails=0 recov=0
+16:57:41.638  [TEMP] obj=31.8C amb=41.6C OK fails=0 recov=0
+16:57:42.650  [TEMP] obj=31.9C amb=41.5C OK fails=0 recov=0
+16:57:43.650  [TEMP] obj=31.8C amb=41.5C OK fails=0 recov=0
+16:57:44.639  [TEMP] obj=31.8C amb=41.5C OK fails=0 recov=0
+16:57:45.651  [TEMP] obj=32.0C amb=41.4C OK fails=0 recov=0
+16:57:46.650  [TEMP] obj=32.2C amb=41.4C OK fails=0 recov=0
+16:57:47.645  [TEMP] obj=32.1C amb=41.4C OK fails=0 recov=0
+16:57:48.650  [TEMP] obj=32.0C amb=41.3C OK fails=0 recov=0
+16:57:49.646  [TEMP] obj=31.8C amb=41.3C OK fails=0 recov=0
+16:57:50.645  [TEMP] obj=31.9C amb=41.2C OK fails=0 recov=0
+16:57:51.650  [TEMP] obj=31.9C amb=41.2C OK fails=0 recov=0
+16:57:52.645  [TEMP] obj=31.8C amb=41.2C OK fails=0 recov=0
+16:57:53.646  [TEMP] obj=31.9C amb=41.1C OK fails=0 recov=0
+16:57:54.640  [TEMP] obj=31.8C amb=41.1C OK fails=0 recov=0
+16:57:55.649  [TEMP] obj=31.9C amb=41.0C OK fails=0 recov=0
+16:57:56.653  [TEMP] obj=32.1C amb=41.0C OK fails=0 recov=0
+16:57:57.652  [TEMP] obj=32.0C amb=41.0C OK fails=0 recov=0
+16:57:58.640  [TEMP] obj=32.0C amb=40.9C OK fails=0 recov=0

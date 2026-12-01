@@ -33,7 +33,7 @@
 - [ ] 3.3 Rework `handleTempCheck` into the 4-attempt retry loop (design D5):
   - temp check OFF: proceed immediately, with no wait or retries;
   - attempt 1: wait up to 1 s for a valid snapshot with `seq` greater than the entry value;
-  - an attempt is not usable when the reading is invalid or below 135 °C; retry up to 3 more times, 1 s apart, each requiring a new `seq`, and log every failed attempt;
+  - an attempt is not usable when the reading is invalid or below 130 °C; retry up to 3 more times, 1 s apart, each requiring a new `seq`, and log every failed attempt;
   - first usable reading: continue to cooldown (above 145 °C) or the pour;
   - all 4 failed: log the last reason (sensor unavailable or below minimum), skip the pour, and continue without FAULT;
   - check `stopRequested()` every 50 ms during every wait.
@@ -58,6 +58,7 @@
 
   **Status: code implemented and builds; awaiting on-hardware verification.**
 - [x] 3.6 Update the `machine_task.cpp` file-header comments that describe MLX reads on Wire1, so they point at the background sensor task. Verify by reading the header.
+- [ ] 3.7 Set the production pan window to 130–145 °C (decided 2026-10-22): change `MIN_PAN_TEMP_C` to `130.0f`, and restore `MAX_PAN_TEMP_C` to `145.0f`. It is currently `200.0f` in the code, which disables production cooling. Remove the commented-out alternative line, and update comments and log strings that say 135. Verify the firmware builds, and on hardware that a pan at 130–134 °C is now poured while a pan above 145 °C triggers cooling.
 
 ## 4. Display
 
@@ -68,7 +69,7 @@
 - [ ] 5.1 Run a full order (at least 3 hoppers) with temp check ON and a healthy sensor. Confirm that:
   - the `[TEMP]` log runs at 1 Hz throughout;
   - the OLED temperature updates in every state;
-  - every pour happens with the pan between 135 °C and 145 °C;
+  - every pour happens with the pan between 130 °C and 145 °C;
   - pour verification logs real drops;
   - Pi telemetry `temp` values match the log;
   - stepper motion is not audibly or visibly different from the previous firmware.

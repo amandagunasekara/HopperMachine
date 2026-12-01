@@ -61,8 +61,8 @@
  * 2. Temperature Monitoring & Air Cooling:
  *    - Consumes the validated pan temperature published by TempSensorTask (Core 0),
  *      which is the sole owner of the MLX90614 / Wire1 bus (see temp_sensor.cpp).
- *    - Evaluates 135°C - 145°C temperature window, retrying invalid / too-cold readings[cite: 9].
- *    - Activates forced airflow cooling (PIN_RELAY_CLEAN) if pan temperature exceeds 145°C[cite: 9].
+ *    - Evaluates the MIN_PAN_TEMP_C - MAX_PAN_TEMP_C window, retrying invalid / too-cold readings[cite: 9].
+ *    - Activates forced airflow cooling (PIN_RELAY_CLEAN) above MAX_PAN_TEMP_C, bounded by the cycle window[cite: 9].
  *
  * 3. Sensor Debounce & Safety:
  *    - Evaluates Inductive Notch Sensors with startup step masks to prevent false triggers[cite: 9].
@@ -80,9 +80,12 @@
 
 #include "machine_task.h"
 #include "pause_control.h"
+#include "pan_temp_limits.h"
 #include "preheat_control.h"
 #include "maintenance_control.h"
 #include "oil_feed_control.h"
+#include "cooldown_budget.h"
+#include "quick_reorder.h"
 #include <AccelStepper.h>
 #include "temp_sensor.h"
 #include <EEPROM.h>
@@ -98,9 +101,7 @@ static const long POS_LIMIT_SWITCH = 0;      // Physical limit switch home (Top)
 static const long LID_OPEN         = -8000;  // Standby clearance height
 static const long LID_CLOSED       = -10550; // Sealed position on pan
 
-// Pan Temperature Window & TEMP_CHECK Retry Policy
-static const float    MIN_PAN_TEMP_C      = 135.0f;  // Below: too cold, retry then skip pour
-static const float    MAX_PAN_TEMP_C      = preheat_control::HOT_TEMP_C;  // Above: forced-air cooldown
+// Pan Temperature Window (MIN_PAN_TEMP_C / MAX_PAN_TEMP_C in pan_temp_limits.h) & TEMP_CHECK Retry Policy
 static const int      TEMP_CHECK_ATTEMPTS = 4;       // First attempt + 3 retries
 static const uint32_t TEMP_CHECK_RETRY_MS = 1000;    // Spacing between attempt starts
 static const uint32_t TEMP_FRESH_WAIT_MS  = 1000;    // Max wait for a new valid sample
@@ -140,12 +141,16 @@ static uint32_t activeElapsedSince(uint32_t startMs, uint32_t pauseTotalAtStart)
 
 static uint32_t plungerPwmDuty = 0;
 static uint32_t pausedAccumulatedMs = 0;
+static uint32_t stationNotchMs = 0;                 // millis() when Step 1 stopped at the notch
+static uint32_t pauseTotalAtStationNotch = 0;       // pausedAccumulatedMs at that moment
 static bool auxiliaryModeActive = false;
 static bool auxiliaryModeExitRequested = false;
 static bool auxiliaryModeHasPausedProduction = false;
 static bool restartAfterAuxiliaryModeRequested = false;
 static bool productionRestartRequested = false;
 static bool productionIsPreheating = false;
+static bool productionEnded = false;                // A production run has ended since boot
+static uint32_t productionEndMs = 0;                // millis() when it last ended
 static bool maintenanceSafetyPending = false;
 static maintenance_control::SpreadReference spreadReference;
 
@@ -160,12 +165,30 @@ struct PreheatSession {
     bool coldPanRoutingActive = false;
     bool routesAdvanced = false;        // Routes stepped for an advance that has not completed
     uint32_t maintenanceNotches = 0;    // Notches stopped at by maintenance since the pause
+    uint32_t activeStartMs = 0;         // Session clock: active (unpaused) ms since this
+    uint32_t pauseBaseline = 0;         //   start, via activeElapsedSince()
+    uint32_t readAtMs[preheat_control::PAN_COUNT] = {};   // Session time of last settled visit
+    float visitTemp[preheat_control::PAN_COUNT] = {};     // Reading at that visit
+    bool visitKnown[preheat_control::PAN_COUNT] = {};
+    float rateCps[preheat_control::PAN_COUNT] = {
+        preheat_control::DEFAULT_RATE_CPS, preheat_control::DEFAULT_RATE_CPS,
+        preheat_control::DEFAULT_RATE_CPS, preheat_control::DEFAULT_RATE_CPS};
+    uint32_t lastMoveMs = preheat_control::DEFAULT_MOVE_MS;  // Active time of the last advance
+    uint32_t holdCount = 0;
 };
 static PreheatSession preheatSession;
 
 static void writePlungerPwm(uint32_t duty) {
     plungerPwmDuty = duty;
     ledcWrite(LEDC_CHANNEL, duty);
+}
+
+// Ends the OLED cycle countdown; the row shows "--" until the next window.
+static void clearCycleWindow() {
+    if (xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10)) != pdTRUE) return;
+    g_shared.cycleWindowMs = 0;
+    g_shared.cyclePaused   = false;
+    xSemaphoreGive(g_sharedMutex);
 }
 
 static uint32_t activeElapsedSince(uint32_t startMs, uint32_t pauseTotalAtStart) {
@@ -193,11 +216,8 @@ static void sendTelemetryToPi() {
             return;
         }
 
-        int progressPct = 0;
-        if (snap.targetHoppers > 0) {
-            progressPct = (snap.completedHoppers * 100) / snap.targetHoppers;
-            if (progressPct > 100) progressPct = 100;
-        }
+        const int progressPct = order_progress::progressPercent(
+            snap.completedHoppers, snap.targetHoppers, snap.stationQueue);
 
         static unsigned long lastTxTime    = 0;
         static int           lastProgress  = -1;
@@ -369,6 +389,17 @@ static bool pauseCheckpoint() {
     const uint32_t resumePwm = plungerPwmDuty;
     const uint32_t pauseStartMs = millis();
 
+    // Freeze the OLED cycle countdown and preheat timer while paused.
+    if (xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+        g_shared.pauseActive  = true;
+        g_shared.pauseStartMs = pauseStartMs;
+        if (g_shared.cycleWindowMs > 0) {
+            g_shared.cyclePaused       = true;
+            g_shared.cyclePauseStartMs = pauseStartMs;
+        }
+        xSemaphoreGive(g_sharedMutex);
+    }
+
     uint32_t requestAtMs = g_pauseRequestAtMs;
     digitalWrite(PIN_RELAY_CLEAN, LOW);
     digitalWrite(PIN_RELAY_FEED, LOW);
@@ -448,7 +479,17 @@ static bool pauseCheckpoint() {
         vTaskDelay(pdMS_TO_TICKS(20));
     }
 
-    pausedAccumulatedMs += millis() - pauseStartMs;
+    const uint32_t pausedForMs = millis() - pauseStartMs;
+    pausedAccumulatedMs += pausedForMs;
+    if (xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+        g_shared.pausedTotalMs = pausedAccumulatedMs;
+        g_shared.pauseActive   = false;
+        if (g_shared.cyclePaused) {
+            g_shared.cyclePausedMs += pausedForMs;
+            g_shared.cyclePaused    = false;
+        }
+        xSemaphoreGive(g_sharedMutex);
+    }
     xEventGroupClearBits(g_machineEventGroup,
                          EVT_PAUSE_PENDING | EVT_MACHINE_PAUSED | EVT_RESUME_REQUEST);
 
@@ -522,10 +563,15 @@ static bool stopRequested() {
  * @brief Sounds piezo audio buzzer on GPIO 0 upon order completion[cite: 9].
  */
 static void triggerOrderCompleteBeep() {
-    Serial.println("[BUZZER] Order complete! Sounding alert.");
-    digitalWrite(PIN_BUZZER, LOW);  
-    (void)waitWithStopCheck(300);
-    digitalWrite(PIN_BUZZER, HIGH); 
+    Serial.println("[BUZZER] Order complete! Last hopper at the removal station; sounding three long beeps.");
+    // Three 400 ms beeps: distinct from the preheat-ready alert (three short 150 ms beeps).
+    for (uint8_t beep = 0; beep < 3; ++beep) {
+        digitalWrite(PIN_BUZZER, LOW);
+        const bool completed = waitWithStopCheck(400);
+        digitalWrite(PIN_BUZZER, HIGH);
+        if (!completed) return;
+        if (beep < 2 && !waitWithStopCheck(200)) return;
+    }
 }
 
 /**
@@ -896,7 +942,8 @@ static bool signalPreheatingComplete() {
 }
 
 static void completePreheating() {
-    Serial.println("[PRE-HEAT Complete] All four pans have valid Station 1 readings >= 130C; continuing to production.");
+    Serial.printf("[PRE-HEAT Complete] All four pans have valid Station 1 readings >= %.0fC; continuing to production.\n",
+                  preheat_control::TARGET_TEMP_C);
 }
 
 static bool showPreheatingExit() {
@@ -951,6 +998,8 @@ static bool resumePreheatingSession() {
 
 static bool startPreheatingSession() {
     preheatSession = PreheatSession();
+    preheatSession.activeStartMs = millis();
+    preheatSession.pauseBaseline = pausedAccumulatedMs;
     Serial.println("[PRE-HEAT] Finding a station notch before assigning P0. Position physical P0 at Station 1 before starting.");
 
     if (xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10)) != pdTRUE) {
@@ -960,6 +1009,10 @@ static bool startPreheatingSession() {
     for (int pan = 0; pan < preheat_control::PAN_COUNT; ++pan) {
         g_shared.panArrayTempC[pan] = 0.0f;
     }
+    g_shared.preheatStartMs     = preheatSession.activeStartMs;   // OLED preheat timer
+    g_shared.preheatPauseBaseMs = preheatSession.pauseBaseline;
+    g_shared.pausedTotalMs      = pausedAccumulatedMs;
+    g_shared.pauseActive        = false;  // An override may have ended the last pause early
     g_shared.activePanIndex = -1;
     g_shared.turnOffThirdBurnerReminder = false;
     xSemaphoreGive(g_sharedMutex);
@@ -993,9 +1046,18 @@ static bool handlePreheatingSequence(bool resume) {
         }
         if (!startPreheatingSession()) return false;
     }
-    Serial.println("[PRE-HEAT] Station dwell: 8s per index for the first cycle; then 5s while a pan below 130C is at a burner, 1.5s pass-through when the Station 1 pan is already at 130C, 3s while all four pans are above 100C, otherwise 5s. Any measured pan below 130C is routed to a burner on the next index.");
+    const bool adaptiveHolds = preheat_control::HOLD_MODE == preheat_control::HoldMode::ADAPTIVE;
+    if (adaptiveHolds) {
+        Serial.printf("[PRE-HEAT] Adaptive holds: 1s survey holds until every pan is measured, then 1s measure holds, extended (max 8s) only when that lets every cold pan reach %.0fC+%.0fC at its next reading this lap. Preheat ends when all four pans read %.0fC. Forced-air cooling runs above 140C within the hold only.\n",
+                      preheat_control::TARGET_TEMP_C, preheat_control::TARGET_MARGIN_C,
+                      preheat_control::TARGET_TEMP_C);
+    } else {
+        Serial.printf("[PRE-HEAT] Fixed holds by coldest pan: 8s while any pan is below 80C (or unmeasured), 5s while all are 80C+ and any is below 115C, 3s once all are 115C+. Preheat ends when all four pans read %.0fC. Forced-air cooling runs above 140C within the hold only.\n",
+                      preheat_control::TARGET_TEMP_C);
+    }
 
     pinMode(PIN_RELAY_CLEAN, OUTPUT);
+    PreheatSession &session = preheatSession;
     float (&panTemps)[preheat_control::PAN_COUNT] = preheatSession.panTemps;
     bool (&panTempKnown)[preheat_control::PAN_COUNT] = preheatSession.panTempKnown;
     uint8_t (&panRouteStations)[preheat_control::PAN_COUNT] =
@@ -1005,14 +1067,49 @@ static bool handlePreheatingSequence(bool resume) {
     bool &coldPanRoutingActive = preheatSession.coldPanRoutingActive;
     while (!preheat_control::allPansAtTarget(panTemps, panTempKnown)) {
         setState(MachineState::PREHEATING);
-        const preheat_control::DwellStage stage = preheat_control::selectDwellStage(
-            preheatIndex, panTemps, panTempKnown, static_cast<uint8_t>(currentPan));
-        const uint32_t dwellMs = preheat_control::dwellMsFor(stage);
+        uint32_t dwellMs;
+        const char *dwellStage;
+        if (adaptiveHolds) {
+            bool allMeasured = true;
+            for (uint8_t pan = 0; pan < preheat_control::PAN_COUNT; ++pan) {
+                if (!panTempKnown[pan]) allMeasured = false;
+            }
+            int decidingPan = -1;
+            dwellMs = preheat_control::adaptiveHoldMs(
+                panTemps, panTempKnown, session.readAtMs, session.rateCps,
+                static_cast<uint8_t>(currentPan),
+                activeElapsedSince(session.activeStartMs, session.pauseBaseline),
+                session.lastMoveMs, &decidingPan);
+            dwellStage = !allMeasured ? "survey"
+                       : dwellMs > preheat_control::MEASURE_DWELL_MS ? "adaptive"
+                                                                    : "measure";
+            if (decidingPan >= 0) {
+                Serial.printf("[PRE-HEAT Adaptive] Hold extended to %.1fs so P%d (%.1fC at %.2fC/s, %u stop(s) from Station 1) reaches %.0fC+%.0fC at its next reading.\n",
+                              dwellMs / 1000.0f, decidingPan, panTemps[decidingPan],
+                              session.rateCps[decidingPan],
+                              preheat_control::stopsUntilStationOne(
+                                  static_cast<uint8_t>(decidingPan),
+                                  static_cast<uint8_t>(currentPan)),
+                              preheat_control::TARGET_TEMP_C,
+                              preheat_control::TARGET_MARGIN_C);
+            }
+        } else {
+            const preheat_control::DwellStage stage =
+                preheat_control::selectDwellStage(panTemps, panTempKnown);
+            dwellMs = preheat_control::dwellMsFor(stage);
+            dwellStage = preheat_control::dwellStageName(stage);
+        }
         const float dwellSec = static_cast<float>(dwellMs) / 1000.0f;
-        const char *dwellStage = preheat_control::dwellStageName(stage);
-        Serial.printf("[PRE-HEAT] Index %lu: %.1fs %s dwell at Station 1 for pan P%d.\n",
-                      static_cast<unsigned long>(preheatIndex), dwellSec, dwellStage,
-                      currentPan);
+        float coldestC = 0.0f;
+        if (preheat_control::coldestReading(panTemps, panTempKnown, coldestC)) {
+            Serial.printf("[PRE-HEAT] Index %lu: %.1fs %s dwell at Station 1 for pan P%d (coldest pan %.1fC).\n",
+                          static_cast<unsigned long>(preheatIndex), dwellSec, dwellStage,
+                          currentPan, coldestC);
+        } else {
+            Serial.printf("[PRE-HEAT] Index %lu: %.1fs %s dwell at Station 1 for pan P%d (not all pans measured yet).\n",
+                          static_cast<unsigned long>(preheatIndex), dwellSec, dwellStage,
+                          currentPan);
+        }
         for (uint8_t pan = 0; pan < preheat_control::PAN_COUNT; ++pan) {
             if (panRouteStations[pan] == preheat_control::STATION_2) {
                 Serial.printf("[PRE-HEAT Target] P%d routed to Station 2/Burner 1; %.1fs %s burner dwell is active.\n", pan, dwellSec, dwellStage);
@@ -1028,17 +1125,28 @@ static bool handlePreheatingSequence(bool resume) {
         uint32_t lastSampleSeq = tempSensorGet(startSnapshot) ? startSnapshot.seq : 0;
         const uint32_t startDwell = millis();
         const uint32_t pauseTotalAtStart = pausedAccumulatedMs;
-        while (activeElapsedSince(startDwell, pauseTotalAtStart) < dwellMs) {
+        bool settledReading = false;
+        while (!preheat_control::holdComplete(activeElapsedSince(startDwell, pauseTotalAtStart),
+                                              dwellMs, settledReading)) {
             TempSnapshot snap;
             if (tempSensorGet(snap) && snap.valid && snap.seq != lastSampleSeq) {
                 lastSampleSeq = snap.seq;
+            } else {
+                snap.valid = false;
+            }
+            // Only a sample taken after the carousel has settled counts as the Station 1 reading.
+            const uint32_t heldMs = activeElapsedSince(startDwell, pauseTotalAtStart);
+            if (snap.valid && snap.ageMs <= heldMs &&
+                heldMs - snap.ageMs >= preheat_control::SETTLE_MS) {
+                settledReading = true;
                 panTemps[currentPan] = snap.objC;
                 panTempKnown[currentPan] = true;
                 publishPreheatPanTemperatures(panTemps, panTempKnown, currentPan);
                 if (panTemps[currentPan] < preheat_control::TARGET_TEMP_C) {
                     if (!coldPanRoutingActive) {
                         coldPanRoutingActive = true;
-                        Serial.println("[PRE-HEAT Target] Cold-pan burner routing enabled; any pan below 130C will receive timed dwells at both burner stations.");
+                        Serial.printf("[PRE-HEAT Target] Cold-pan burner routing enabled; any pan below %.0fC is tracked through both burner stations.\n",
+                                      preheat_control::TARGET_TEMP_C);
                     }
                     panRouteStations[currentPan] = preheat_control::STATION_1;
                 } else if (panRouteStations[currentPan] == preheat_control::STATION_1) {
@@ -1048,23 +1156,25 @@ static bool handlePreheatingSequence(bool resume) {
                 }
             }
 
-            const bool shouldCool = panTempKnown[currentPan] &&
-                                    panTemps[currentPan] > MAX_PAN_TEMP_C;
+            // Preheat cooling runs only inside the dwell and never extends it.
+            const bool shouldCool = settledReading &&
+                                    panTemps[currentPan] > preheat_control::PREHEAT_COOL_TEMP_C;
             if (shouldCool && !airRelayActive) {
                 digitalWrite(PIN_RELAY_CLEAN, HIGH);
                 airRelayActive = true;
                 Serial.printf("[PRE-HEAT Cooling] Pan P%d temp %.1fC exceeds %.1fC -> Forced Air Cooling ON\n",
-                              currentPan, panTemps[currentPan], MAX_PAN_TEMP_C);
+                              currentPan, panTemps[currentPan],
+                              preheat_control::PREHEAT_COOL_TEMP_C);
             } else if (!shouldCool && airRelayActive) {
                 digitalWrite(PIN_RELAY_CLEAN, LOW);
                 airRelayActive = false;
-                Serial.printf("[PRE-HEAT Cooling] Pan P%d below %.1fC -> Forced Air Cooling OFF\n",
-                              currentPan, MAX_PAN_TEMP_C);
+                Serial.printf("[PRE-HEAT Cooling] Pan P%d at or below %.1fC -> Forced Air Cooling OFF\n",
+                              currentPan, preheat_control::PREHEAT_COOL_TEMP_C);
             }
 
             const uint32_t elapsed = activeElapsedSince(startDwell, pauseTotalAtStart);
-            const uint32_t remaining = dwellMs - elapsed;
-            const uint32_t slice = remaining < 100 ? remaining : 100;
+            const uint32_t remaining = elapsed < dwellMs ? dwellMs - elapsed : 100;
+            const uint32_t slice = remaining == 0 ? 1 : (remaining < 100 ? remaining : 100);
             if (!waitWithStopCheck(slice)) {
                 digitalWrite(PIN_RELAY_CLEAN, LOW);
                 Serial.printf("[PRE-HEAT] Dwell for pan P%d aborted by a control request.\n",
@@ -1072,10 +1182,28 @@ static bool handlePreheatingSequence(bool resume) {
                 return false;
             }
         }
+        if (airRelayActive) {
+            Serial.printf("[PRE-HEAT Cooling] Dwell ended with pan P%d still above %.1fC -> Forced Air Cooling OFF\n",
+                          currentPan, preheat_control::PREHEAT_COOL_TEMP_C);
+        }
         digitalWrite(PIN_RELAY_CLEAN, LOW);
+        ++session.holdCount;
         Serial.printf("[PRE-HEAT Dwell] Station position held for %lu active ms.\n",
                       static_cast<unsigned long>(
                           activeElapsedSince(startDwell, pauseTotalAtStart)));
+
+        if (settledReading) {
+            // Learn this pan's heating rate from its previous visit, then record this visit.
+            const uint32_t nowMs = activeElapsedSince(session.activeStartMs, session.pauseBaseline);
+            if (session.visitKnown[currentPan]) {
+                session.rateCps[currentPan] = preheat_control::learnedRate(
+                    session.visitTemp[currentPan], session.readAtMs[currentPan],
+                    panTemps[currentPan], nowMs);
+            }
+            session.visitTemp[currentPan] = panTemps[currentPan];
+            session.readAtMs[currentPan] = nowMs;
+            session.visitKnown[currentPan] = true;
+        }
 
         if (panTempKnown[currentPan]) {
             Serial.printf("[PRE-HEAT Measure] Pan P%d after Station 1 dwell = %.1fC%s.\n",
@@ -1102,16 +1230,26 @@ static bool handlePreheatingSequence(bool resume) {
                 preheat_control::nextRouteStation(panRouteStations[pan]);
         }
         preheatSession.routesAdvanced = true;
+        const uint32_t moveStart = millis();
+        const uint32_t pauseTotalAtMoveStart = pausedAccumulatedMs;
         if (!handleStationMoving(1)) {
             Serial.printf("[PRE-HEAT] Advance after pan P%d dwell failed.\n", currentPan);
             return false;
         }
+        const uint32_t moveMs = activeElapsedSince(moveStart, pauseTotalAtMoveStart);
+        if (moveMs >= 1000 && moveMs <= 20000) session.lastMoveMs = moveMs;
         preheatSession.routesAdvanced = false;
         ++preheatIndex;
         currentPan = (currentPan + 1) % preheat_control::PAN_COUNT;
     }
 
     digitalWrite(PIN_RELAY_CLEAN, LOW);
+    Serial.printf("[PRE-HEAT Summary] mode=%s active=%.1fs holds=%lu P0=%.1fC@%.2f P1=%.1fC@%.2f P2=%.1fC@%.2f P3=%.1fC@%.2f (C/s)\n",
+                  adaptiveHolds ? "adaptive" : "fixed",
+                  activeElapsedSince(session.activeStartMs, session.pauseBaseline) / 1000.0f,
+                  static_cast<unsigned long>(session.holdCount),
+                  panTemps[0], session.rateCps[0], panTemps[1], session.rateCps[1],
+                  panTemps[2], session.rateCps[2], panTemps[3], session.rateCps[3]);
     if (!signalPreheatingComplete()) {
         Serial.println("[PRE-HEAT] Ready alert interrupted by a control request.");
         return false;
@@ -1210,6 +1348,8 @@ static bool handleStationMoving(uint8_t stopAtNotch, bool resetOrigin) {
         if (checkStationSensor(!auxiliaryModeHasPausedProduction)) {
             ++detectedNotches;
             if (detectedNotches >= stopAtNotch) {
+                stationNotchMs = millis();   // Production cycle window starts here
+                pauseTotalAtStationNotch = pausedAccumulatedMs;
                 stepper.setCurrentPosition(stepper.currentPosition());
                 Serial.printf("[SM Step 1: STATION_MOVING] Stopped at notch %u/%u! Pos = %ld\n",
                               detectedNotches, stopAtNotch, stepper.currentPosition());
@@ -1319,13 +1459,16 @@ static const char* tempFailReason(const TempSnapshot& snap) {
 }
 
 /**
- * @brief STEP 4: Measures pan surface temperature and evaluates the 135°C - 145°C window
+ * @brief STEP 4: Measures pan surface temperature and evaluates the MIN_PAN_TEMP_C - MAX_PAN_TEMP_C window
  *        Up to TEMP_CHECK_ATTEMPTS attempts (1 s apart) are made when the reading is invalid
  *        or below MIN_PAN_TEMP_C; the pour is skipped only if every attempt fails.
- *        If pan exceeds 145°C (MAX_PAN_TEMP_C), turns ON cleaning relay (PIN_RELAY_CLEAN) for forced cooling
- *        until it drops to <= 145°C, or until the sensor is lost (relay OFF, pour skipped).
+ *        If pan exceeds MAX_PAN_TEMP_C, turns ON cleaning relay (PIN_RELAY_CLEAN) for forced cooling
+ *        until it drops to <= MAX_PAN_TEMP_C or the cooldown budget runs out (pour anyway), or until
+ *        the sensor is lost (relay OFF, pour skipped). The budget is the cycle window minus the time
+ *        already used and cooldown_budget::POUR_RESERVE_MS, so cooldown never stretches the cycle.
  */
-static bool handleTempCheck(bool &skipPouring) {
+static bool handleTempCheck(bool &skipPouring, uint32_t windowStartMs,
+                            uint32_t pauseTotalAtWindowStart, uint32_t windowMs) {
     setState(MachineState::TEMP_CHECK);
     skipPouring = false;
     updateTelemetry();
@@ -1395,16 +1538,30 @@ static bool handleTempCheck(bool &skipPouring) {
 
     float panTemp = snap.objC;
 
-    // ── CASE 1: PAN IS TOO HOT (> 145°C) ──────────────────────────────────────
+    // ── CASE 1: PAN IS TOO HOT (> MAX_PAN_TEMP_C) ──────────────────────────────
     if (panTemp > MAX_PAN_TEMP_C) {
-        Serial.printf("[SM Step 4: TEMP_CHECK] Pan temp (%.1f C) > %.0f C -> Starting forced air cooling...\n", panTemp, MAX_PAN_TEMP_C);
+        // Cooldown may only use the window time left after reserving the relay sequence + pour
+        const uint32_t budgetMs = cooldown_budget::budgetMs(
+            windowMs, activeElapsedSince(windowStartMs, pauseTotalAtWindowStart));
+        if (budgetMs == 0) {
+            Serial.printf("[SM Step 4: TEMP_CHECK] Cooldown BUDGET_ZERO: pan %.1f C > %.0f C but no window time is left -> pouring now\n",
+                          panTemp, MAX_PAN_TEMP_C);
+            return true;
+        }
+
+        Serial.printf("[SM Step 4: TEMP_CHECK] Pan temp (%.1f C) > %.0f C -> Starting forced air cooling (budget %lu ms)...\n",
+                      panTemp, MAX_PAN_TEMP_C, static_cast<unsigned long>(budgetMs));
 
         // Explicitly configure pin direction and drive Relay HIGH (ON)
         pinMode(PIN_RELAY_CLEAN, OUTPUT);
         digitalWrite(PIN_RELAY_CLEAN, HIGH);
 
+        const uint32_t cooldownStart = millis();
+        const uint32_t pauseTotalAtCooldownStart = pausedAccumulatedMs;
         uint8_t loopCount = 0;
-        while (panTemp > MAX_PAN_TEMP_C) {
+        while (panTemp > MAX_PAN_TEMP_C &&
+               !cooldown_budget::expired(activeElapsedSince(cooldownStart, pauseTotalAtCooldownStart),
+                                         budgetMs)) {
             // Re-assert HIGH to prevent pin state floating
             digitalWrite(PIN_RELAY_CLEAN, HIGH);
 
@@ -1432,12 +1589,20 @@ static bool handleTempCheck(bool &skipPouring) {
             }
         }
 
-        // Turn OFF air relay once pan reaches <= 145°C
+        // Turn OFF air relay once pan reaches <= MAX_PAN_TEMP_C or the budget runs out
         digitalWrite(PIN_RELAY_CLEAN, LOW);
-        Serial.printf("[SM Step 4: TEMP_CHECK] 🟢 Temp reached %.1f C <= %.0f C -> Air Relay turned OFF.\n", panTemp, MAX_PAN_TEMP_C);
+        const unsigned long cooledMs = activeElapsedSince(cooldownStart, pauseTotalAtCooldownStart);
+        if (panTemp <= MAX_PAN_TEMP_C) {
+            Serial.printf("[SM Step 4: TEMP_CHECK] 🟢 Cooldown TARGET: temp reached %.1f C <= %.0f C after %lu ms -> Air Relay turned OFF.\n",
+                          panTemp, MAX_PAN_TEMP_C, cooledMs);
+        } else {
+            Serial.printf("[SM Step 4: TEMP_CHECK] Cooldown BUDGET: %lu ms used, pan still %.1f C > %.0f C -> Air Relay OFF, pouring to hold cycle time.\n",
+                          cooledMs, panTemp, MAX_PAN_TEMP_C);
+            return true;
+        }
     }
 
-    // ── CASE 2: PAN IS TOO COLD (< 135°C) after cooldown overshoot ────────────
+    // ── CASE 2: PAN IS TOO COLD (< MIN_PAN_TEMP_C) after cooldown overshoot ───
     if (panTemp < MIN_PAN_TEMP_C) {
         Serial.printf("[SM Step 4: TEMP_CHECK] Pan temp (%.1f C) < Min limit (%.0f C) -> Skipping batter pour!\n", panTemp, MIN_PAN_TEMP_C);
         skipPouring = true;
@@ -1940,6 +2105,52 @@ static bool restartHopperMakingIfRequested() {
     return true;
 }
 
+/**
+ * @brief Ends the order once its target is poured and every counted hopper has
+ *        reached removal: sends Completed, beeps once, stops, and clears the order.
+ * @return true if the order was finished.
+ */
+static bool finishOrderIfComplete(const char *label) {
+    int completedId = 0;
+    int totalTarget = 0;
+    float panTempC = 0.0f;
+
+    xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10));
+    const bool complete = order_progress::isOrderComplete(g_shared.completedHoppers,
+                                                          g_shared.targetHoppers,
+                                                          g_shared.stationQueue);
+    if (complete) {
+        completedId = g_shared.userId;
+        totalTarget = g_shared.targetHoppers;
+        panTempC    = g_shared.panTempC;
+    }
+    xSemaphoreGive(g_sharedMutex);
+    if (!complete) return false;
+
+    Serial.printf("%s Order #%d complete! %d / %d delivered.\n",
+                  label, completedId, totalTarget, totalTarget);
+
+    char completeBuffer[256];
+    int compLen = snprintf(completeBuffer, sizeof(completeBuffer),
+        "{\"type\":\"telemetry\",\"order_id\":%d,\"status\":\"Completed\",\"completed\":%d,\"target\":%d,\"percentage\":100,\"temp\":%.1f}\n",
+        completedId, totalTarget, totalTarget, panTempC);
+    uart_write_bytes(UART_PORT, completeBuffer, static_cast<size_t>(compLen));
+
+    triggerOrderCompleteBeep();
+    handleStopping();
+
+    xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10));
+    g_shared.userId           = 0;
+    g_shared.targetHoppers    = 0;
+    g_shared.completedHoppers = 0;
+    g_shared.deliveredHoppers = 0;
+    g_shared.stationQueue[0]  = 0;
+    g_shared.stationQueue[1]  = 0;
+    g_shared.stationQueue[2]  = 0;
+    xSemaphoreGive(g_sharedMutex);
+    return true;
+}
+
 // ===============================================================================
 //  TASK ENTRY POINT: machineTask (Pinned to Core 1, Priority 5)
 // ===============================================================================
@@ -1974,6 +2185,7 @@ void machineTask(void* pvParameters) {
         }
 
         handleIdle();
+        const uint32_t orderStartMs = millis();
 
         if (!lidIsHomed) {
             if (!performHomingAndStandby()) {
@@ -2007,6 +2219,7 @@ void machineTask(void* pvParameters) {
             continue;
         }
         preheatBypassTag = g_params.preheatBypassTag;
+        const bool tempCheckEnabled = g_params.enableTempCheck;  // Current, not the cached copy
         xSemaphoreGive(g_paramsMutex);
 
         const bool preheatingBypassed =
@@ -2015,14 +2228,29 @@ void machineTask(void* pvParameters) {
             Serial.println("[PRE-HEAT] Invalid bypass setting; safely treating it as OFF.");
         }
 
+        // A quick reorder skips preheat only when Temp Check can catch a cooled pan.
+        const bool withinReorderWindow =
+            quick_reorder::shouldSkipPreheat(productionEnded, productionEndMs, orderStartMs, true);
+        const bool quickReorder = !preheatingBypassed && withinReorderWindow && tempCheckEnabled;
+        const unsigned long sinceProductionS =
+            static_cast<unsigned long>((orderStartMs - productionEndMs) / 1000UL);
+
         // Preheat remains independent of per-cycle temperature checks.
-        productionIsPreheating = !preheatingBypassed;
+        productionIsPreheating = !preheatingBypassed && !quickReorder;
         bool preheatingComplete = false;
         bool retryOuterLoop = false;
         if (preheatingBypassed) {
             Serial.println("[PRE-HEAT] Bypass is ON; skipping the complete four-pan preheat sequence.");
             preheatingComplete = true;
+        } else if (quickReorder) {
+            Serial.printf("[PRE-HEAT] Quick reorder: %lu s since last production ended and Temp Check is ON; skipping the four-pan preheat sequence.\n",
+                          sinceProductionS);
+            preheatingComplete = true;
         } else {
+            if (withinReorderWindow) {
+                Serial.printf("[PRE-HEAT] Quick reorder (%lu s since last production) but Temp Check is OFF; running the preheat sequence so no pan is poured cold.\n",
+                              sinceProductionS);
+            }
             // A new order always starts a fresh session; an override resumes it in place.
             bool resumePreheat = false;
             while (!preheatingComplete) {
@@ -2091,11 +2319,28 @@ void machineTask(void* pvParameters) {
         // ═══════════════════════════════════════════════════════════════════════
         while (running) {
 
+            // No cycle window until the station notch is detected; also covers restarts.
+            clearCycleWindow();
+
             // STEP 1: Rotate Carousel
             if (!handleStationMoving()) {
                 if (restartHopperMakingIfRequested()) continue;
                 handleStopping();
                 break;
+            }
+
+            // The cycle window runs from notch detection; the second nozzle pass must end inside it.
+            uint32_t windowStartTime = stationNotchMs;
+            uint32_t pauseTotalAtWindowStart = pauseTotalAtStationNotch;
+            uint32_t targetWindowMs = static_cast<uint32_t>(localCookTime);
+
+            // Publish the window so the OLED can count down the whole cycle.
+            if (xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10)) == pdTRUE) {
+                g_shared.cycleWindowStartMs = windowStartTime;
+                g_shared.cycleWindowMs      = targetWindowMs;
+                g_shared.cyclePausedMs      = pausedAccumulatedMs - pauseTotalAtWindowStart;
+                g_shared.cyclePaused        = false;
+                xSemaphoreGive(g_sharedMutex);
             }
 
             // STEP 2: Hard Stop Carousel at Notch & Evaluate Arrival at Station 4 (Removal)
@@ -2105,16 +2350,18 @@ void machineTask(void* pvParameters) {
                 break;
             }
 
+            // The order ends as soon as the last counted hopper reaches removal.
+            if (finishOrderIfComplete("[STEP 2: ORDER FINISHED]")) {
+                running = false;
+                break;
+            }
+
             // STEP 3: Close Pan Lid
             if (!moveLidTo(LID_CLOSED)) {
                 if (restartHopperMakingIfRequested()) continue;
                 handleStopping();
                 break;
             }
-
-            uint32_t windowStartTime = millis();
-            uint32_t pauseTotalAtWindowStart = pausedAccumulatedMs;
-            uint32_t targetWindowMs = static_cast<uint32_t>(localCookTime);
 
             // Once the target is poured, keep cycling without pouring until the
             // hoppers already on the carousel reach removal.
@@ -2127,13 +2374,14 @@ void machineTask(void* pvParameters) {
             inFlightHoppers = order_progress::inFlightCount(g_shared.stationQueue);
             xSemaphoreGive(g_sharedMutex);
 
-            // STEP 4: Measure Pan Temperature & Cooldown if > 145°C
+            // STEP 4: Measure Pan Temperature & Cooldown (within the window budget) if > MAX_PAN_TEMP_C
             bool skipPouring = false;
             if (finishingOrder) {
                 Serial.printf("[ORDER FINISHING] Count reached; cooking %d remaining hopper(s) without pouring.\n",
                               inFlightHoppers);
                 skipPouring = true;
-            } else if (!handleTempCheck(skipPouring)) {
+            } else if (!handleTempCheck(skipPouring, windowStartTime,
+                                        pauseTotalAtWindowStart, targetWindowMs)) {
                 if (restartHopperMakingIfRequested()) continue;
                 handleStopping();
                 break;
@@ -2203,6 +2451,7 @@ void machineTask(void* pvParameters) {
             xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(5));
             g_shared.cookTimerMs = 0;
             xSemaphoreGive(g_sharedMutex);
+            clearCycleWindow();
 
             // STEP 7: Raise Pan Lid
             if (!moveLidTo(LID_OPEN)) {
@@ -2212,46 +2461,9 @@ void machineTask(void* pvParameters) {
             }
 
             // STEP 8: Evaluate Order Completion
-            bool orderFinished = false;
-            int  completedId   = 0;
-            int  totalTarget   = 0;
-
-            xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10));
-            if (order_progress::isOrderComplete(g_shared.completedHoppers,
-                                                g_shared.targetHoppers,
-                                                g_shared.stationQueue)) {
-                orderFinished = true;
-                completedId   = g_shared.userId;
-                totalTarget   = g_shared.targetHoppers;
-            }
-            xSemaphoreGive(g_sharedMutex);
-
-            if (orderFinished) {
-                Serial.printf("[STEP 8: ORDER FINISHED] Order #%d complete! %d / %d delivered.\n", 
-                              completedId, totalTarget, totalTarget);
-
-                char completeBuffer[256];
-                int compLen = snprintf(completeBuffer, sizeof(completeBuffer),
-                    "{\"type\":\"telemetry\",\"order_id\":%d,\"status\":\"Completed\",\"completed\":%d,\"target\":%d,\"percentage\":100,\"temp\":%.1f}\n",
-                    completedId, totalTarget, totalTarget, g_shared.panTempC);
-
-                uart_write_bytes(UART_PORT, completeBuffer, static_cast<size_t>(compLen));
-
-                triggerOrderCompleteBeep();
-                handleStopping(); 
-
-                xSemaphoreTake(g_sharedMutex, pdMS_TO_TICKS(10));
-                g_shared.userId           = 0;
-                g_shared.targetHoppers    = 0;
-                g_shared.completedHoppers = 0; 
-                g_shared.deliveredHoppers = 0;
-                g_shared.stationQueue[0]  = 0;
-                g_shared.stationQueue[1]  = 0;
-                g_shared.stationQueue[2]  = 0;
-                xSemaphoreGive(g_sharedMutex);
-
-                running = false; 
-                break; 
+            if (finishOrderIfComplete("[STEP 8: ORDER FINISHED]")) {
+                running = false;
+                break;
             }
 
             // Between-cycle command evaluation
@@ -2276,5 +2488,9 @@ void machineTask(void* pvParameters) {
                 running = false;
             }
         } // end INNER ORDER LOOP
+        clearCycleWindow();
+        // Pans are hot now; a new order within the quick-reorder window may skip preheat.
+        productionEnded = true;
+        productionEndMs = millis();
     } // end OUTER SUPER-LOOP
 }

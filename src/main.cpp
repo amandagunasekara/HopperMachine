@@ -269,7 +269,7 @@ void setup() {
     pinMode(PIN_JOY_SW, INPUT_PULLUP);
     
     pinMode(PIN_BUZZER, OUTPUT);
-    digitalWrite(PIN_BUZZER, HIGH); 
+    digitalWrite(PIN_BUZZER, HIGH);
 
     // Create FreeRTOS synchronization primitives
     g_paramsMutex       = xSemaphoreCreateMutex();

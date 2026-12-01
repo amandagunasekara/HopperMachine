@@ -49,6 +49,7 @@ Who reads the counters:
    - Before STEP 4, the loop reads `shouldPour()` under the mutex. When it's false, the cycle skips `handleTempCheck`, the level check, the relays, and the spread, and logs `[ORDER FINISHING] count reached; cooking N remaining hopper(s)`.
    - The station move, lid, and full cook dwell still run, so in-flight hoppers get their burner time.
    - STEP 8 uses `isOrderComplete()` in place of the `deliveredHoppers` comparison.
+   - The same check, `finishOrderIfComplete()`, also runs right after `handleStationStopped()`. So the order ends, with the beep, `Completed` and stop, the moment the last counted hopper reaches Station 4, with no extra empty cook dwell. This was added after hardware order #118, where the beep came only after one more 20 s hold, plus another after a maintenance restart.
 5. **Station 4.** `handleStationStopped()` keeps the queue shift and increments `deliveredHoppers` with its removal log. It no longer touches `completedHoppers` or beeps. The beep happens only in STEP 8, through the existing `triggerOrderCompleteBeep()`.
 6. **Override restart.** `restartHopperMakingIfRequested()` computes `countAfterQueueClear()` before zeroing the queue. If the count changes, it logs `[Restart] N in-flight hopper(s) un-counted; progress X -> Y / T`.
 7. **Display and telemetry.**

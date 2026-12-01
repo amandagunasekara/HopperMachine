@@ -5,6 +5,9 @@
  * ┌────────────────────────────────────────────────────────────────────┐
  * │  SCREEN MODES                                                      │
  * │                                                                    │
+ * │  PRE-HEATING screen: pan temps, MIN TARGET, CHECKING PAN: n,       │
+ * │                      PREHEAT TIME: m:ss (active, pauses excluded)  │
+ * │                                                                    │
  * │  SCREEN_STATUS  (default, ~20 Hz refresh)                          │
  * │  ─────────────────────────────────────────────────────────────     │
  * │  Line 0   STATE: <name>                                            │
@@ -12,10 +15,11 @@
  * │  Line 2   STA: <pos>    SPR: <pos>                                 │
  * │  Line 3   U<id> PROG: xx% (delivered/target)                       │
  * │           or COOK: xxs xx% (delivered/target)                      │
- * │  Line 4   ● SEN1: OK / EMPTY                                       │
- * │  Line 5   ● SEN2: OK / EMPTY                                       │
- * │  Line 6   [!! REFILL BATTER !!] / ** ORDER COMPLETE ** / [RUNNING] │
- * │  Line 7   ** FAULT: <msg> **      (if fault)                       │
+ * │  Line 4   CYCLE: xxs / xxs  (cycle window countdown)  or  CYCLE: --│
+ * │  Line 5   ● SEN1: OK / EMPTY                                       │
+ * │  Line 6   ● SEN2: OK / EMPTY                                       │
+ * │  Line 7   [!! REFILL BATTER !!] / ** ORDER COMPLETE ** / [RUNNING] │
+ * │  Line 8   ** FAULT: <msg> **      (if fault)                       │
  * │  Bottom   UP=RUN/RESUME  DOWN=PAUSE  RIGHT=MAINT  LEFT=CLEAN         │
  * │                                                                    │
  * │  SCREEN_MENU  (parameter editor)                                   │
@@ -55,6 +59,8 @@
 #include "oil_feed_control.h"
 #include "preheat_bypass_control.h"
 #include "configuration_menu.h"
+#include "cycle_countdown.h"
+#include "preheat_control.h"
 #include <Adafruit_GFX.h>
 #include <Adafruit_SH110X.h>
 #include <EEPROM.h>
@@ -317,13 +323,23 @@ static void drawStatusScreen() {
         
         // Target Minimum Temperature
         display.setCursor(0, 46);
-        display.printf("MIN TARGET: 130C");
+        display.printf("MIN TARGET: %.0fC", preheat_control::TARGET_TEMP_C);
 
         // Currently Polling Pan
         display.setCursor(0, 60);
         if (snap.activePanIndex >= 0) {
             display.printf("CHECKING PAN: %d", snap.activePanIndex);
         }
+
+        // Preheat elapsed time (active, pauses excluded) for burner adjustment
+        const uint32_t preheatS = cycle_countdown::activeElapsedMs(
+            static_cast<uint32_t>(millis()), snap.preheatStartMs,
+            snap.pausedTotalMs - snap.preheatPauseBaseMs, snap.pauseActive,
+            snap.pauseStartMs) / 1000;
+        display.setCursor(0, 70);
+        display.printf("PREHEAT TIME: %lu:%02lu",
+                       static_cast<unsigned long>(preheatS / 60),
+                       static_cast<unsigned long>(preheatS % 60));
 
         if (snap.turnOffThirdBurnerReminder) {
             display.setCursor(0, 82);
@@ -365,11 +381,8 @@ static void drawStatusScreen() {
     // Row 3: Order Progress & Timer
     display.setCursor(0, 34);
 
-    int pct = 0;
-    if (snap.targetHoppers > 0) {
-        pct = (snap.completedHoppers * 100) / snap.targetHoppers;
-        if (pct > 100) pct = 100;
-    }
+    const int pct = order_progress::progressPercent(
+        snap.completedHoppers, snap.targetHoppers, snap.stationQueue);
 
     if (snap.state == MachineState::COOKING_WAIT && snap.cookTimerMs > 0) {
         display.printf("COOK:%2lus %d%% (%d/%d)",
@@ -385,17 +398,30 @@ static void drawStatusScreen() {
                        snap.targetHoppers);
     }
 
-    // Rows 4 & 5: Sensor States
-    display.setCursor(0, 48);
-    display.print(snap.sen1Triggered ? 
+    // Row 4: Cycle Window Countdown (frozen while paused)
+    display.setCursor(0, 45);
+    if (snap.cycleWindowMs > 0) {
+        uint32_t remaining = cycle_countdown::remainingMs(
+            static_cast<uint32_t>(millis()), snap.cycleWindowStartMs, snap.cycleWindowMs,
+            snap.cyclePausedMs, snap.cyclePaused, snap.cyclePauseStartMs);
+        display.printf("CYCLE: %lus / %lus",
+                       static_cast<unsigned long>(cycle_countdown::displaySeconds(remaining)),
+                       static_cast<unsigned long>(cycle_countdown::displaySeconds(snap.cycleWindowMs)));
+    } else {
+        display.print("CYCLE: --");
+    }
+
+    // Rows 5 & 6: Sensor States
+    display.setCursor(0, 56);
+    display.print(snap.sen1Triggered ?
         "SEN1: OK  (upper)" : "SEN1: EMPTY !");
 
-    display.setCursor(0, 58);
-    display.print(snap.sen2Triggered ? 
+    display.setCursor(0, 66);
+    display.print(snap.sen2Triggered ?
         "SEN2: OK  (lower)" : "SEN2: EMPTY !");
 
-    // Row 6: Operating Banners
-    display.setCursor(0, 70);
+    // Row 7: Operating Banners
+    display.setCursor(0, 77);
 
     bool orderFinished = order_progress::isOrderComplete(snap.completedHoppers,
                                                          snap.targetHoppers,
@@ -417,11 +443,11 @@ static void drawStatusScreen() {
         display.print("[   IDLE    ]");
     }
 
-    // Row 7: Fault Message Display
+    // Row 8: Fault Message Display
     if (snap.state == MachineState::FAULT) {
-        display.setCursor(0, 84);
+        display.setCursor(0, 87);
         display.print("FAULT:");
-        display.setCursor(0, 94);
+        display.setCursor(0, 97);
         display.print(snap.faultMsg);
     }
 

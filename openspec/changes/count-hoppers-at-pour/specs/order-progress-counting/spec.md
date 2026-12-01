@@ -23,13 +23,18 @@ The system MUST increase the order's completed count by one when a pour at Stati
 - **THEN** the count is unchanged
 
 ### Requirement: Stop pouring at the target and finish the hoppers already on the carousel
-When the count reaches the order target, the system MUST NOT start another pour for that order. It MUST continue the normal production cycle without pouring (station move, lid, and full cook dwell; no temperature check, level check, batter feed, or spread) until every tracked hopper has reached Station 4. Only then MUST it sound the order-complete alert once, send `Completed` telemetry, stop, and clear the order. The OLED MUST show ORDER COMPLETE only after the order has ended. Pause, stop, and fault handling MUST remain active during the finishing cycles.
+When the count reaches the order target, the system MUST NOT start another pour for that order. It MUST continue the normal production cycle without pouring (station move, lid, and full cook dwell; no temperature check, level check, batter feed, or spread) until every tracked hopper has reached Station 4. Only then MUST it sound the order-complete alert once (three 400 ms beeps with 200 ms gaps, distinct from the three short preheat-ready beeps), send `Completed` telemetry, stop, and clear the order. The OLED MUST show ORDER COMPLETE only after the order has ended. The progress percentage shown on the OLED and sent in telemetry MUST NOT reach 100% before the last hopper reaches Station 4: once the count equals the target while tracked hoppers remain on the carousel, it MUST show 99%, and it MUST show 100% only when the order is complete. The count itself (for example 15/15) is unaffected. Pause, stop, and fault handling MUST remain active during the finishing cycles.
 
 #### Scenario: Exactly the target number is poured
 - **WHEN** an order of 50 reaches a count of 50 at a Station 1 pour
 - **THEN** no further pours occur for that order
 - **AND** the carousel keeps cycling with full cook dwells until the 50th hopper reaches Station 4
-- **AND** the machine then beeps once, reports `Completed` 50/50, and ends the order
+- **AND** the machine then sounds three long beeps once, reports `Completed` 50/50, and ends the order
+
+#### Scenario: Progress holds at 99% until the last hopper is removed
+- **WHEN** an order of 15 has a count of 15 and tracked hoppers are still on Station 1, 2, or 3
+- **THEN** the OLED and the telemetry show 99% with a count of 15/15
+- **AND** they show 100% only when the last hopper reaches Station 4 and the order completes
 
 #### Scenario: Banner waits for the finishing cycles
 - **WHEN** the count has reached the target but tracked hoppers are still on Station 1, 2, or 3

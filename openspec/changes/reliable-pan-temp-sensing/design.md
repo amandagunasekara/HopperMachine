@@ -23,7 +23,7 @@ Today `machineTask` owns a global `Adafruit_MLX90614 mlx` and calls `readObjectT
 
 **Non-Goals:**
 - Filtering or smoothing the temperature (median, EMA). Raw validated samples are published.
-- Changing emissivity or the 15 °C pour-drop threshold. (The pan window does change, from 140/160 °C to 135/145 °C; see D5.)
+- Changing emissivity or the 15 °C pour-drop threshold. (The pan window does change, from 140/160 °C to 130/145 °C; see D5.)
 - The feed relay ON-time menu parameter and the reduced plunger PWM on the nozzle return pass. Both are handled in a separate change.
 - Changing the Pi telemetry JSON schema.
 - Fixing unchecked mutex take/give pairs outside the temperature paths.
@@ -91,12 +91,12 @@ This frees a slave stuck mid-byte, the classic SDA-held-low lockup, and resets t
 All `mlx.*` calls and the `mlx` object are removed from `machine_task.cpp`.
 
 - **`handleIdle`:** drops its inline sensor read. The background task covers it.
-- **Window constants:** the inline `MIN_TEMP`/`MAX_TEMP` locals become file-level `MIN_PAN_TEMP_C = 135.0f` and `MAX_PAN_TEMP_C = 145.0f`. The cooldown loop uses the same constant, and the comments and log strings that hard-code 140/160 are updated.
+- **Window constants:** the inline `MIN_TEMP`/`MAX_TEMP` locals become file-level `MIN_PAN_TEMP_C = 130.0f` and `MAX_PAN_TEMP_C = 145.0f`. The cooldown loop uses the same constant, and the comments and log strings that hard-code 140/160 are updated.
 - **`handleTempCheck`:** when temp check is disabled, it proceeds immediately with no wait and no retries (spec: validity must not affect the cycle). When enabled, it runs up to 4 attempts (`TEMP_CHECK_ATTEMPTS = 4`, `TEMP_CHECK_RETRY_MS = 1000`):
   1. Record `seq0 = tempSampleSeq`, then poll `tempSensorGet` every 50 ms for up to 1 s for a valid snapshot with `seq > seq0`.
   2. If it is valid and ≥ `MIN_PAN_TEMP_C`, stop retrying and continue to the window logic: cooldown if above `MAX_PAN_TEMP_C`, otherwise pour.
   3. Otherwise, record the failure reason (`SENSOR` or `COLD`) and log `[SM Step 4: TEMP_CHECK] Attempt n/4 not usable (<reason>, <value or err>) -> retrying in 1 s`. Then wait until 1 s after the attempt started, set `seq0` to the current `tempSampleSeq`, and repeat from step 1.
-  4. After 4 failed attempts, log `Temp sensor unavailable (<err>) -> skipping pour` or `Pan below minimum (<t> C < 135 C) -> skipping pour`, according to the last reason, and set `skipPouring = true`.
+  4. After 4 failed attempts, log `Temp sensor unavailable (<err>) -> skipping pour` or `Pan below minimum (<t> C < 130 C) -> skipping pour`, according to the last reason, and set `skipPouring = true`.
 
   Every wait goes through a small helper that checks `stopRequested()` every 50 ms, so STOP/E-STOP is never delayed by more than 50 ms. Because `seq0` is reset each attempt, a retry never reuses a reading from an earlier attempt.
 - **Cooldown loop:** each 500 ms iteration reads a snapshot. If it is invalid, it switches the relay OFF, logs a sensor-fault line, sets `skipPouring = true` and returns `true`. That bounds relay-ON time on sensor loss to about 1 s: the 500 ms loop period plus validity detection, since 3 failures take ~750 ms.
@@ -129,7 +129,7 @@ OK→ERR and ERR→OK transitions also print one immediate line (`[TempSensor] S
   → Mitigation: the S3 has ample heap. Use `uxTaskGetStackHighWaterMark` during bring-up to confirm the margin.
 - **[Trade-off] Retries can add up to about 4 s to a pass: the first attempt waits up to 1 s, then 3 retries 1 s apart.**
   → `windowStartTime` is set before Step 4, so the retry time comes out of the cook window rather than lengthening the cycle. With the default 20 s cook time this leaves ample margin. If the cook time is set very short, the remaining wait simply shrinks to zero.
-- **[Risk] The 135–145 °C window is half as wide as the old 140–160 °C one, so passes will hit cooldown or retries more often, and burner overshoot may cause frequent air-relay cycling.**
+- **[Risk] The 130–145 °C window is narrower than the old 140–160 °C one, so passes will hit cooldown or retries more often, and burner overshoot may cause frequent air-relay cycling.**
   → Mitigation: the thresholds are named constants. The 1 Hz log shows how the pan temperature moves through the cycle, so the window can be retuned on the machine.
 - **[Risk] The Pi still receives the last valid `temp` when the sensor is invalid, which may look plausible.**
   → Accepted for protocol compatibility; flagged as a follow-up.

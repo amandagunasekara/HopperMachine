@@ -26,11 +26,17 @@
 
 - [x] 3.1 In `display_task.cpp`, show `completedHoppers` on both progress lines, and use `isOrderComplete` on the snapshot for the ORDER COMPLETE banner. Verify the firmware builds without new warnings.
 
+## 3b. Finish feedback (added 2026-10-29)
+
+- [x] 3.2 Add `order_progress::progressPercent()`: 99% while the count equals the target but hoppers remain on Stations 1–3, and 100% only when the order is complete. Use it for the OLED progress lines and `sendTelemetryToPi()`, and add tests to `test_order_progress`. Verify the firmware builds and the tests compile.
+- [x] 3.3 Make the order-complete alert three 400 ms beeps with 200 ms gaps, stopping early on a control request with the buzzer off. Verify it builds and that `triggerOrderCompleteBeep()` is still called only from the order-finish path.
+
 ## 4. Verification
 
 - [ ] 4.1 Run the full native test suite on CI or an allowed machine, build the ESP32-S3 firmware, and run `openspec validate count-hoppers-at-pour --strict`. Resolve any failures.
 - [ ] 4.2 On hardware, under supervision with no batter, run a 3-hopper local order with preheat bypass ON and verify:
   - the count goes 1, 2, 3 at each accepted pour, as shown in the logs and on the OLED
   - after the third pour, the next cycles log `[ORDER FINISHING]` with no relay or spread activity
-  - the order ends with one beep and `Completed` only after the third hopper reaches Station 4
+  - after the third pour the OLED shows 99% (3/3) until the third hopper reaches Station 4
+  - the order ends with three long beeps, 100% and `Completed` only after the third hopper reaches Station 4
   - a maintenance override with hoppers in flight logs the un-count, and the machine pours replacements
