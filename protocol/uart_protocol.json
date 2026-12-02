@@ -1,0 +1,92 @@
+{
+  "file": "uart_protocol",
+  "schema": 1,
+  "version": "1.0.0",
+  "matches_firmware": "baseline/working-fw-2026-12-01",
+
+  "fixed_by_firmware": {
+    "_comment": "Documents the ESP32 firmware. Editing these does NOT change the ESP32.",
+    "esp32_uart": "UART1",
+    "esp32_tx_gpio": 17,
+    "esp32_rx_gpio": 18,
+    "baudrate": 115200,
+    "data_bits": 8,
+    "parity": "none",
+    "stop_bits": 1,
+    "flow_control": "none",
+    "encoding": "utf-8",
+    "line_ending": "\n",
+    "esp32_rx_window_ms": 20,
+    "esp32_rx_max_bytes": 1023,
+    "esp32_rx_batch_bytes": 120,
+    "telemetry_repeat_min_ms": 3000
+  },
+
+  "pi_link": {
+    "_comment": "Pi-owned. Change freely. Key names match config/defaults.json 'uart'.",
+    "port": "/dev/serial0",
+    "read_timeout_seconds": 0.1,
+    "reconnect_delay_seconds": 2,
+    "max_line_bytes": 8192,
+    "command_gap_seconds": 0.1,
+    "start_reply_timeout_seconds": 2,
+    "start_retries": 1,
+    "no_telemetry_seconds": 600,
+    "unknown_fields": "ignore"
+  },
+
+  "pi_storage": {
+    "_comment": "Pi-owned. Keeps storage writes minimal.",
+    "db_write_on": "status_change",
+    "traffic_log": { "enabled": true, "path": "/run/hopper/uart_traffic.log", "max_bytes": 262144, "backups": 1 },
+    "error_log":   { "path": "logs/uart_errors.log", "max_bytes": 262144, "backups": 1 }
+  },
+
+  "pi_to_esp32": {
+    "PLACE_ORDER": {
+      "template": { "command": "PLACE_ORDER", "order_id": "{order_id}", "target": "{target}" },
+      "fields": {
+        "order_id": { "type": "int", "min": 1, "max": 2147483647, "_comment": "0 = no live telemetry (firmware)" },
+        "target":   { "type": "int", "min": 1, "max": 99, "_comment": "Pi-enforced; firmware has no limit" }
+      },
+      "max_packet_bytes": 119,
+      "send_only_when": "idle",
+      "expect_reply": { "type": "telemetry", "status": "PROCESSING", "same_order_id": true }
+    }
+  },
+
+  "esp32_to_pi": {
+    "telemetry": {
+      "match": { "type": "telemetry" },
+      "fields": {
+        "order_id":   { "type": "int",    "label": "Order" },
+        "status":     { "type": "string", "map": { "PROCESSING": "PROCESSING", "Completed": "DONE" } },
+        "completed":  { "type": "int",    "label": "Hoppers poured" },
+        "target":     { "type": "int",    "label": "Order size" },
+        "percentage": { "type": "int",    "min": 0, "max": 100, "label": "Progress" },
+        "temp":       { "type": "float",  "unit": "C", "decimals": 1, "zero_means": "not measured", "label": "Pan temp" }
+      },
+      "done_when": { "field": "percentage", "equals": 100 },
+      "completed_may_repeat": true,
+      "may_report_unknown_order_id": true
+    }
+  },
+
+  "not_supported_by_firmware": {
+    "_comment": "The Pi app has code for these, but the firmware ignores or never sends them.",
+    "commands": ["SET_CONFIGURATION"],
+    "message_types": ["machine_status", "error"],
+    "telemetry_fields": ["delivered"]
+  },
+
+  "display": {
+    "order_form": { "slider_max": 20 },
+    "status_text": {
+      "processing": "Order {order_number}: {completed}/{target} ({percentage}%)",
+      "done":       "Order {order_number} - Completed",
+      "collect":    "Your order is ready",
+      "no_reply":   "The machine did not respond. Order not started.",
+      "no_telemetry": "Waiting for machine..."
+    }
+  }
+}
